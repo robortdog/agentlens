@@ -1,0 +1,6 @@
+# Odessa
+
+> Modern French restaurant in Singapore. Reservations via SevenRooms.
+
+- [Reservations](https://www.odessa.example/reservations): book a table
+- [Menu](https://www.odessa.example/menu)

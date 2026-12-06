@@ -1,0 +1,13 @@
+export { scan } from "./scan.js";
+export type { ScanOptions } from "./scan.js";
+export { scoreScan, gradeFor, AGENT_PROVEN_ENGINES } from "./score.js";
+export { formatSummary } from "./report.js";
+export { runBatch, parseCsv, toVenues, toLeaderboard } from "./batch.js";
+export type { LeaderboardEntry, VenueRow } from "./batch.js";
+export { analyzeRobots, parseRobots, isAllowed, AI_AGENTS } from "./checks/robots.js";
+export { analyzeSchema } from "./checks/schema.js";
+export { scanPage, classifyBooking, pickReservationPage, ENGINE_SIGNATURES } from "./checks/booking.js";
+export { evaluateProbe, compareAccess, detectCdn } from "./checks/access.js";
+export { realFetcher, politeFetcher, normalizeUrl, SCANNER_UA, AGENT_UA, BROWSER_UA } from "./http.js";
+export type { Fetcher, FetchOptions } from "./http.js";
+export type * from "./types.js";

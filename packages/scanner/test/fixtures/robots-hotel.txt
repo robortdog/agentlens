@@ -1,0 +1,17 @@
+# Example hotel robots.txt
+User-agent: *
+Disallow: /booking/
+Disallow: /*?session=
+Allow: /booking/info$
+
+User-agent: GPTBot
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /private/
+
+Sitemap: https://www.grandmarina.example/sitemap.xml

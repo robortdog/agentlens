@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <title>Odessa — Modern French</title>
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Odessa",
+    "servesCuisine": "French",
+    "address": "1 Fort Road, Singapore",
+    "telephone": "+65 6111 1111",
+    "priceRange": "$$$$",
+    "openingHours": ["Tu-Sa 12:00-14:00", "Tu-Sa 19:00-22:00"],
+    "acceptsReservations": "https://www.odessa.example/reservations",
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://www.sevenrooms.com/reservations/odessa" }
+    }
+  },
+  { "broken": true, }]
+  </script>
+</head>
+<body>
+  <a href="/reservations">Reservations</a>
+  <a href="mailto:hello@odessa.example">Email us</a>
+  <script>
+    window.SevenroomsWidget = { venueId: "odessa", host: "www.sevenrooms.com" };
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "agentlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Can AI agents actually book with you — and would you even know if they did? Agent-readiness scanner + dashboard for hotels and restaurants.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/scanner",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @agentlens/web",
+    "build": "npm run build -w @agentlens/scanner && npm run build -w @agentlens/web",
+    "scan": "npm run cli -w @agentlens/scanner -- scan",
+    "batch": "npm run cli -w @agentlens/scanner -- batch ../../data/sg-venues.csv --out ../../data/results",
+    "test": "npm run test -w @agentlens/scanner",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces",
+    "serve": "node scripts/serve-static.mjs apps/web/out 4321",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "^16.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
