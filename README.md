@@ -2,6 +2,8 @@
 
 **Can AI agents actually book with you — and would you even know if they did?**
 
+**Live dashboard: [robortdog.github.io/agentlens](https://robortdog.github.io/agentlens/)**
+
 AgentLens is an open-source scanner, agent journey runner and dashboard that checks hotel and restaurant websites the way an AI agent sees them: whether agents are let in, which **booking engine** sits behind the "Book now" button, whether an agent can read the facts it needs, and what to fix first. A safety-railed agent runner (Phase 2) then tries to reach live availability through the real booking UI, and a log analyser (Phase 3) shows how much of a site's traffic and bookings come from AI. It starts with Singapore: 21 venues, real data, December 2026.
 
 [中文简介](#中文简介) · [Findings](#what-we-found) · [Agent journeys](#phase-2-agent-journeys) · [Journey safety](#how-journey-safety-works) · [AI traffic](#phase-3-agent-traffic-analytics) · [Quickstart](#quickstart) · [How it works](#how-it-works) · [Roadmap](#roadmap)
@@ -346,7 +348,8 @@ docs/screenshots/    images used in this README
 - [x] **Phase 3: Agent-traffic analytics.** Classifier library with IP and Web Bot Auth verification, log CLI for nginx / Apache / Cloudflare / Vercel, a 2.7 KB privacy-first snippet and collector, booking attribution, and the AI Traffic dashboard. Published numbers are SYNTHETIC demo data.
 - [ ] **Phase 3.1: real merchant pilot.** Run `agentlens traffic` on 2–3 Singapore hotels' and restaurants' real logs and engine exports (under a data agreement, aggregates only), and tune the heuristic weights against what actually happens.
 - [ ] **Booking-engine partnerships.** Ask SynXis, SevenRooms and TableCheck to echo a handoff parameter (`al_sid`) in exports / webhooks and to log Web Bot Auth `Signature-Agent`, which turns attribution from a time window into an exact join for every merchant on the engine.
-- [ ] Later: more cities (Bangkok, Tokyo, Sydney), engine-level scorecards for SynXis / SevenRooms / TableCheck, and a GitHub Pages deployment (`NEXT_PUBLIC_BASE_PATH` is already supported).
+- [x] **Public dashboard on GitHub Pages** at [robortdog.github.io/agentlens](https://robortdog.github.io/agentlens/), rebuilt by `.github/workflows/pages.yml` on every push to `main`.
+- [ ] Later: more cities (Bangkok, Tokyo, Sydney) and engine-level scorecards for SynXis / SevenRooms / TableCheck.
 
 ## 中文简介
 
