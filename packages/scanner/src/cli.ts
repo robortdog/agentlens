@@ -10,7 +10,7 @@ const HELP = `AgentLens ${SCANNER_VERSION} — can AI agents book with you?
 Usage
   agentlens scan <url> [--json] [--out file.json]
   agentlens batch <venues.csv> [--out dir] [--only slug1,slug2]
-  agentlens index <results-dir>        rebuild index.json from saved results
+  agentlens index <results-dir> [--rescore]   rebuild index.json (and re-score) from saved results, no network
 
 Options
   --json         print the JSON result only (no human summary)
@@ -60,7 +60,7 @@ async function main(argv: string[]): Promise<number> {
   }
   if (cmd === "index") {
     const dir = target ?? "data/results";
-    const { count } = await rebuildIndex(dir);
+    const { count } = await rebuildIndex(dir, { rescore: rest.includes("--rescore") });
     console.log(`Rebuilt ${dir}/index.json from ${count} results`);
     return 0;
   }

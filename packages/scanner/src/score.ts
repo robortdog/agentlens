@@ -104,7 +104,9 @@ function accessChecks(a: BotAccessResult, r: RobotsResult): Check[] {
   const st = (s: number | null) => (s === null ? "no response" : `HTTP ${s}`);
   switch (a.verdict) {
     case "open":
-      reach.detail = `Browser ${st(a.browser.status)}, AI agent ${st(a.agent.status)} — no difference in treatment.`;
+      reach.detail = a.browser.blocked
+        ? `AI agent ${st(a.agent.status)} — let through. Our browser-UA request was blocked (${st(a.browser.status)}${a.browser.markers.length ? `, ${a.browser.markers.join(", ")}` : ""}), so the site's bot rules are inconsistent, but declared agents get in.`
+        : `Browser ${st(a.browser.status)}, AI agent ${st(a.agent.status)} — no difference in treatment.`;
       break;
     case "agent-challenged":
       Object.assign(reach, {

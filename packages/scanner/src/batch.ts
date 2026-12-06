@@ -2,6 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { scan } from "./scan.js";
 import type { ScanOptions } from "./scan.js";
+import { scoreScan } from "./score.js";
 import type { ScanResult, VenueType } from "./types.js";
 
 export interface VenueRow {
@@ -131,10 +132,17 @@ export async function runBatch(
 }
 
 /** Rebuilds index.json from every result file in a directory (so partial re-runs keep the full board). */
-export async function rebuildIndex(outDir: string): Promise<{ count: number }> {
+export async function rebuildIndex(outDir: string, opts: { rescore?: boolean } = {}): Promise<{ count: number }> {
   const all: ScanResult[] = [];
   for (const f of (await readdir(outDir)).filter((f) => f.endsWith(".json") && f !== "index.json").sort()) {
-    all.push(JSON.parse(await readFile(path.join(outDir, f), "utf8")) as ScanResult);
+    const file = path.join(outDir, f);
+    const r = JSON.parse(await readFile(file, "utf8")) as ScanResult;
+    if (opts.rescore) {
+      // Re-apply the current scoring model to the saved observations (no network).
+      r.score = scoreScan({ robots: r.robots, discovery: r.discovery, schema: r.schema, booking: r.booking, access: r.access });
+      await writeFile(file, JSON.stringify(r, null, 2) + "\n");
+    }
+    all.push(r);
   }
   const scannedAt = all.map((r) => r.scannedAt).sort();
   const index = {

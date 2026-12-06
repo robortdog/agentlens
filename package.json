@@ -12,15 +12,19 @@
     "node": ">=20"
   },
   "scripts": {
+    "setup": "npm install",
     "dev": "npm run dev -w @agentlens/web",
+    "start": "npm run build -w @agentlens/web && npm run serve",
     "build": "npm run build -w @agentlens/scanner && npm run build -w @agentlens/web",
     "scan": "npm run cli -w @agentlens/scanner -- scan",
     "batch": "npm run cli -w @agentlens/scanner -- batch ../../data/sg-venues.csv --out ../../data/results",
+    "rescore": "npm run cli -w @agentlens/scanner -- index ../../data/results --rescore",
     "test": "npm run test -w @agentlens/scanner",
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces",
+    "check": "npm run lint && npm run typecheck && npm test",
     "serve": "node scripts/serve-static.mjs apps/web/out 4321",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "npm run build -w @agentlens/web && node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

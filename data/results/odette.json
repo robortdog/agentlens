@@ -327,7 +327,7 @@
         "status": "pass",
         "points": 15,
         "max": 15,
-        "detail": "Browser HTTP 520, AI agent HTTP 200 — no difference in treatment."
+        "detail": "AI agent HTTP 200 — let through. Our browser-UA request was blocked (HTTP 520, Cloudflare block page), so the site's bot rules are inconsistent, but declared agents get in."
       },
       {
         "id": "access.robots-user-agents",
