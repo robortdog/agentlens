@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "scanner": {
+    "name": "agentlens",
+    "version": "0.1.0",
+    "userAgent": "AgentLens/0.1.0 (agent-readiness scanner; read-only; open source)"
+  },
+  "scannedAt": "2026-12-06T02:23:58.005Z",
+  "input": "https://www.mandarinoriental.com/en/singapore/marina-bay",
+  "url": "https://www.mandarinoriental.com/en/singapore/marina-bay",
+  "finalUrl": "https://www.mandarinoriental.com/en/singapore/marina-bay",
+  "host": "www.mandarinoriental.com",
+  "venue": {
+    "name": "Mandarin Oriental Singapore",
+    "type": "hotel",
+    "slug": "mandarin-oriental-singapore",
+    "research": {
+      "cloudflareScore": 25,
+      "cloudflareLevel": "L1",
+      "agentTest": null,
+      "notes": null
+    }
+  },
+  "requests": 6,
+  "robots": {
+    "found": true,
+    "status": 200,
+    "sitemaps": [
+      "https://www.mandarinoriental.com/sitemap.xml"
+    ],
+    "agents": [
+      {
+        "token": "ChatGPT-User",
+        "operator": "OpenAI",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Perplexity-User",
+        "operator": "Perplexity",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-User",
+        "operator": "Anthropic",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "MistralAI-User",
+        "operator": "Mistral",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "PerplexityBot",
+        "operator": "Perplexity",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "GPTBot",
+        "operator": "OpenAI",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Google-Extended",
+        "operator": "Google",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "ClaudeBot",
+        "operator": "Anthropic",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Applebot-Extended",
+        "operator": "Apple",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "CCBot",
+        "operator": "Common Crawl",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Bytespider",
+        "operator": "ByteDance",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "meta-externalagent",
+        "operator": "Meta",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Amazonbot",
+        "operator": "Amazon",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      }
+    ],
+    "bookingPathsChecked": [
+      "/booking",
+      "/booking/",
+      "/book",
+      "/reservations",
+      "/reservations/",
+      "/reservation",
+      "/reserve",
+      "/rooms"
+    ],
+    "bookingPathsDisallowedForAll": [],
+    "raw": "User-agent: Google-HotelAdsVerifier\nAllow: /\n\nUser-agent: Google-HotelAdsVerifier/2.0\nAllow: /\n\nUser-agent: *\nAllow: /\n\nDisallow: /*?city=\nDisallow: /*?_ga=\nDisallow: /*?hotel=\nDisallow: /*?hotelCode=\nDisallow: /*?os=\nDisallow: /*?rate=\nDisallow: /*?returnUrl=\nDisallow: /*?shs_stream_date=\nDisallow: /*?source=\nDisallow: /corporate.css?v=\nDisallow: /main.js?v=\nDisallow: /sitecore/service/notfound.aspx\nDisallow: /copy-of\nDisallow: /test-pages/\n\nSitemap: https://www.mandarinoriental.com/sitemap.xml"
+  },
+  "discovery": {
+    "llmsTxt": {
+      "found": false,
+      "status": 404,
+      "bytes": 0,
+      "url": "https://www.mandarinoriental.com/llms.txt"
+    },
+    "markdown": {
+      "supported": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "sitemap": {
+      "found": true,
+      "url": "https://www.mandarinoriental.com/sitemap.xml",
+      "source": "robots"
+    }
+  },
+  "schema": {
+    "jsonLdBlocks": 2,
+    "parseErrors": 0,
+    "allTypes": [
+      "BreadcrumbList",
+      "GeoCoordinates",
+      "Hotel",
+      "ListItem",
+      "PostalAddress"
+    ],
+    "relevant": [
+      {
+        "type": [
+          "Hotel"
+        ],
+        "name": "Mandarin Oriental, Singapore",
+        "fields": {
+          "address": true,
+          "telephone": true,
+          "priceRange": false,
+          "openingHours": false,
+          "acceptsReservations": null,
+          "reserveAction": false,
+          "geo": true,
+          "url": true
+        }
+      }
+    ],
+    "best": {
+      "type": [
+        "Hotel"
+      ],
+      "name": "Mandarin Oriental, Singapore",
+      "fields": {
+        "address": true,
+        "telephone": true,
+        "priceRange": false,
+        "openingHours": false,
+        "acceptsReservations": null,
+        "reserveAction": false,
+        "geo": true,
+        "url": true
+      }
+    }
+  },
+  "booking": {
+    "primary": {
+      "id": "synxis",
+      "name": "SynXis (Sabre)",
+      "kind": "hotel-engine",
+      "evidence": [
+        {
+          "where": "inline",
+          "value": "synXisId",
+          "page": "https://www.mandarinoriental.com/en/singapore/marina-bay"
+        }
+      ]
+    },
+    "engines": [
+      {
+        "id": "synxis",
+        "name": "SynXis (Sabre)",
+        "kind": "hotel-engine",
+        "evidence": [
+          {
+            "where": "inline",
+            "value": "synXisId",
+            "page": "https://www.mandarinoriental.com/en/singapore/marina-bay"
+          }
+        ]
+      }
+    ],
+    "kind": "hotel-engine",
+    "reservationPage": {
+      "url": null,
+      "fetched": false,
+      "status": null
+    },
+    "contact": {
+      "phone": true,
+      "email": true
+    },
+    "agentNotes": [
+      "Perplexity Computer reached live room rates on a SynXis engine in ~42s (Capella, Dec 2026).",
+      "Observed friction: adult count reset from 2 to 1 on handover from the hotel site to the engine."
+    ]
+  },
+  "access": {
+    "browser": {
+      "label": "browser",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 1507328
+    },
+    "agent": {
+      "label": "ai-agent",
+      "userAgent": "Mozilla/5.0 (compatible; AgentLens-UserAgent/0.1.0; AI agent acting on behalf of a user)",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 1507328
+    },
+    "verdict": "open",
+    "cdn": "Akamai"
+  },
+  "score": {
+    "total": 80,
+    "max": 100,
+    "grade": "A",
+    "tier": "Agent-ready",
+    "tierZh": "代理就绪",
+    "byCategory": {
+      "access": {
+        "points": 30,
+        "max": 30
+      },
+      "booking": {
+        "points": 35,
+        "max": 35
+      },
+      "facts": {
+        "points": 12,
+        "max": 25
+      },
+      "discovery": {
+        "points": 3,
+        "max": 10
+      }
+    },
+    "checks": [
+      {
+        "id": "access.agent-reachable",
+        "category": "access",
+        "label": "Homepage loads for a declared AI agent",
+        "labelZh": "声明为 AI 代理时首页可访问",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "Browser HTTP 200, AI agent HTTP 200 — no difference in treatment."
+      },
+      {
+        "id": "access.robots-user-agents",
+        "category": "access",
+        "label": "robots.txt lets user-triggered AI agents in",
+        "labelZh": "robots.txt 允许用户触发的 AI 代理",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "None of ChatGPT-User, Perplexity-User, Claude-User, MistralAI-User is disallowed from the site."
+      },
+      {
+        "id": "access.robots-search",
+        "category": "access",
+        "label": "AI search crawlers can index the site",
+        "labelZh": "AI 搜索爬虫可以索引网站",
+        "status": "pass",
+        "points": 5,
+        "max": 5,
+        "detail": "OAI-SearchBot, PerplexityBot, Claude-SearchBot are allowed — you can be cited in AI answers."
+      },
+      {
+        "id": "access.robots-training",
+        "category": "access",
+        "label": "Training crawlers (informational)",
+        "labelZh": "训练爬虫（仅供参考）",
+        "status": "info",
+        "points": 0,
+        "max": 0,
+        "detail": "No training crawler is blocked. Not scored."
+      },
+      {
+        "id": "booking.engine-detected",
+        "category": "booking",
+        "label": "Online booking engine found from the website",
+        "labelZh": "网站上可找到在线预订入口",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "SynXis (Sabre) — inline: synXisId"
+      },
+      {
+        "id": "booking.engine-agent-path",
+        "category": "booking",
+        "label": "Booking engine has a known agent path",
+        "labelZh": "预订引擎已验证可被代理操作",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "SynXis (Sabre): in our Dec 2026 tests, AI agent modes reached live availability on this engine."
+      },
+      {
+        "id": "booking.paths-allowed",
+        "category": "booking",
+        "label": "Booking paths are not disallowed in robots.txt",
+        "labelZh": "robots.txt 未屏蔽预订路径",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "Checked 8 booking paths; none disallowed for AI user agents."
+      },
+      {
+        "id": "booking.agent-notes",
+        "category": "booking",
+        "label": "What we saw agents do on this engine",
+        "labelZh": "代理在此引擎上的实测表现",
+        "status": "info",
+        "points": 0,
+        "max": 0,
+        "detail": "Perplexity Computer reached live room rates on a SynXis engine in ~42s (Capella, Dec 2026). Observed friction: adult count reset from 2 to 1 on handover from the hotel site to the engine."
+      },
+      {
+        "id": "facts.schema-venue",
+        "category": "facts",
+        "label": "schema.org Hotel / Restaurant markup",
+        "labelZh": "schema.org 酒店/餐厅结构化数据",
+        "status": "pass",
+        "points": 8,
+        "max": 8,
+        "detail": "Found Hotel \"Mandarin Oriental, Singapore\" in JSON-LD (2 blocks)."
+      },
+      {
+        "id": "facts.schema-fields",
+        "category": "facts",
+        "label": "Key facts: address, hours, price range, phone",
+        "labelZh": "关键信息：地址、营业时间、价位、电话",
+        "status": "warn",
+        "points": 4,
+        "max": 7,
+        "detail": "Missing: openingHours, priceRange.",
+        "fix": "Add openingHours, priceRange to the Hotel JSON-LD."
+      },
+      {
+        "id": "facts.reservations",
+        "category": "facts",
+        "label": "Machine-readable reservations (acceptsReservations / ReserveAction)",
+        "labelZh": "机器可读的预订信息",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "acceptsReservations: not set; potentialAction ReserveAction: no.",
+        "fix": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability."
+      },
+      {
+        "id": "discovery.llms-txt",
+        "category": "discovery",
+        "label": "llms.txt",
+        "labelZh": "llms.txt 文件",
+        "status": "fail",
+        "points": 0,
+        "max": 4,
+        "detail": "Not found at https://www.mandarinoriental.com/llms.txt.",
+        "fix": "Publish /llms.txt: a short Markdown summary with your booking link, room/menu pages, hours, and policies."
+      },
+      {
+        "id": "discovery.markdown",
+        "category": "discovery",
+        "label": "Markdown for agents (Accept: text/markdown)",
+        "labelZh": "支持 Markdown 内容协商",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "Homepage returned text/html; charset=utf-8 for Accept: text/markdown.",
+        "fix": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge)."
+      },
+      {
+        "id": "discovery.sitemap",
+        "category": "discovery",
+        "label": "XML sitemap",
+        "labelZh": "XML 站点地图",
+        "status": "pass",
+        "points": 3,
+        "max": 3,
+        "detail": "Found at https://www.mandarinoriental.com/sitemap.xml (via robots)."
+      }
+    ],
+    "fixes": [
+      {
+        "priority": 10,
+        "text": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability.",
+        "checkId": "facts.reservations"
+      },
+      {
+        "priority": 4,
+        "text": "Publish /llms.txt: a short Markdown summary with your booking link, room/menu pages, hours, and policies.",
+        "checkId": "discovery.llms-txt"
+      },
+      {
+        "priority": 3,
+        "text": "Add openingHours, priceRange to the Hotel JSON-LD.",
+        "checkId": "facts.schema-fields"
+      },
+      {
+        "priority": 3,
+        "text": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge).",
+        "checkId": "discovery.markdown"
+      }
+    ]
+  },
+  "errors": []
+}

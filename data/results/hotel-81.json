@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "scanner": {
+    "name": "agentlens",
+    "version": "0.1.0",
+    "userAgent": "AgentLens/0.1.0 (agent-readiness scanner; read-only; open source)"
+  },
+  "scannedAt": "2026-12-06T02:24:02.064Z",
+  "input": "https://www.hotel81.com.sg/",
+  "url": "https://www.hotel81.com.sg/",
+  "finalUrl": "https://www.wwhotels.com/hotel-81/",
+  "host": "www.wwhotels.com",
+  "venue": {
+    "name": "Hotel 81",
+    "type": "hotel",
+    "slug": "hotel-81",
+    "research": {
+      "cloudflareScore": 25,
+      "cloudflareLevel": "L1",
+      "agentTest": null,
+      "notes": "Redirects to wwhotels.com"
+    }
+  },
+  "requests": 8,
+  "robots": {
+    "found": true,
+    "status": 404,
+    "sitemaps": [
+      "https://www.wwhotels.com/sitemap.xml",
+      "https://www.wwhotels.com/image-sitemap.xml"
+    ],
+    "agents": [
+      {
+        "token": "ChatGPT-User",
+        "operator": "OpenAI",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Perplexity-User",
+        "operator": "Perplexity",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-User",
+        "operator": "Anthropic",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "MistralAI-User",
+        "operator": "Mistral",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "PerplexityBot",
+        "operator": "Perplexity",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "GPTBot",
+        "operator": "OpenAI",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Google-Extended",
+        "operator": "Google",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "ClaudeBot",
+        "operator": "Anthropic",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Applebot-Extended",
+        "operator": "Apple",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "CCBot",
+        "operator": "Common Crawl",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Bytespider",
+        "operator": "ByteDance",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "meta-externalagent",
+        "operator": "Meta",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Amazonbot",
+        "operator": "Amazon",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      }
+    ],
+    "bookingPathsChecked": [
+      "/booking",
+      "/booking/",
+      "/book",
+      "/reservations",
+      "/reservations/",
+      "/reservation",
+      "/reserve",
+      "/rooms",
+      "/about-us/book-direct-benefits/"
+    ],
+    "bookingPathsDisallowedForAll": [],
+    "raw": "User-agent: *\n\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n#XML Sitemap\nSitemap: https://www.wwhotels.com/sitemap.xml\n\n#Image XML Sitemap\nSitemap: https://www.wwhotels.com/image-sitemap.xml\n"
+  },
+  "discovery": {
+    "llmsTxt": {
+      "found": true,
+      "status": 200,
+      "bytes": 200,
+      "url": "https://www.wwhotels.com/llms.txt"
+    },
+    "markdown": {
+      "supported": false,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    "sitemap": {
+      "found": true,
+      "url": "https://www.wwhotels.com/sitemap.xml",
+      "source": "robots"
+    }
+  },
+  "schema": {
+    "jsonLdBlocks": 0,
+    "parseErrors": 0,
+    "allTypes": [],
+    "relevant": [],
+    "best": null
+  },
+  "booking": {
+    "primary": {
+      "id": "siteminder",
+      "name": "SiteMinder",
+      "kind": "hotel-engine",
+      "evidence": [
+        {
+          "where": "link",
+          "value": "https://book-directonline.com/properties/81BALESTIERDIRECT",
+          "page": "https://www.wwhotels.com/hotel-81/"
+        },
+        {
+          "where": "link",
+          "value": "https://book-directonline.com/properties/hotel81bugisdirect",
+          "page": "https://www.wwhotels.com/hotel-81/"
+        },
+        {
+          "where": "link",
+          "value": "https://book-directonline.com/properties/HOTEL81CHANGIDIRECT",
+          "page": "https://www.wwhotels.com/hotel-81/"
+        },
+        {
+          "where": "link",
+          "value": "https://book-directonline.com/properties/81chinatowndirect",
+          "page": "https://www.wwhotels.com/hotel-81/"
+        },
+        {
+          "where": "link",
+          "value": "https://book-directonline.com/properties/hotel81cosydirect",
+          "page": "https://www.wwhotels.com/hotel-81/"
+        }
+      ]
+    },
+    "engines": [
+      {
+        "id": "siteminder",
+        "name": "SiteMinder",
+        "kind": "hotel-engine",
+        "evidence": [
+          {
+            "where": "link",
+            "value": "https://book-directonline.com/properties/81BALESTIERDIRECT",
+            "page": "https://www.wwhotels.com/hotel-81/"
+          },
+          {
+            "where": "link",
+            "value": "https://book-directonline.com/properties/hotel81bugisdirect",
+            "page": "https://www.wwhotels.com/hotel-81/"
+          },
+          {
+            "where": "link",
+            "value": "https://book-directonline.com/properties/HOTEL81CHANGIDIRECT",
+            "page": "https://www.wwhotels.com/hotel-81/"
+          },
+          {
+            "where": "link",
+            "value": "https://book-directonline.com/properties/81chinatowndirect",
+            "page": "https://www.wwhotels.com/hotel-81/"
+          },
+          {
+            "where": "link",
+            "value": "https://book-directonline.com/properties/hotel81cosydirect",
+            "page": "https://www.wwhotels.com/hotel-81/"
+          }
+        ]
+      }
+    ],
+    "kind": "hotel-engine",
+    "reservationPage": {
+      "url": "https://www.wwhotels.com/about-us/book-direct-benefits/",
+      "fetched": false,
+      "status": 405
+    },
+    "contact": {
+      "phone": true,
+      "email": true
+    },
+    "agentNotes": []
+  },
+  "access": {
+    "browser": {
+      "label": "browser",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 464913
+    },
+    "agent": {
+      "label": "ai-agent",
+      "userAgent": "Mozilla/5.0 (compatible; AgentLens-UserAgent/0.1.0; AI agent acting on behalf of a user)",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 464913
+    },
+    "verdict": "open",
+    "cdn": "CloudFront"
+  },
+  "score": {
+    "total": 69,
+    "max": 100,
+    "grade": "B",
+    "tier": "Agent-reachable",
+    "tierZh": "代理可达",
+    "byCategory": {
+      "access": {
+        "points": 30,
+        "max": 30
+      },
+      "booking": {
+        "points": 32,
+        "max": 35
+      },
+      "facts": {
+        "points": 0,
+        "max": 25
+      },
+      "discovery": {
+        "points": 7,
+        "max": 10
+      }
+    },
+    "checks": [
+      {
+        "id": "access.agent-reachable",
+        "category": "access",
+        "label": "Homepage loads for a declared AI agent",
+        "labelZh": "声明为 AI 代理时首页可访问",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "Browser HTTP 200, AI agent HTTP 200 — no difference in treatment."
+      },
+      {
+        "id": "access.robots-user-agents",
+        "category": "access",
+        "label": "robots.txt lets user-triggered AI agents in",
+        "labelZh": "robots.txt 允许用户触发的 AI 代理",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "None of ChatGPT-User, Perplexity-User, Claude-User, MistralAI-User is disallowed from the site."
+      },
+      {
+        "id": "access.robots-search",
+        "category": "access",
+        "label": "AI search crawlers can index the site",
+        "labelZh": "AI 搜索爬虫可以索引网站",
+        "status": "pass",
+        "points": 5,
+        "max": 5,
+        "detail": "OAI-SearchBot, PerplexityBot, Claude-SearchBot are allowed — you can be cited in AI answers."
+      },
+      {
+        "id": "access.robots-training",
+        "category": "access",
+        "label": "Training crawlers (informational)",
+        "labelZh": "训练爬虫（仅供参考）",
+        "status": "info",
+        "points": 0,
+        "max": 0,
+        "detail": "No training crawler is blocked. Not scored."
+      },
+      {
+        "id": "booking.engine-detected",
+        "category": "booking",
+        "label": "Online booking engine found from the website",
+        "labelZh": "网站上可找到在线预订入口",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "SiteMinder — link: https://book-directonline.com/properties/81BALESTIERDIRECT"
+      },
+      {
+        "id": "booking.engine-agent-path",
+        "category": "booking",
+        "label": "Booking engine has a known agent path",
+        "labelZh": "预订引擎已验证可被代理操作",
+        "status": "warn",
+        "points": 7,
+        "max": 10,
+        "detail": "SiteMinder is a known third-party engine, but we have not yet observed an AI agent completing an availability check on it.",
+        "fix": "Make the availability step deep-linkable (dates and guests in the URL), keep guest counts on handover, and avoid pop-ups over the date picker."
+      },
+      {
+        "id": "booking.paths-allowed",
+        "category": "booking",
+        "label": "Booking paths are not disallowed in robots.txt",
+        "labelZh": "robots.txt 未屏蔽预订路径",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "Checked 9 booking paths; none disallowed for AI user agents."
+      },
+      {
+        "id": "facts.schema-venue",
+        "category": "facts",
+        "label": "schema.org Hotel / Restaurant markup",
+        "labelZh": "schema.org 酒店/餐厅结构化数据",
+        "status": "fail",
+        "points": 0,
+        "max": 8,
+        "detail": "No JSON-LD structured data on the homepage.",
+        "fix": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours."
+      },
+      {
+        "id": "facts.schema-fields",
+        "category": "facts",
+        "label": "Key facts: address, hours, price range, phone",
+        "labelZh": "关键信息：地址、营业时间、价位、电话",
+        "status": "fail",
+        "points": 0,
+        "max": 7,
+        "detail": "No venue entity to read fields from."
+      },
+      {
+        "id": "facts.reservations",
+        "category": "facts",
+        "label": "Machine-readable reservations (acceptsReservations / ReserveAction)",
+        "labelZh": "机器可读的预订信息",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "acceptsReservations: not set; potentialAction ReserveAction: no.",
+        "fix": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability."
+      },
+      {
+        "id": "discovery.llms-txt",
+        "category": "discovery",
+        "label": "llms.txt",
+        "labelZh": "llms.txt 文件",
+        "status": "pass",
+        "points": 4,
+        "max": 4,
+        "detail": "Found (200 bytes)."
+      },
+      {
+        "id": "discovery.markdown",
+        "category": "discovery",
+        "label": "Markdown for agents (Accept: text/markdown)",
+        "labelZh": "支持 Markdown 内容协商",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "Homepage returned text/html; charset=UTF-8 for Accept: text/markdown.",
+        "fix": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge)."
+      },
+      {
+        "id": "discovery.sitemap",
+        "category": "discovery",
+        "label": "XML sitemap",
+        "labelZh": "XML 站点地图",
+        "status": "pass",
+        "points": 3,
+        "max": 3,
+        "detail": "Found at https://www.wwhotels.com/sitemap.xml (via robots)."
+      }
+    ],
+    "fixes": [
+      {
+        "priority": 10,
+        "text": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability.",
+        "checkId": "facts.reservations"
+      },
+      {
+        "priority": 8,
+        "text": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours.",
+        "checkId": "facts.schema-venue"
+      },
+      {
+        "priority": 3,
+        "text": "Make the availability step deep-linkable (dates and guests in the URL), keep guest counts on handover, and avoid pop-ups over the date picker.",
+        "checkId": "booking.engine-agent-path"
+      },
+      {
+        "priority": 3,
+        "text": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge).",
+        "checkId": "discovery.markdown"
+      }
+    ]
+  },
+  "errors": []
+}

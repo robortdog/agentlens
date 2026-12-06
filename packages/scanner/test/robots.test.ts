@@ -39,7 +39,7 @@ test("classifies AI agents: training blocked, user agent allowed by own group, o
   assert.equal(by["Perplexity-User"].matchedGroup, "*");
   assert.equal(by["Perplexity-User"].blockedBookingPaths.includes("/booking"), false); // "/booking" ≠ "/booking/"
   assert.ok(r.bookingPathsChecked.includes("/reserve-a-room"));
-  assert.deepEqual(r.bookingPathsDisallowedForAll, []);
+  assert.deepEqual(r.bookingPathsDisallowedForAll, ["/booking/"]);
 });
 
 test("booking path with trailing slash is disallowed for *", () => {

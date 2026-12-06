@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { scan } from "./scan.js";
 import type { ScanOptions } from "./scan.js";
@@ -126,13 +126,22 @@ export async function runBatch(
     await writeFile(path.join(outDir, `${v.slug}.json`), JSON.stringify(result, null, 2) + "\n");
     results.push(result);
   }
-  // Rebuild the index from every result file present, so partial re-runs (--only) keep the full board.
-  const { readdir } = await import("node:fs/promises");
+  await rebuildIndex(outDir);
+  return results;
+}
+
+/** Rebuilds index.json from every result file in a directory (so partial re-runs keep the full board). */
+export async function rebuildIndex(outDir: string): Promise<{ count: number }> {
   const all: ScanResult[] = [];
-  for (const f of (await readdir(outDir)).filter((f) => f.endsWith(".json") && f !== "index.json")) {
+  for (const f of (await readdir(outDir)).filter((f) => f.endsWith(".json") && f !== "index.json").sort()) {
     all.push(JSON.parse(await readFile(path.join(outDir, f), "utf8")) as ScanResult);
   }
-  const index = { generatedAt: new Date().toISOString(), count: all.length, leaderboard: toLeaderboard(all) };
+  const scannedAt = all.map((r) => r.scannedAt).sort();
+  const index = {
+    generatedAt: scannedAt[scannedAt.length - 1] ?? new Date().toISOString(),
+    count: all.length,
+    leaderboard: toLeaderboard(all),
+  };
   await writeFile(path.join(outDir, "index.json"), JSON.stringify(index, null, 2) + "\n");
-  return results;
+  return { count: all.length };
 }

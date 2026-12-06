@@ -23,7 +23,7 @@ export const AI_AGENTS: { token: string; operator: string; category: AgentCatego
 ];
 
 /** Paths we always test, in addition to booking paths discovered on the homepage. */
-export const DEFAULT_BOOKING_PATHS = ["/booking", "/book", "/reservations", "/reservation", "/reserve", "/rooms"];
+export const DEFAULT_BOOKING_PATHS = ["/booking", "/booking/", "/book", "/reservations", "/reservations/", "/reservation", "/reserve", "/rooms"];
 
 interface Rule {
   allow: boolean;

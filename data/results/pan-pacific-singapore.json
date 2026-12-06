@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "scanner": {
+    "name": "agentlens",
+    "version": "0.1.0",
+    "userAgent": "AgentLens/0.1.0 (agent-readiness scanner; read-only; open source)"
+  },
+  "scannedAt": "2026-12-06T02:24:11.022Z",
+  "input": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html",
+  "url": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html",
+  "finalUrl": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html",
+  "host": "www.panpacific.com",
+  "venue": {
+    "name": "Pan Pacific Singapore",
+    "type": "hotel",
+    "slug": "pan-pacific-singapore",
+    "research": {
+      "cloudflareScore": 17,
+      "cloudflareLevel": "L0 Not Ready",
+      "agentTest": null,
+      "notes": "Includes PARKROYAL COLLECTION brand pages"
+    }
+  },
+  "requests": 6,
+  "robots": {
+    "found": true,
+    "status": 200,
+    "sitemaps": [
+      "https://www.panpacific.com/sitemap.xml"
+    ],
+    "agents": [
+      {
+        "token": "ChatGPT-User",
+        "operator": "OpenAI",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Perplexity-User",
+        "operator": "Perplexity",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Claude-User",
+        "operator": "Anthropic",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "MistralAI-User",
+        "operator": "Mistral",
+        "category": "user-agent",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "PerplexityBot",
+        "operator": "Perplexity",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "category": "search",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "GPTBot",
+        "operator": "OpenAI",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Google-Extended",
+        "operator": "Google",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "ClaudeBot",
+        "operator": "Anthropic",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Applebot-Extended",
+        "operator": "Apple",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "CCBot",
+        "operator": "Common Crawl",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Bytespider",
+        "operator": "ByteDance",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "meta-externalagent",
+        "operator": "Meta",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      },
+      {
+        "token": "Amazonbot",
+        "operator": "Amazon",
+        "category": "training",
+        "matchedGroup": "*",
+        "blockedSite": false,
+        "blockedBookingPaths": [
+          "/en/booking/modify.html?brand=pp",
+          "/en/booking/search.html?propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+        ]
+      }
+    ],
+    "bookingPathsChecked": [
+      "/booking",
+      "/booking/",
+      "/book",
+      "/reservations",
+      "/reservations/",
+      "/reservation",
+      "/reserve",
+      "/rooms",
+      "/en/booking/modify.html?brand=pp",
+      "/en/booking/search.html?propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+    ],
+    "bookingPathsDisallowedForAll": [
+      "/en/booking/modify.html?brand=pp",
+      "/en/booking/search.html?propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+      "/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin"
+    ],
+    "raw": "User-agent: Google-HotelAdsVerifier\nAllow: /en/booking/\nAllow: /zh/booking/\nAllow: /ja/booking/\n\nUser-agent: Google-HotelAdsVerifier/2.0\nAllow: /en/booking/\nAllow: /zh/booking/\nAllow: /ja/booking/\n\nUser-agent: * \nAllow: /llms.txt\n\nUser-agent: *\nDisallow: /uatsocial2019/\nDisallow: /content/pp-admin/\nDisallow: /en/booking/\nDisallow: /zh/booking/\nDisallow: /ja/booking/\nDisallow: /wsi/\nDisallow: /errors/\nDisallow: /en/errors\nDisallow: /zh/errors\nDisallow: /ja/errors\nDisallow: /error/\nDisallow: /socialplaybook/\nDisallow: /content/pphg-revamp/\nDisallow: /en/send-confirmation.html\nDisallow: /zh/send-confirmation.html\nDisallow: /ja/send-confirmation.html\nDisallow: /privileges\n\nSitemap: https://www.panpacific.com/sitemap.xml\n"
+  },
+  "discovery": {
+    "llmsTxt": {
+      "found": true,
+      "status": 200,
+      "bytes": 11476,
+      "url": "https://www.panpacific.com/llms.txt"
+    },
+    "markdown": {
+      "supported": false,
+      "contentType": "text/html;charset=utf-8"
+    },
+    "sitemap": {
+      "found": false,
+      "url": null,
+      "source": null
+    }
+  },
+  "schema": {
+    "jsonLdBlocks": 1,
+    "parseErrors": 0,
+    "allTypes": [
+      "Answer",
+      "FAQPage",
+      "Question"
+    ],
+    "relevant": [],
+    "best": null
+  },
+  "booking": {
+    "primary": {
+      "id": "own",
+      "name": "Own / chain booking engine",
+      "kind": "own-engine",
+      "evidence": [
+        {
+          "where": "link",
+          "value": "https://www.panpacific.com/en/booking/search.html?propertyCode=ppsin",
+          "page": ""
+        },
+        {
+          "where": "link",
+          "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+          "page": ""
+        },
+        {
+          "where": "link",
+          "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+          "page": ""
+        },
+        {
+          "where": "link",
+          "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+          "page": ""
+        },
+        {
+          "where": "link",
+          "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin",
+          "page": ""
+        }
+      ]
+    },
+    "engines": [
+      {
+        "id": "tablecheck",
+        "name": "TableCheck",
+        "kind": "restaurant-platform",
+        "evidence": [
+          {
+            "where": "link",
+            "value": "https://www.tablecheck.com/en/pan-pacific-singapore-edge/reserve/message",
+            "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html"
+          },
+          {
+            "where": "link",
+            "value": "https://www.tablecheck.com/en/shops/pan-pacific-singapore-hai-tien-lo/reserve",
+            "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html"
+          },
+          {
+            "where": "link",
+            "value": "https://www.tablecheck.com/en/shops/pan-pacific-singapore-keyaki/reserve",
+            "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html"
+          },
+          {
+            "where": "link",
+            "value": "https://www.tablecheck.com/en/pan-pacific-singapore-atrium-lounge/reserve/message?utm_source=website",
+            "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html"
+          },
+          {
+            "where": "link",
+            "value": "https://www.tablecheck.com/en/pan-pacific-singapore-plume/reserve/landing",
+            "page": "https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html"
+          }
+        ]
+      },
+      {
+        "id": "own",
+        "name": "Own / chain booking engine",
+        "kind": "own-engine",
+        "evidence": [
+          {
+            "where": "link",
+            "value": "https://www.panpacific.com/en/booking/search.html?propertyCode=ppsin",
+            "page": ""
+          },
+          {
+            "where": "link",
+            "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin",
+            "page": ""
+          },
+          {
+            "where": "link",
+            "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin",
+            "page": ""
+          },
+          {
+            "where": "link",
+            "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin",
+            "page": ""
+          },
+          {
+            "where": "link",
+            "value": "https://www.panpacific.com/en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin",
+            "page": ""
+          }
+        ]
+      }
+    ],
+    "kind": "own-engine",
+    "reservationPage": {
+      "url": "https://www.panpacific.com/en/booking/modify.html?brand=pp",
+      "fetched": false,
+      "status": null,
+      "skippedReason": "disallowed by robots.txt"
+    },
+    "contact": {
+      "phone": true,
+      "email": true
+    },
+    "agentNotes": []
+  },
+  "access": {
+    "browser": {
+      "label": "browser",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 495665
+    },
+    "agent": {
+      "label": "ai-agent",
+      "userAgent": "Mozilla/5.0 (compatible; AgentLens-UserAgent/0.1.0; AI agent acting on behalf of a user)",
+      "status": 200,
+      "blocked": false,
+      "challenge": false,
+      "vendor": null,
+      "markers": [],
+      "bytes": 495665
+    },
+    "verdict": "open",
+    "cdn": "CloudFront"
+  },
+  "score": {
+    "total": 54,
+    "max": 100,
+    "grade": "C",
+    "tier": "Partially ready",
+    "tierZh": "部分就绪",
+    "byCategory": {
+      "access": {
+        "points": 30,
+        "max": 30
+      },
+      "booking": {
+        "points": 20,
+        "max": 35
+      },
+      "facts": {
+        "points": 0,
+        "max": 25
+      },
+      "discovery": {
+        "points": 4,
+        "max": 10
+      }
+    },
+    "checks": [
+      {
+        "id": "access.agent-reachable",
+        "category": "access",
+        "label": "Homepage loads for a declared AI agent",
+        "labelZh": "声明为 AI 代理时首页可访问",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "Browser HTTP 200, AI agent HTTP 200 — no difference in treatment."
+      },
+      {
+        "id": "access.robots-user-agents",
+        "category": "access",
+        "label": "robots.txt lets user-triggered AI agents in",
+        "labelZh": "robots.txt 允许用户触发的 AI 代理",
+        "status": "pass",
+        "points": 10,
+        "max": 10,
+        "detail": "None of ChatGPT-User, Perplexity-User, Claude-User, MistralAI-User is disallowed from the site."
+      },
+      {
+        "id": "access.robots-search",
+        "category": "access",
+        "label": "AI search crawlers can index the site",
+        "labelZh": "AI 搜索爬虫可以索引网站",
+        "status": "pass",
+        "points": 5,
+        "max": 5,
+        "detail": "OAI-SearchBot, PerplexityBot, Claude-SearchBot are allowed — you can be cited in AI answers."
+      },
+      {
+        "id": "access.robots-training",
+        "category": "access",
+        "label": "Training crawlers (informational)",
+        "labelZh": "训练爬虫（仅供参考）",
+        "status": "info",
+        "points": 0,
+        "max": 0,
+        "detail": "No training crawler is blocked. Not scored."
+      },
+      {
+        "id": "booking.engine-detected",
+        "category": "booking",
+        "label": "Online booking engine found from the website",
+        "labelZh": "网站上可找到在线预订入口",
+        "status": "pass",
+        "points": 15,
+        "max": 15,
+        "detail": "Own / chain booking engine — link: https://www.panpacific.com/en/booking/search.html?propertyCode=ppsin"
+      },
+      {
+        "id": "booking.engine-agent-path",
+        "category": "booking",
+        "label": "Booking engine has a known agent path",
+        "labelZh": "预订引擎已验证可被代理操作",
+        "status": "warn",
+        "points": 5,
+        "max": 10,
+        "detail": "A custom/chain engine. Agents can often operate it (Fullerton, MBS did work) but behaviour is unverified and widget friction is common.",
+        "fix": "Make the availability step deep-linkable (dates and guests in the URL), keep guest counts on handover, and avoid pop-ups over the date picker."
+      },
+      {
+        "id": "booking.paths-allowed",
+        "category": "booking",
+        "label": "Booking paths are not disallowed in robots.txt",
+        "labelZh": "robots.txt 未屏蔽预订路径",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "Disallowed: /en/booking/modify.html?brand=pp (all bots), /en/booking/search.html?propertyCode=ppsin (all bots), /en/booking/search.html?roomtypecode=DK&fromRoomPage=true&propertyCode=ppsin (all bots), /en/booking/search.html?roomtypecode=BK&fromRoomPage=true&propertyCode=ppsin (all bots), /en/booking/search.html?roomtypecode=BTB&fromRoomPage=true&propertyCode=ppsin (all bots), /en/booking/search.html?roomtypecode=EKB&fromRoomPage=true&propertyCode=ppsin (all bots)…. Well-behaved agents will refuse to open your booking flow.",
+        "fix": "Allow user-triggered AI agents on booking paths (keep Disallow for training crawlers if you like). Protect the final submit step with rate limits, not robots rules."
+      },
+      {
+        "id": "facts.schema-venue",
+        "category": "facts",
+        "label": "schema.org Hotel / Restaurant markup",
+        "labelZh": "schema.org 酒店/餐厅结构化数据",
+        "status": "fail",
+        "points": 0,
+        "max": 8,
+        "detail": "JSON-LD present (Answer, FAQPage, Question) but no Hotel/LodgingBusiness/Restaurant/FoodEstablishment entity.",
+        "fix": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours."
+      },
+      {
+        "id": "facts.schema-fields",
+        "category": "facts",
+        "label": "Key facts: address, hours, price range, phone",
+        "labelZh": "关键信息：地址、营业时间、价位、电话",
+        "status": "fail",
+        "points": 0,
+        "max": 7,
+        "detail": "No venue entity to read fields from."
+      },
+      {
+        "id": "facts.reservations",
+        "category": "facts",
+        "label": "Machine-readable reservations (acceptsReservations / ReserveAction)",
+        "labelZh": "机器可读的预订信息",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "acceptsReservations: not set; potentialAction ReserveAction: no.",
+        "fix": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability."
+      },
+      {
+        "id": "discovery.llms-txt",
+        "category": "discovery",
+        "label": "llms.txt",
+        "labelZh": "llms.txt 文件",
+        "status": "pass",
+        "points": 4,
+        "max": 4,
+        "detail": "Found (11476 bytes)."
+      },
+      {
+        "id": "discovery.markdown",
+        "category": "discovery",
+        "label": "Markdown for agents (Accept: text/markdown)",
+        "labelZh": "支持 Markdown 内容协商",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "Homepage returned text/html;charset=utf-8 for Accept: text/markdown.",
+        "fix": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge)."
+      },
+      {
+        "id": "discovery.sitemap",
+        "category": "discovery",
+        "label": "XML sitemap",
+        "labelZh": "XML 站点地图",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "No sitemap found in robots.txt or at /sitemap.xml.",
+        "fix": "Publish /sitemap.xml and reference it from robots.txt."
+      }
+    ],
+    "fixes": [
+      {
+        "priority": 10,
+        "text": "Allow user-triggered AI agents on booking paths (keep Disallow for training crawlers if you like). Protect the final submit step with rate limits, not robots rules.",
+        "checkId": "booking.paths-allowed"
+      },
+      {
+        "priority": 10,
+        "text": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability.",
+        "checkId": "facts.reservations"
+      },
+      {
+        "priority": 8,
+        "text": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours.",
+        "checkId": "facts.schema-venue"
+      },
+      {
+        "priority": 5,
+        "text": "Make the availability step deep-linkable (dates and guests in the URL), keep guest counts on handover, and avoid pop-ups over the date picker.",
+        "checkId": "booking.engine-agent-path"
+      },
+      {
+        "priority": 3,
+        "text": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge).",
+        "checkId": "discovery.markdown"
+      },
+      {
+        "priority": 3,
+        "text": "Publish /sitemap.xml and reference it from robots.txt.",
+        "checkId": "discovery.sitemap"
+      }
+    ]
+  },
+  "errors": []
+}

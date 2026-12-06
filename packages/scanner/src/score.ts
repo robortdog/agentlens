@@ -41,6 +41,22 @@ export function scoreScan(i: ScoreInputs): ScoreResult {
     ...discoveryChecks(i.discovery),
   ];
 
+  // robots.txt that could not be fetched (network error, bot wall, 5xx) is "unverified", not "allowed":
+  // only a clean 404 means "no rules".
+  const st = i.robots.status;
+  if (!i.robots.found && st !== 404 && st !== 410) {
+    for (const c of checks) {
+      if (["access.robots-user-agents", "access.robots-search", "booking.paths-allowed"].includes(c.id)) {
+        Object.assign(c, {
+          status: "warn",
+          points: 0,
+          detail: `robots.txt could not be read (${st === null ? "no response" : `HTTP ${st}`}), so these rules are unverified.`,
+          fix: undefined,
+        });
+      }
+    }
+  }
+
   const byCategory = { access: z(), booking: z(), facts: z(), discovery: z() } as Record<
     CheckCategory,
     { points: number; max: number }

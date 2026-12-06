@@ -48,10 +48,11 @@ export async function scan(input: string, opts: ScanOptions = {}): Promise<ScanR
   const access = compareAccess(browserProbe, agentProbe, detectCdn(homeBrowser.headers) ?? detectCdn(homeAgent.headers));
 
   // Prefer the content a browser sees; fall back to the agent's view.
-  const home: FetchRecord | null = !browserProbe.blocked ? homeBrowser : !agentProbe.blocked ? homeAgent : null;
+  const usable = (r: FetchRecord, blocked: boolean) => !blocked && r.status >= 200 && r.status < 400;
+  const home: FetchRecord | null = usable(homeBrowser, browserProbe.blocked) ? homeBrowser : usable(homeAgent, agentProbe.blocked) ? homeAgent : null;
   const finalUrl = home?.finalUrl ?? homeBrowser.finalUrl ?? start.toString();
   const finalOrigin = new URL(finalUrl).origin;
-  if (!home) errors.push("homepage: blocked or unreachable for both probes; content checks are based on no HTML");
+  if (!home) errors.push(`homepage: no usable HTML (browser ${homeBrowser.status || homeBrowser.error}, agent ${homeAgent.status || homeAgent.error}); content checks could not run`);
 
   // 4. llms.txt (on the final origin, which may differ after redirects)
   const llms = await fetcher(`${finalOrigin}/llms.txt`, { userAgent: SCANNER_UA, accept: "text/plain,text/markdown,*/*" });
@@ -106,10 +107,21 @@ export async function scan(input: string, opts: ScanOptions = {}): Promise<ScanR
       }
     }
   }
-  const booking = classifyBooking(pages, reservationPage);
+  const booking = classifyBooking(pages, reservationPage, opts.venue?.type);
 
-  // robots analysis also tests the discovered reservation path
-  const extraPaths = reservationPage.url ? [new URL(reservationPage.url).pathname] : [];
+  // robots analysis also tests the discovered reservation page and any booking URLs on the venue's own host
+  const finalHost = new URL(finalUrl).hostname;
+  const sameHostUrls = [
+    ...(reservationPage.url ? [reservationPage.url] : []),
+    ...booking.engines.flatMap((e) => e.evidence.map((x) => x.value)),
+  ].filter((u) => {
+    try {
+      return new URL(u).hostname === finalHost;
+    } catch {
+      return false;
+    }
+  });
+  const extraPaths = Array.from(new Set(sameHostUrls.map((u) => new URL(u).pathname + new URL(u).search))).slice(0, 8);
   const robotsResult = analyzeRobots(robots, robotsRes.status || null, extraPaths);
 
   // schema.org: homepage first, reservation page as a fallback source

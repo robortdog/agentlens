@@ -1,0 +1,22 @@
+slug,name,type,url,cloudflare_score,cloudflare_level,agent_test,notes
+capella-singapore,Capella Singapore,hotel,https://capellahotels.com/en/capella-singapore,38,L4 Agent-Integrated,"Perplexity Computer reached live room list (10 room types, from SGD 2,300/night) on SynXis in ~42s; adult count reset 2→1 on handover, agent fixed it",Only site in the Cloudflare scan serving Markdown to agents
+fullerton-hotel,The Fullerton Hotel Singapore,hotel,https://www.fullertonhotels.com/,25,L1,"Perplexity Computer reached live room list (14+ rooms, from SGD 490/night) on secure.fullertonhotels.com in ~45s; date picker range reset, cookie banner",Chat-mode AIs (ChatGPT/Gemini/Perplexity free) could not check availability
+raffles-singapore,Raffles Singapore,hotel,https://www.raffles.com/singapore/,25,L1,,robots.txt disallows /booking/
+mandarin-oriental-singapore,Mandarin Oriental Singapore,hotel,https://www.mandarinoriental.com/en/singapore/marina-bay,25,L1,,
+hotel-81,Hotel 81,hotel,https://www.hotel81.com.sg/,25,L1,,Redirects to wwhotels.com
+yotel-singapore,YOTEL Singapore,hotel,https://www.yotel.com/en/hotels/yotel-singapore,25,L1,,
+goodwood-park-hotel,Goodwood Park Hotel,hotel,https://www.goodwoodparkhotel.com/,25,L1,,
+shangri-la-singapore,Shangri-La Singapore,hotel,https://www.shangri-la.com/singapore/shangrila/,23,L1,,
+pan-pacific-singapore,Pan Pacific Singapore,hotel,https://www.panpacific.com/en/hotels-and-resorts/pp-marina.html,17,L0 Not Ready,,Includes PARKROYAL COLLECTION brand pages
+marina-bay-sands,Marina Bay Sands,hotel,https://www.marinabaysands.com/,,Scan failed (520),"Gemini Task reached live room list (7 room types, from USD 950/night) on MBS's own engine; no blocker",Blocks automated scanners
+hotel-fort-canning,Hotel Fort Canning,hotel,https://www.hotelfortcanning.com/,,Scan failed (530),,
+burnt-ends,Burnt Ends,restaurant,https://burntends.com.sg/,33,L1,,"Chat-mode AIs could not book; ChatGPT's reservation provider said ""not searchable"" and missed the Sunday closure"
+odette,Odette,restaurant,https://www.odetterestaurant.com/,33,L1,"Gemini Task read SevenRooms: 7:30pm Sat 19 Dec unavailable; offered 12:15/12:45 lunch + waitlist",
+paradise-group,Paradise Group,restaurant,https://www.paradisegp.com/,33,L1,,
+candlenut,Candlenut (COMO Dempsey),restaurant,https://comodempsey.sg/,33,L1,,
+jumbo-seafood,JUMBO Seafood,restaurant,https://www.jumboseafood.com.sg/,25,L1,"Perplexity Computer read TableCheck in ~43s: 4 pax Fri 18 Dec 7pm full, listed alternative slots 3:45–9:30pm; no login or captcha",
+din-tai-fung,Din Tai Fung Singapore,restaurant,https://www.dintaifung.com.sg/,25,L1,,
+long-beach-seafood,Long Beach Seafood,restaurant,https://www.longbeachseafood.com.sg/,25,L1,,
+ps-cafe,PS.Cafe,restaurant,https://www.pscafe.com/,25,L1,,
+ya-kun,Ya Kun Kaya Toast,restaurant,https://www.yakun.com/,0,L0,,No robots.txt or sitemap; redirects to app.yakun.com
+les-amis,Les Amis,restaurant,https://www.lesamis.com.sg/,,Scan failed (404),,

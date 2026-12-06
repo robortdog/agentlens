@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import type { BookingResult, EngineKind, EngineMatch } from "../types.js";
+import type { BookingResult, EngineKind, EngineMatch, VenueType } from "../types.js";
 import { registrableDomain } from "../http.js";
 
 export interface EngineSignature {
@@ -8,8 +8,14 @@ export interface EngineSignature {
   kind: EngineKind;
   /** Matched against hostnames of links / iframes / scripts / form actions. */
   hosts: RegExp[];
+  /** Matched against the full URL (white-labelled engines on the venue's own domain). */
+  urlPatterns?: RegExp[];
   /** Matched against inline script text (widgets that load from a CDN). */
   inline?: RegExp[];
+  /** URLs on the engine host that are not reservations (e.g. food ordering). */
+  exclude?: RegExp[];
+  /** Matched against the raw HTML (engine IDs in server-rendered page data). */
+  raw?: RegExp[];
   /** What we observed when AI agents used this engine (from our research). */
   agentNotes?: string[];
 }
@@ -21,7 +27,10 @@ export const ENGINE_SIGNATURES: EngineSignature[] = [
     name: "SynXis (Sabre)",
     kind: "hotel-engine",
     hosts: [/(^|\.)synxis\.com$/, /(^|\.)sabrehospitality\.com$/],
+    // White-label SynXis keeps its tell-tale query string: ?Hotel=123&Chain=456 (or /rez.aspx).
+    urlPatterns: [/[?&]hotel=\d+.*[?&]chain=\d+|[?&]chain=\d+.*[?&]hotel=\d+/i, /\/rez\.aspx/i],
     inline: [/be\.synxis\.com/],
+    raw: [/synXis(Id|HotelId|ChainId|HotelCode)\b/],
     agentNotes: [
       "Perplexity Computer reached live room rates on a SynXis engine in ~42s (Capella, Dec 2026).",
       "Observed friction: adult count reset from 2 to 1 on handover from the hotel site to the engine.",
@@ -141,12 +150,35 @@ export const ENGINE_SIGNATURES: EngineSignature[] = [
     hosts: [/(^|\.)inline\.app$/],
   },
   {
+    id: "bistrochat",
+    name: "BistroChat",
+    kind: "restaurant-platform",
+    hosts: [/(^|\.)bistrochat\.com$/],
+  },
+  {
+    id: "restaurants-sg",
+    name: "Restaurants.sg",
+    kind: "restaurant-platform",
+    hosts: [/(^|\.)restaurants\.sg$/],
+    exclude: [/online_ordering/i],
+  },
+  {
+    id: "umai",
+    name: "Umai",
+    kind: "restaurant-platform",
+    hosts: [/(^|\.)umai\.io$/],
+  },
+  {
     id: "google-reserve",
     name: "Google Reserve",
     kind: "restaurant-platform",
     hosts: [/(^|\.)reserve\.google\.com$/],
   },
 ];
+
+/** Query parameters that indicate a live availability search (dates / party size in the URL). */
+const AVAILABILITY_QUERY = /[?&](arrive|arrival|arrivaldate|checkin|check_in|checkindate|startdate|datein|fromdate|adults?|rooms?)=/i;
+const ENGINE_PATH = /\/(booking|book|reservations?)\/(search|availability|select|rooms?|results|step\d*|rates?)/i;
 
 /** Link text or URL fragments that suggest a booking / reservation entry point. */
 const BOOKING_HINT = /\b(book(ing)?( now| a table| your stay)?|reserv(e|ation|ations)|check availability|make a reservation|dine with us)\b/i;
@@ -181,7 +213,8 @@ export interface PageScan {
 /** Scans one HTML page for booking engines and booking entry points. */
 export function scanPage(html: string, pageUrl: string): PageScan {
   const $ = cheerio.load(html);
-  const siteDomain = registrableDomain(new URL(pageUrl).hostname);
+  const pageHost = new URL(pageUrl).hostname.toLowerCase();
+  const siteDomain = registrableDomain(pageHost);
   const found = new Map<string, EngineMatch>();
   const ownEngineUrls = new Set<string>();
   const bookingLinks = new Set<string>();
@@ -197,22 +230,41 @@ export function scanPage(html: string, pageUrl: string): PageScan {
     }
   };
 
-  const checkUrl = (raw: string | undefined, where: EngineMatch["evidence"][number]["where"], text = "") => {
+  const checkUrl = (
+    raw: string | undefined,
+    where: EngineMatch["evidence"][number]["where"],
+    text = "",
+    bookingContext = false,
+  ) => {
     if (!raw) return;
     const abs = resolve(raw, pageUrl);
     if (!abs) return;
     const host = hostOf(abs);
     if (!host) return;
     for (const sig of ENGINE_SIGNATURES) {
-      if (sig.hosts.some((re) => re.test(host))) add(sig, where, abs);
+      const hit = sig.hosts.some((re) => re.test(host)) || sig.urlPatterns?.some((re) => re.test(abs));
+      if (hit && !sig.exclude?.some((re) => re.test(abs))) add(sig, where, abs);
     }
-    if (where !== "link") return;
-    const looksLikeBooking = BOOKING_HINT.test(text) || BOOKING_PATH_HINT.test(new URL(abs).pathname);
+    if (where !== "link" && !bookingContext) return;
+    const looksLikeBooking =
+      bookingContext || BOOKING_HINT.test(text) || BOOKING_PATH_HINT.test(new URL(abs).pathname);
     if (!looksLikeBooking) return;
     bookingLinks.add(abs);
-    // A booking subdomain/path on the venue's own domain (e.g. secure.example.com/booking) = own/chain engine.
+    // An engine on the venue's own domain = own/chain engine: a booking subdomain
+    // (secure.example.com), a booking sub-host (permalink.example.com/booking/…), an engine-style
+    // path (/booking/search), or dates/guests in the query string.
     const sameSite = registrableDomain(host) === siteDomain;
-    if (sameSite && /^(secure|book|booking|reservations?|be|res)\./.test(host)) ownEngineUrls.add(abs);
+    if (!sameSite) return;
+    const u = new URL(abs);
+    const otherHost = host !== pageHost;
+    if (
+      /^(secure|book|booking|reservations?|be|res)\./.test(host) ||
+      (otherHost && BOOKING_PATH_HINT.test(u.pathname)) ||
+      ENGINE_PATH.test(u.pathname) ||
+      AVAILABILITY_QUERY.test(u.search)
+    ) {
+      ownEngineUrls.add(abs);
+    }
   };
 
   $("a[href]").each((_, el) => {
@@ -220,9 +272,20 @@ export function scanPage(html: string, pageUrl: string): PageScan {
     const text = `${a.text()} ${a.attr("aria-label") ?? ""} ${a.attr("title") ?? ""}`.replace(/\s+/g, " ").trim();
     checkUrl(a.attr("href"), "link", text);
   });
-  $("iframe[src]").each((_, el) => checkUrl($(el).attr("src"), "iframe"));
+  // Lazy-loading plugins move the real iframe URL into data-* attributes.
+  $("iframe").each((_, el) => {
+    for (const attr of ["src", "data-src", "data-lazy-src", "data-litespeed-src"]) {
+      const v = $(el).attr(attr);
+      if (v && v !== "about:blank") checkUrl(v, "iframe");
+    }
+  });
   $("script[src]").each((_, el) => checkUrl($(el).attr("src"), "script"));
-  $("form[action]").each((_, el) => checkUrl($(el).attr("action"), "form"));
+  $("form[action]").each((_, el) => checkUrl($(el).attr("action"), "form", "", BOOKING_HINT.test($(el).text())));
+  // Booking widgets often keep engine URLs in <select> options ("Select hotel" → engine URL).
+  $("option[value]").each((_, el) => {
+    const v = $(el).attr("value") ?? "";
+    if (/^https?:\/\//i.test(v)) checkUrl(v, "form", $(el).text(), true);
+  });
   // data-* attributes are often used by widgets ("data-href", "data-url", "data-booking-url").
   $("[data-href],[data-url],[data-booking-url],[data-src]").each((_, el) => {
     const n = $(el);
@@ -239,6 +302,11 @@ export function scanPage(html: string, pageUrl: string): PageScan {
   for (const sig of ENGINE_SIGNATURES) {
     for (const re of sig.inline ?? []) {
       const m = inlineText.match(re);
+      if (m) add(sig, "inline", m[0]);
+    }
+    // Server-rendered page data (often HTML-escaped JSON in attributes) can name the engine.
+    for (const re of sig.raw ?? []) {
+      const m = html.match(re);
       if (m) add(sig, "inline", m[0]);
     }
     // Hostnames that appear inside inline scripts (e.g. configs with booking URLs).
@@ -288,6 +356,7 @@ export function pickReservationPage(scan: PageScan, homepageUrl: string): string
 export function classifyBooking(
   pages: PageScan[],
   reservationPage: BookingResult["reservationPage"],
+  venueType?: VenueType,
 ): BookingResult {
   const merged = new Map<string, EngineMatch>();
   for (const p of pages) {
@@ -307,9 +376,15 @@ export function classifyBooking(
     });
   }
   const engines = [...merged.values()].sort((a, b) => b.evidence.length - a.evidence.length);
-  // Third-party engines with direct link evidence beat inline mentions; own engine is the fallback.
+  // The engine that matches the venue type wins (a hotel's room engine beats the SevenRooms link of
+  // its restaurant); then direct link evidence beats inline mentions; own engine is the fallback.
+  const kindBonus = (k: EngineKind): number => {
+    if (venueType === "hotel") return k === "hotel-engine" ? 30 : k === "own-engine" ? 20 : 0;
+    if (venueType === "restaurant") return k === "restaurant-platform" ? 30 : k === "own-engine" ? 5 : 10;
+    return k === "own-engine" ? 0 : 10;
+  };
   const rank = (e: EngineMatch) =>
-    (e.kind === "own-engine" ? 0 : 10) + (e.evidence.some((x) => x.where !== "inline") ? 5 : 0) + e.evidence.length;
+    kindBonus(e.kind) + (e.evidence.some((x) => x.where !== "inline") ? 5 : 0) + Math.min(e.evidence.length, 5);
   const primary = engines.length ? [...engines].sort((a, b) => rank(b) - rank(a))[0] : null;
   const phone = pages.some((p) => p.phone);
   const email = pages.some((p) => p.email);

@@ -43,3 +43,10 @@ test("discovery helpers reject HTML soft-404s", () => {
   assert.equal(isSitemap(record("https://x/sitemap.xml", 200, fixture("sitemap.xml"))), true);
   assert.equal(isSitemap(record("https://x/sitemap.xml", 200, "<!doctype html><html></html>")), false);
 });
+
+test("timeouts on both probes count as a silent block, not unreachable", () => {
+  const slow = { ...record("https://x.example/", 0, ""), error: "timeout" };
+  const b = evaluateProbe("browser", "b", slow);
+  assert.ok(b.markers[0].startsWith("no response"));
+  assert.equal(compareAccess(b, evaluateProbe("a", "a", slow), null).verdict, "all-blocked");
+});

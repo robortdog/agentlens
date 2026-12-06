@@ -2,7 +2,7 @@ export { scan } from "./scan.js";
 export type { ScanOptions } from "./scan.js";
 export { scoreScan, gradeFor, AGENT_PROVEN_ENGINES } from "./score.js";
 export { formatSummary } from "./report.js";
-export { runBatch, parseCsv, toVenues, toLeaderboard } from "./batch.js";
+export { runBatch, rebuildIndex, parseCsv, toVenues, toLeaderboard } from "./batch.js";
 export type { LeaderboardEntry, VenueRow } from "./batch.js";
 export { analyzeRobots, parseRobots, isAllowed, AI_AGENTS } from "./checks/robots.js";
 export { analyzeSchema } from "./checks/schema.js";

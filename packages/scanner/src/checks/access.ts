@@ -51,7 +51,7 @@ export function evaluateProbe(label: string, userAgent: string, r: FetchRecord):
     blocked: blockedStatus || hits.length > 0,
     challenge,
     vendor: hits[0]?.vendor ?? null,
-    markers: hits.map((h) => h.label),
+    markers: [...hits.map((h) => h.label), ...(r.error === "timeout" ? ["no response before timeout (possible silent bot block)"] : [])],
     bytes: r.body.length,
     error: r.error,
   };
@@ -59,7 +59,8 @@ export function evaluateProbe(label: string, userAgent: string, r: FetchRecord):
 
 export function compareAccess(browser: ProbeOutcome, agent: ProbeOutcome, cdn: string | null): BotAccessResult {
   let verdict: AccessVerdict;
-  if (browser.status === null && agent.status === null) verdict = "unreachable";
+  const dead = (p: ProbeOutcome) => p.status === null && p.error !== "timeout";
+  if (dead(browser) && dead(agent)) verdict = "unreachable";
   else if (browser.blocked && agent.blocked) verdict = "all-blocked";
   else if (agent.blocked && agent.challenge) verdict = "agent-challenged";
   else if (agent.blocked) verdict = "agent-blocked";

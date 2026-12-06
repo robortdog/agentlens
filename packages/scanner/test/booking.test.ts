@@ -57,3 +57,34 @@ test("registrable domain handles .com.sg", () => {
   assert.equal(registrableDomain("www.raffles.com"), "raffles.com");
   assert.equal(registrableDomain("comodempsey.sg"), "comodempsey.sg");
 });
+
+test("white-labelled SynXis in a hotel-picker <select> is detected as SynXis, with an own-domain engine", () => {
+  const html = `<form><select>
+    <option value="" selected disabled>Select Hotel</option>
+    <option value="https://secure.grandmarina.example?Hotel=27212&Chain=10237&template=rX&start=availresults">Grand Marina</option>
+  </select><button>Book now</button></form>`;
+  const b = classifyBooking([scanPage(html, "https://www.grandmarina.example/")], noRes);
+  assert.equal(b.primary?.id, "synxis");
+  assert.equal(b.primary?.evidence[0].where, "form");
+  assert.ok(b.engines.some((e) => e.id === "own"));
+});
+
+test("hotel venue prefers its own room engine over a restaurant platform link", () => {
+  const html = `<a href="https://www.sevenrooms.com/reservations/hotel-grill">Reserve a table</a>
+    <a href="https://permalink.grandhotel.example/booking/search?hotelCodes=a1">Book your stay</a>
+    <iframe data-litespeed-src="https://book.bistrochat.com/grill" src="about:blank"></iframe>`;
+  const p = scanPage(html, "https://www.grandhotel.example/");
+  assert.equal(classifyBooking([p], noRes, "hotel").primary?.id, "own");
+  assert.equal(classifyBooking([p], noRes, "restaurant").primary?.kind, "restaurant-platform");
+  assert.ok(p.engines.some((e) => e.id === "bistrochat" && e.evidence[0].where === "iframe"));
+});
+
+test("SynXis IDs in server-rendered page data are detected", () => {
+  const html = `<div data-props="{&quot;synXisId&quot;: &quot;26LOT6&quot;}"></div>`;
+  assert.equal(scanPage(html, "https://h.example/").engines[0]?.id, "synxis");
+});
+
+test("food-ordering links on a reservation platform host are not reservations", () => {
+  const html = '<a href="https://www.restaurants.sg/modules/online_ordering/dist/home/0?restaurant=X">Order</a>';
+  assert.equal(scanPage(html, "https://r.example/").engines.length, 0);
+});

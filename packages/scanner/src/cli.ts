@@ -1,7 +1,7 @@
 import path from "node:path";
 import { writeFile } from "node:fs/promises";
 import { scan } from "./scan.js";
-import { runBatch } from "./batch.js";
+import { rebuildIndex, runBatch } from "./batch.js";
 import { formatSummary } from "./report.js";
 import { SCANNER_VERSION } from "./http.js";
 
@@ -10,6 +10,7 @@ const HELP = `AgentLens ${SCANNER_VERSION} — can AI agents book with you?
 Usage
   agentlens scan <url> [--json] [--out file.json]
   agentlens batch <venues.csv> [--out dir] [--only slug1,slug2]
+  agentlens index <results-dir>        rebuild index.json from saved results
 
 Options
   --json         print the JSON result only (no human summary)
@@ -55,6 +56,12 @@ async function main(argv: string[]): Promise<number> {
     const only = arg(rest, "--only")?.split(",").map((s) => s.trim()).filter(Boolean);
     const results = await runBatch(target, outDir, { only, log: (s) => console.log(s) });
     console.log(`\nWrote ${results.length} results + index.json to ${outDir}`);
+    return 0;
+  }
+  if (cmd === "index") {
+    const dir = target ?? "data/results";
+    const { count } = await rebuildIndex(dir);
+    console.log(`Rebuilt ${dir}/index.json from ${count} results`);
     return 0;
   }
   console.error(`Unknown command "${cmd}"\n\n${HELP}`);

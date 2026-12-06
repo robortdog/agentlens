@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "scanner": {
+    "name": "agentlens",
+    "version": "0.1.0",
+    "userAgent": "AgentLens/0.1.0 (agent-readiness scanner; read-only; open source)"
+  },
+  "scannedAt": "2026-12-06T02:24:08.876Z",
+  "input": "https://www.shangri-la.com/singapore/shangrila/",
+  "url": "https://www.shangri-la.com/singapore/shangrila/",
+  "finalUrl": "https://www.shangri-la.com/singapore/shangrila/",
+  "host": "www.shangri-la.com",
+  "venue": {
+    "name": "Shangri-La Singapore",
+    "type": "hotel",
+    "slug": "shangri-la-singapore",
+    "research": {
+      "cloudflareScore": 23,
+      "cloudflareLevel": "L1",
+      "agentTest": null,
+      "notes": null
+    }
+  },
+  "requests": 6,
+  "robots": {
+    "found": false,
+    "status": 403,
+    "sitemaps": [],
+    "agents": [
+      {
+        "token": "ChatGPT-User",
+        "operator": "OpenAI",
+        "category": "user-agent",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Perplexity-User",
+        "operator": "Perplexity",
+        "category": "user-agent",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-User",
+        "operator": "Anthropic",
+        "category": "user-agent",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "MistralAI-User",
+        "operator": "Mistral",
+        "category": "user-agent",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "category": "search",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "PerplexityBot",
+        "operator": "Perplexity",
+        "category": "search",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "category": "search",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "GPTBot",
+        "operator": "OpenAI",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Google-Extended",
+        "operator": "Google",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "ClaudeBot",
+        "operator": "Anthropic",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Applebot-Extended",
+        "operator": "Apple",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "CCBot",
+        "operator": "Common Crawl",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Bytespider",
+        "operator": "ByteDance",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "meta-externalagent",
+        "operator": "Meta",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      },
+      {
+        "token": "Amazonbot",
+        "operator": "Amazon",
+        "category": "training",
+        "matchedGroup": null,
+        "blockedSite": false,
+        "blockedBookingPaths": []
+      }
+    ],
+    "bookingPathsChecked": [
+      "/booking",
+      "/booking/",
+      "/book",
+      "/reservations",
+      "/reservations/",
+      "/reservation",
+      "/reserve",
+      "/rooms"
+    ],
+    "bookingPathsDisallowedForAll": []
+  },
+  "discovery": {
+    "llmsTxt": {
+      "found": false,
+      "status": 403,
+      "bytes": 0,
+      "url": "https://www.shangri-la.com/llms.txt"
+    },
+    "markdown": {
+      "supported": false,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    "sitemap": {
+      "found": false,
+      "url": null,
+      "source": null
+    }
+  },
+  "schema": {
+    "jsonLdBlocks": 0,
+    "parseErrors": 0,
+    "allTypes": [],
+    "relevant": [],
+    "best": null
+  },
+  "booking": {
+    "primary": null,
+    "engines": [],
+    "kind": "none",
+    "reservationPage": {
+      "url": null,
+      "fetched": false,
+      "status": null
+    },
+    "contact": {
+      "phone": false,
+      "email": false
+    },
+    "agentNotes": []
+  },
+  "access": {
+    "browser": {
+      "label": "browser",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "status": 403,
+      "blocked": true,
+      "challenge": true,
+      "vendor": "cloudflare",
+      "markers": [
+        "cf-mitigated: challenge",
+        "Cloudflare challenge page"
+      ],
+      "bytes": 5450
+    },
+    "agent": {
+      "label": "ai-agent",
+      "userAgent": "Mozilla/5.0 (compatible; AgentLens-UserAgent/0.1.0; AI agent acting on behalf of a user)",
+      "status": 403,
+      "blocked": true,
+      "challenge": true,
+      "vendor": "cloudflare",
+      "markers": [
+        "cf-mitigated: challenge",
+        "Cloudflare challenge page"
+      ],
+      "bytes": 5634
+    },
+    "verdict": "all-blocked",
+    "cdn": "Cloudflare"
+  },
+  "score": {
+    "total": 6,
+    "max": 100,
+    "grade": "E",
+    "tier": "Invisible to agents",
+    "tierZh": "代理不可见",
+    "byCategory": {
+      "access": {
+        "points": 6,
+        "max": 30
+      },
+      "booking": {
+        "points": 0,
+        "max": 35
+      },
+      "facts": {
+        "points": 0,
+        "max": 25
+      },
+      "discovery": {
+        "points": 0,
+        "max": 10
+      }
+    },
+    "checks": [
+      {
+        "id": "access.agent-reachable",
+        "category": "access",
+        "label": "Homepage loads for a declared AI agent",
+        "labelZh": "声明为 AI 代理时首页可访问",
+        "status": "warn",
+        "points": 6,
+        "max": 15,
+        "detail": "Both the browser-UA and AI-agent requests were blocked (HTTP 403 / HTTP 403, cf-mitigated: challenge, Cloudflare challenge page). Automated clients from data centres are walled off. Agent modes that drive a real remote browser may still get through (Marina Bay Sands blocked scanners but Gemini Task reached live rates), so this is partial credit, not zero.",
+        "fix": "Review bot-protection rules: blanket blocks of non-residential traffic also stop legitimate AI agents and make your site unverifiable to them."
+      },
+      {
+        "id": "access.robots-user-agents",
+        "category": "access",
+        "label": "robots.txt lets user-triggered AI agents in",
+        "labelZh": "robots.txt 允许用户触发的 AI 代理",
+        "status": "warn",
+        "points": 0,
+        "max": 10,
+        "detail": "robots.txt could not be read (HTTP 403), so these rules are unverified."
+      },
+      {
+        "id": "access.robots-search",
+        "category": "access",
+        "label": "AI search crawlers can index the site",
+        "labelZh": "AI 搜索爬虫可以索引网站",
+        "status": "warn",
+        "points": 0,
+        "max": 5,
+        "detail": "robots.txt could not be read (HTTP 403), so these rules are unverified."
+      },
+      {
+        "id": "access.robots-training",
+        "category": "access",
+        "label": "Training crawlers (informational)",
+        "labelZh": "训练爬虫（仅供参考）",
+        "status": "info",
+        "points": 0,
+        "max": 0,
+        "detail": "No training crawler is blocked. Not scored."
+      },
+      {
+        "id": "booking.engine-detected",
+        "category": "booking",
+        "label": "Online booking engine found from the website",
+        "labelZh": "网站上可找到在线预订入口",
+        "status": "fail",
+        "points": 0,
+        "max": 15,
+        "detail": "No booking engine, booking link or contact link was found on the homepage or reservation page.",
+        "fix": "Link a real online booking engine (with live availability) from the homepage, using a plain <a href> link with the word 'Book' or 'Reserve'."
+      },
+      {
+        "id": "booking.engine-agent-path",
+        "category": "booking",
+        "label": "Booking engine has a known agent path",
+        "labelZh": "预订引擎已验证可被代理操作",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "No online engine to assess."
+      },
+      {
+        "id": "booking.paths-allowed",
+        "category": "booking",
+        "label": "Booking paths are not disallowed in robots.txt",
+        "labelZh": "robots.txt 未屏蔽预订路径",
+        "status": "warn",
+        "points": 0,
+        "max": 10,
+        "detail": "robots.txt could not be read (HTTP 403), so these rules are unverified."
+      },
+      {
+        "id": "facts.schema-venue",
+        "category": "facts",
+        "label": "schema.org Hotel / Restaurant markup",
+        "labelZh": "schema.org 酒店/餐厅结构化数据",
+        "status": "fail",
+        "points": 0,
+        "max": 8,
+        "detail": "No JSON-LD structured data on the homepage.",
+        "fix": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours."
+      },
+      {
+        "id": "facts.schema-fields",
+        "category": "facts",
+        "label": "Key facts: address, hours, price range, phone",
+        "labelZh": "关键信息：地址、营业时间、价位、电话",
+        "status": "fail",
+        "points": 0,
+        "max": 7,
+        "detail": "No venue entity to read fields from."
+      },
+      {
+        "id": "facts.reservations",
+        "category": "facts",
+        "label": "Machine-readable reservations (acceptsReservations / ReserveAction)",
+        "labelZh": "机器可读的预订信息",
+        "status": "fail",
+        "points": 0,
+        "max": 10,
+        "detail": "acceptsReservations: not set; potentialAction ReserveAction: no.",
+        "fix": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability."
+      },
+      {
+        "id": "discovery.llms-txt",
+        "category": "discovery",
+        "label": "llms.txt",
+        "labelZh": "llms.txt 文件",
+        "status": "fail",
+        "points": 0,
+        "max": 4,
+        "detail": "Not found at https://www.shangri-la.com/llms.txt.",
+        "fix": "Publish /llms.txt: a short Markdown summary with your booking link, room/menu pages, hours, and policies."
+      },
+      {
+        "id": "discovery.markdown",
+        "category": "discovery",
+        "label": "Markdown for agents (Accept: text/markdown)",
+        "labelZh": "支持 Markdown 内容协商",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "Homepage returned text/html; charset=UTF-8 for Accept: text/markdown.",
+        "fix": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge)."
+      },
+      {
+        "id": "discovery.sitemap",
+        "category": "discovery",
+        "label": "XML sitemap",
+        "labelZh": "XML 站点地图",
+        "status": "fail",
+        "points": 0,
+        "max": 3,
+        "detail": "No sitemap found in robots.txt or at /sitemap.xml.",
+        "fix": "Publish /sitemap.xml and reference it from robots.txt."
+      }
+    ],
+    "fixes": [
+      {
+        "priority": 15,
+        "text": "Link a real online booking engine (with live availability) from the homepage, using a plain <a href> link with the word 'Book' or 'Reserve'.",
+        "checkId": "booking.engine-detected"
+      },
+      {
+        "priority": 10,
+        "text": "Declare \"acceptsReservations\" with your booking URL and a \"potentialAction\": {\"@type\": \"ReserveAction\", \"target\": \"<booking URL with {date} placeholders>\"} so agents can jump straight to availability.",
+        "checkId": "facts.reservations"
+      },
+      {
+        "priority": 9,
+        "text": "Review bot-protection rules: blanket blocks of non-residential traffic also stop legitimate AI agents and make your site unverifiable to them.",
+        "checkId": "access.agent-reachable"
+      },
+      {
+        "priority": 8,
+        "text": "Add a JSON-LD block with @type Hotel (or Restaurant), name, address, telephone, priceRange and openingHours.",
+        "checkId": "facts.schema-venue"
+      },
+      {
+        "priority": 4,
+        "text": "Publish /llms.txt: a short Markdown summary with your booking link, room/menu pages, hours, and policies.",
+        "checkId": "discovery.llms-txt"
+      },
+      {
+        "priority": 3,
+        "text": "Serve a Markdown version of key pages when agents send Accept: text/markdown (many CDNs can do this at the edge).",
+        "checkId": "discovery.markdown"
+      },
+      {
+        "priority": 3,
+        "text": "Publish /sitemap.xml and reference it from robots.txt.",
+        "checkId": "discovery.sitemap"
+      }
+    ]
+  },
+  "errors": [
+    "homepage: no usable HTML (browser 403, agent 403); content checks could not run"
+  ]
+}

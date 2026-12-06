@@ -108,3 +108,25 @@ test("CSV parsing handles quotes and builds a sorted leaderboard", () => {
   assert.throws(() => toVenues([{ slug: "x", name: "x", type: "bar", url: "" }]));
   assert.deepEqual(toLeaderboard([]), []);
 });
+
+test("robots.txt that cannot be fetched is unverified, not a free pass", async () => {
+  const f = fakeFetcher({
+    [`${BASE}/robots.txt`]: () => ({ status: 503, body: "busy" }),
+    [`${BASE}/`]: () => ({ status: 200, body: fixture("hotel-home.html") }),
+  });
+  const r = await scan(BASE, { fetcher: f, delayMs: 0 });
+  const ua = r.score.checks.find((c) => c.id === "access.robots-user-agents")!;
+  assert.equal(ua.points, 0);
+  assert.match(ua.detail, /unverified/);
+});
+
+test("a booking URL on the venue host that robots disallows fails the booking-paths check", async () => {
+  const f = fakeFetcher({
+    [`${BASE}/robots.txt`]: () => ({ status: 200, body: "User-agent: *\nDisallow: /*?offerCode=\n" }),
+    [`${BASE}/`]: () => ({ status: 200, body: `<a href="${BASE}/booking/search.html?offerCode=&flow=tf">Book</a>` }),
+  });
+  const r = await scan(BASE, { fetcher: f, delayMs: 0, venue: { name: "X", type: "hotel", slug: "x" } });
+  assert.equal(r.booking.primary?.id, "own");
+  assert.ok(r.robots.bookingPathsDisallowedForAll.includes("/booking/search.html?offerCode=&flow=tf"));
+  assert.equal(r.score.checks.find((c) => c.id === "booking.paths-allowed")!.status, "fail");
+});
