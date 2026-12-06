@@ -1,8 +1,13 @@
 // Regenerates the dashboard favicons from the Logo glyph (components/Logo.tsx).
-// Usage: node scripts/generate-favicons.cjs   (from the repo root; uses the sharp copy Next installs)
-const path = require("path"), fs = require("fs");
-const root = path.join(__dirname, "..");
-const sharp = require(path.join(root, "node_modules/sharp"));
+// Usage: node scripts/generate-favicons.mjs   (from the repo root; uses the sharp copy Next installs)
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+// sharp is a dependency of next; resolve it from the web app.
+const sharp = createRequire(path.join(root, "apps/web/package.json"))("sharp");
 const app = path.join(root, "apps/web/app");
 const glyph = (sw) => `<g transform="translate(12 12) scale(.74) translate(-12.2 -12.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="10.5" cy="10.5" r="6.5" stroke-width="${sw}"/>
@@ -22,7 +27,7 @@ const appleSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 </svg>`;
 fs.writeFileSync(path.join(app, "icon.svg"), iconSvg);
 const png = (svg, n) => sharp(Buffer.from(svg), { density: 72 * n / 24 * 4 }).resize(n, n).png({ compressionLevel: 9 }).toBuffer();
-(async () => {
+{
   fs.writeFileSync(path.join(app, "icon.png"), await png(iconSvg, 32));
   fs.writeFileSync(path.join(app, "apple-icon.png"), await png(appleSvg, 180));
   // favicon.ico with PNG-encoded 16/32/48 entries (supported by every current browser).
@@ -38,4 +43,4 @@ const png = (svg, n) => sharp(Buffer.from(svg), { density: 72 * n / 24 * 4 }).re
     off += imgs[i].length;
   });
   fs.writeFileSync(path.join(app, "favicon.ico"), Buffer.concat([head, ...imgs]));
-})();
+}
