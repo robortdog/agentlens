@@ -20,6 +20,8 @@ export interface Row {
   access: { en: string; tone: Tone };
   cloudflare: string;
   agentTest: boolean;
+  /** Journey outcome, if a journey has been run for this venue. */
+  journey: { en: string; tone: Tone; replay: boolean } | null;
 }
 
 const TABS = [
@@ -68,6 +70,9 @@ export function Leaderboard({ rows }: { rows: Row[] }) {
               <th>
                 Booking engine <span className="zh">预订引擎</span>
               </th>
+              <th title="Agent journey outcome; R = offline replay of the round-2 field test">
+                Journey <span className="zh">代理旅程</span>
+              </th>
               <th className="hide-sm">
                 Bot access <span className="zh">访问</span>
               </th>
@@ -98,6 +103,18 @@ export function Leaderboard({ rows }: { rows: Row[] }) {
                 <td>
                   <span className="chip">{r.engine}</span>
                   {r.engineProven && <div className="proven">✓ agents reached availability</div>}
+                </td>
+                <td className="journey-cell">
+                  {r.journey ? (
+                    <Link href={`/journeys/${r.slug}/`} onClick={(e) => e.stopPropagation()} title={r.journey.replay ? "Offline replay of the round-2 field test" : "Live run"}>
+                      <StatusChip tone={r.journey.tone}>
+                        {r.journey.en}
+                        {r.journey.replay ? <span className="replay-tag" style={{ marginLeft: 4 }}>R</span> : null}
+                      </StatusChip>
+                    </Link>
+                  ) : (
+                    <span className="chip muted">—</span>
+                  )}
                 </td>
                 <td className="hide-sm">
                   <StatusChip tone={r.access.tone}>{r.access.en}</StatusChip>

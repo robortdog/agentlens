@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AGENT_MODE, CHAT_MODE, TAKEAWAYS } from "@/lib/research";
+import { ACCESS_LABEL, engineLabel, loadResults } from "@/lib/data";
+import { loadJourney, loadJourneyIndex } from "@/lib/journeys";
+import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
+import { StatusChip } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Research" };
 
@@ -13,6 +17,75 @@ function Pips({ yes, total }: { yes: number; total: number }) {
         </span>
       ))}
     </div>
+  );
+}
+
+function ScoreVsJourney() {
+  const results = new Map(loadResults().map((r) => [r.venue!.slug, r]));
+  const rows = loadJourneyIndex()
+    .map((j) => ({ j, t: loadJourney(j.slug)!, r: results.get(j.slug) }))
+    .filter((x) => x.r)
+    .sort((a, b) => b.r!.score.total - a.r!.score.total);
+  if (!rows.length) return null;
+  const reached = rows.filter((x) => x.j.outcome === "reached_availability");
+  const scores = reached.map((x) => x.r!.score.total);
+  const lo = Math.min(...scores);
+  const hi = Math.max(...scores);
+  return (
+    <section className="block">
+      <div className="section-head">
+        <div>
+          <h2>
+            Scanner score vs agent journey <span className="zh">扫描评分 vs 代理旅程</span>
+          </h2>
+          <p>
+            {reached.length} of {rows.length} journeys reached live availability, on sites scoring from {lo} to {hi} on the AgentLens
+            scan. A low or failed scan does not mean an agent cannot book — a walled site can still be operable in a real browser.
+            What varies is the friction on the way.
+          </p>
+        </div>
+      </div>
+      <div className="card table-wrap">
+        <table className="plain">
+          <thead>
+            <tr>
+              <th>Venue</th>
+              <th>Scan score</th>
+              <th>Scanner saw</th>
+              <th>Bot access (scripts)</th>
+              <th>Journey</th>
+              <th>Friction on the way</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ j, t, r }) => {
+              const access = ACCESS_LABEL[r!.access.verdict];
+              return (
+                <tr key={j.slug}>
+                  <td>
+                    <Link href={`/journeys/${j.slug}/`}>{j.name}</Link> {j.mode === "replay" && <ReplayTag />}
+                  </td>
+                  <td className="tnum">
+                    {r!.score.total} ({r!.score.grade})
+                  </td>
+                  <td>{engineLabel(r!)}</td>
+                  <td>
+                    <StatusChip tone={access.tone}>{access.en}</StatusChip>
+                  </td>
+                  <td>
+                    <OutcomeChip outcome={j.outcome} short />
+                    <div style={{ fontSize: 12.5, color: "var(--ink-2)", marginTop: 4 }}>via {t.engineHost ?? t.venue.host}</div>
+                  </td>
+                  <td>
+                    <FrictionBadges kinds={j.friction} />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
@@ -95,6 +168,8 @@ export default function Research() {
           </table>
         </div>
       </section>
+
+      <ScoreVsJourney />
 
       <section className="block">
         <div className="section-head">

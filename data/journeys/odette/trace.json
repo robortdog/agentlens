@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "runner": {
+    "name": "agentlens-journey",
+    "version": "0.2.0"
+  },
+  "mode": "replay",
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Gemini Task read SevenRooms — 7:30 pm Sat 19 Dec unavailable; 12:15 pm and 12:45 pm lunch offered, plus a waitlist. Duration was not recorded and party size (2) is assumed. Page content is a simplified reconstruction.",
+  "policy": {
+    "kind": "scripted"
+  },
+  "startedAt": "2026-12-05T00:00:00.000Z",
+  "venue": {
+    "slug": "odette",
+    "name": "Odette",
+    "url": "https://www.odetterestaurant.com/",
+    "host": "www.odetterestaurant.com"
+  },
+  "request": {
+    "type": "restaurant",
+    "date": "2026-12-19",
+    "time": "19:30",
+    "party": 2
+  },
+  "outcome": "reached_availability",
+  "outcomeDetail": "SevenRooms: 7:30 pm unavailable; lunch and waitlist offered",
+  "durationMs": 29100,
+  "steps": [
+    {
+      "n": 1,
+      "t": 3000,
+      "url": "https://www.odetterestaurant.com/",
+      "title": "Odette | Modern French Restaurant, Singapore",
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "01-open.jpg",
+      "durationMs": 3000,
+      "note": "Opened the venue site"
+    },
+    {
+      "n": 2,
+      "t": 11900,
+      "url": "https://www.sevenrooms.com/reservations/odette",
+      "title": "Odette - Reservations",
+      "action": {
+        "kind": "click",
+        "ref": "e1"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "link",
+        "name": "Reservations",
+        "tag": "a"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "02-click.jpg",
+      "durationMs": 5900
+    },
+    {
+      "n": 3,
+      "t": 15800,
+      "url": "https://www.sevenrooms.com/reservations/odette",
+      "title": "Odette - Reservations",
+      "action": {
+        "kind": "type",
+        "ref": "e2",
+        "value": "2026-12-19"
+      },
+      "target": {
+        "ref": "e2",
+        "role": "textbox",
+        "name": "Date",
+        "tag": "input",
+        "inputType": "date"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "03-type.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 4,
+      "t": 18700,
+      "url": "https://www.sevenrooms.com/reservations/odette",
+      "title": "Odette - Reservations",
+      "action": {
+        "kind": "select",
+        "ref": "e3",
+        "value": "7:30 PM"
+      },
+      "target": {
+        "ref": "e3",
+        "role": "combobox",
+        "name": "Time",
+        "tag": "select"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "04-select.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 5,
+      "t": 26100,
+      "url": "https://www.sevenrooms.com/reservations/odette?date=2026-12-19&party_size=2&time=19:30",
+      "title": "Odette - Reservations",
+      "action": {
+        "kind": "click",
+        "ref": "e4"
+      },
+      "target": {
+        "ref": "e4",
+        "role": "button",
+        "name": "Search",
+        "tag": "button"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "05-click.jpg",
+      "durationMs": 5400
+    }
+  ],
+  "friction": [],
+  "safety": [],
+  "availability": {
+    "requested": "unavailable",
+    "headline": "7:30 pm unavailable; 12:15 / 12:45 lunch + waitlist",
+    "options": [
+      {
+        "label": "12:15 pm"
+      },
+      {
+        "label": "12:45 pm"
+      },
+      {
+        "label": "Waitlist"
+      }
+    ]
+  },
+  "engineHost": "www.sevenrooms.com",
+  "domains": [
+    "www.odetterestaurant.com",
+    "www.sevenrooms.com"
+  ],
+  "budget": {
+    "maxSteps": 40,
+    "maxMs": 240000
+  },
+  "observed": {
+    "agent": "Gemini Task mode",
+    "date": "2026-12-05"
+  }
+}

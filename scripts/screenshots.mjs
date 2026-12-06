@@ -33,8 +33,11 @@ const SHOTS = [
   ["leaderboard-dark.png", "/", "dark", 1440, 1500],
   ["venue-detail.png", "/venue/fullerton-hotel/", "light", 1440, 1900],
   ["venue-detail-dark.png", "/venue/odette/", "dark", 1440, 1900],
-  ["research.png", "/research/", "light", 1440, 1700],
+  ["research.png", "/research/", "light", 1440, 2700],
   ["mobile.png", "/", "light", 500, 1600],
+  ["journeys.png", "/journeys/", "light", 1440, 1300],
+  ["journey-timeline.png", "/journeys/capella-singapore/", "light", 1440, 1900],
+  ["journey-timeline-dark.png", "/journeys/fullerton-hotel/", "dark", 1440, 2500],
 ];
 
 for (const [name, route, theme, w, h] of SHOTS) {

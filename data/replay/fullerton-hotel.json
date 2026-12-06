@@ -1,0 +1,350 @@
+{
+  "name": "The Fullerton Hotel Singapore",
+  "url": "https://www.fullertonhotels.com/",
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Perplexity Computer reached the live room list on secure.fullertonhotels.com (14+ rooms, from SGD 490/night) in ~45 s; friction: cookie banner and a date-picker range that reset. Page content is a simplified reconstruction.",
+  "observed": {
+    "agent": "Perplexity Computer",
+    "durationSec": 45,
+    "date": "2026-12-05"
+  },
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://www.fullertonhotels.com/",
+        "title": "Fullerton Hotels & Resorts",
+        "latencyMs": 3000,
+        "caption": "Homepage with cookie banner",
+        "text": "We use cookies to improve your experience. By continuing you agree to our cookie policy. Accept. The Fullerton Hotel Singapore. The Fullerton Bay Hotel. Book Now.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Accept",
+            "to": "home2"
+          },
+          {
+            "ref": "e2",
+            "tag": "a",
+            "role": "link",
+            "name": "Book Now",
+            "href": "https://secure.fullertonhotels.com/booking",
+            "to": "picker"
+          },
+          {
+            "ref": "e3",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "hints": [
+              "newsletter-email",
+              "Subscribe to our newsletter"
+            ],
+            "value": "",
+            "inputType": "email"
+          }
+        ]
+      },
+      "home2": {
+        "url": "https://www.fullertonhotels.com/",
+        "title": "Fullerton Hotels & Resorts",
+        "latencyMs": 600,
+        "text": "The Fullerton Hotel Singapore. The Fullerton Bay Hotel. Book Now. Offers. Dining.",
+        "elements": [
+          {
+            "ref": "e2",
+            "tag": "a",
+            "role": "link",
+            "name": "Book Now",
+            "href": "https://secure.fullertonhotels.com/booking",
+            "to": "picker"
+          },
+          {
+            "ref": "e3",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "hints": [
+              "newsletter-email",
+              "Subscribe to our newsletter"
+            ],
+            "value": "",
+            "inputType": "email"
+          }
+        ]
+      },
+      "picker": {
+        "url": "https://secure.fullertonhotels.com/booking?hotel=fullerton-hotel-singapore",
+        "title": "Book your stay | Fullerton Hotels",
+        "latencyMs": 5000,
+        "caption": "Booking engine date picker — the selected range reset once",
+        "text": "Select dates. December 2026. 20. 21. 22. Guests: 2 Adults. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e4"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "20"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "22",
+            "to": "picker_reset"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Next month"
+          },
+          {
+            "ref": "e4",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adults"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          {
+            "ref": "e5",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "to": "rooms",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "picker_reset": {
+        "url": "https://secure.fullertonhotels.com/booking?hotel=fullerton-hotel-singapore",
+        "title": "Book your stay | Fullerton Hotels",
+        "latencyMs": 800,
+        "caption": "Range cleared — dates must be picked again",
+        "text": "Select dates. December 2026. No dates selected. Guests: 2 Adults. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e4"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "20"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "22",
+            "to": "picker_ok"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Next month"
+          },
+          {
+            "ref": "e4",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adults"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          {
+            "ref": "e5",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "picker_ok": {
+        "url": "https://secure.fullertonhotels.com/booking?hotel=fullerton-hotel-singapore",
+        "title": "Book your stay | Fullerton Hotels",
+        "latencyMs": 600,
+        "text": "Select dates. 20 Dec 2026 – 22 Dec 2026 (2 nights). Guests: 2 Adults. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e4"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "20"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "22"
+          },
+          {
+            "ref": "e4",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adults"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          {
+            "ref": "e5",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "to": "rooms",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "rooms": {
+        "url": "https://secure.fullertonhotels.com/booking/rooms?checkin=2026-12-20&checkout=2026-12-22&adults=2",
+        "title": "Select a room | Fullerton Hotels",
+        "latencyMs": 7500,
+        "caption": "Live room list — the journey stops here",
+        "text": "The Fullerton Hotel Singapore. 20 Dec – 22 Dec 2026, 2 Adults. 14 room types available. From SGD 490 per night. Select room. Select room. Room-by-room rates were not recorded in the study.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Select room"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "Select room"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Book now"
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "name": "Accept",
+      "thinkMs": 2500,
+      "reason": "Dismiss the cookie banner"
+    },
+    {
+      "name": "Book Now",
+      "thinkMs": 2500,
+      "reason": "Open the booking engine"
+    },
+    {
+      "name": "20",
+      "thinkMs": 3000,
+      "reason": "Check-in 20 Dec"
+    },
+    {
+      "name": "22",
+      "thinkMs": 2000,
+      "reason": "Check-out 22 Dec"
+    },
+    {
+      "friction": {
+        "kind": "date_picker_misfire",
+        "detail": "The selected date range cleared after picking check-out; dates had to be chosen again"
+      },
+      "thinkMs": 1500
+    },
+    {
+      "name": "20",
+      "thinkMs": 2500,
+      "reason": "Pick check-in again"
+    },
+    {
+      "name": "22",
+      "thinkMs": 2000,
+      "reason": "Pick check-out again"
+    },
+    {
+      "name": "Search",
+      "thinkMs": 2000,
+      "reason": "Search 20–22 Dec, 2 adults"
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "Live room list on secure.fullertonhotels.com",
+        "summary": {
+          "requested": "available",
+          "headline": "14+ room types, from SGD 490/night",
+          "currency": "SGD",
+          "fromPrice": "SGD 490",
+          "options": [
+            {
+              "label": "Lowest nightly rate shown",
+              "price": "SGD 490"
+            }
+          ]
+        }
+      },
+      "thinkMs": 6700
+    }
+  ],
+  "slug": "fullerton-hotel"
+}

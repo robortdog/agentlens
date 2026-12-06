@@ -2,12 +2,14 @@ import { Leaderboard, type Row } from "@/components/Leaderboard";
 import { InfoIcon } from "@/components/ui";
 import { ACCESS_LABEL, GRADE_TONE, engineLabel, loadResults, scannedOn } from "@/lib/data";
 import { HEADLINE } from "@/lib/research";
+import { OUTCOME, journeyMap } from "@/lib/journeys";
 import Link from "next/link";
 
 const PROVEN = new Set(["synxis", "sevenrooms", "tablecheck"]);
 
 export default function Home() {
   const results = loadResults();
+  const journeys = journeyMap();
   const rows: Row[] = results.map((r) => ({
     slug: r.venue!.slug,
     name: r.venue!.name,
@@ -22,6 +24,10 @@ export default function Home() {
     access: ACCESS_LABEL[r.access.verdict],
     cloudflare: r.venue!.research?.cloudflareScore != null ? String(r.venue!.research.cloudflareScore) : "failed",
     agentTest: Boolean(r.venue!.research?.agentTest),
+    journey: (() => {
+      const j = journeys.get(r.venue!.slug);
+      return j ? { en: OUTCOME[j.outcome].short, tone: OUTCOME[j.outcome].tone, replay: j.mode === "replay" } : null;
+    })(),
   }));
   const withEngine = results.filter((r) => r.booking.primary).length;
   const walled = results.filter((r) => r.access.verdict === "all-blocked" || r.access.verdict === "unreachable").length;

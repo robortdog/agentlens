@@ -63,11 +63,34 @@ export default function Methodology() {
           <li>The bot-access probe compares a desktop-browser UA with a UA that openly declares an AI agent. We never impersonate a real vendor&apos;s agent.</li>
           <li>No form is ever submitted, no booking is made, no personal data is sent.</li>
         </ul>
+        <h2 id="journeys">Agent journeys (Phase 2)</h2>
+        <p>
+          A journey is an AI agent (Claude, via the Anthropic API) driving headless Chromium through the venue&apos;s site toward
+          a concrete request. It sees each page as a list of interactive elements plus visible text (and can ask for a screenshot),
+          and acts with click / type / select / scroll / wait / back. The run ends at the first screen that shows live availability.
+        </p>
+        <p>Safety rails run in code on every action, whatever the model says:</p>
+        <ul>
+          <li><strong>PII gate</strong> — a page with a password or card field, or two kinds of contact field (name, email, phone, address), ends the run before anything is typed.</li>
+          <li><strong>Personal data</strong> — personal-data fields are never typed into, and typed values may only be dates, times and small numbers.</li>
+          <li><strong>Commit buttons</strong> — pay / checkout / confirm are never clicked; once results are on screen, book / reserve / select / continue / waitlist are refused and the run stops.</li>
+          <li><strong>Forms</strong> — only date / party search widgets are submitted; Enter is never pressed.</li>
+          <li><strong>Allowlist</strong> — the venue&apos;s domain plus known booking engines (SynXis, SiteMinder, Cloudbeds, SevenRooms, TableCheck, Chope, OpenTable, Quandoo…). Off-list navigations are aborted at the network layer.</li>
+          <li><strong>robots.txt</strong> — disallowed venue paths are off-limits, except the reservation flow being tested (paths such as /booking, /reservations, /rooms).</li>
+          <li><strong>Budget</strong> — 40 steps / 4 minutes, one run per venue per batch, no retries against the site.</li>
+        </ul>
+        <p>
+          Outcomes: reached availability · no availability shown · blocked (captcha / bot wall) · stopped at PII gate · gave up ·
+          error. Friction is recorded from detectors (cookie walls, captcha frames, new tabs, engine iframes, party size or dates
+          lost in the engine URL, JS-only engines) and from the agent&apos;s own reports (e.g. a date picker that cleared).
+        </p>
         <h2>Known limits</h2>
         <ul>
-          <li>Static HTML only: engines injected purely by client-side JavaScript can be missed (Phase 2 adds a real browser).</li>
+          <li>The scanner reads static HTML only: engines injected purely by client-side JavaScript can be missed (journeys use a real browser).</li>
           <li>Bot walls that fingerprint TLS may treat our scanner differently from a real browser — &ldquo;walled off&rdquo; means walled off to scripts.</li>
           <li>&ldquo;Agent path proven&rdquo; is based on five manual runs in December 2026, not a benchmark.</li>
+          <li>Published journeys are offline replays of those five runs until a live batch is run with an API key; replays show reconstructed pages, not the live sites.</li>
+          <li>The results-page detector is heuristic (prices with room wording, or time slots with availability wording, inside a booking engine); a live run can stop early on a page that merely looks like results.</li>
         </ul>
       </section>
     </div>

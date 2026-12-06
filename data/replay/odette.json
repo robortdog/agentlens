@@ -1,0 +1,193 @@
+{
+  "name": "Odette",
+  "url": "https://www.odetterestaurant.com/",
+  "request": {
+    "type": "restaurant",
+    "date": "2026-12-19",
+    "time": "19:30",
+    "party": 2
+  },
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Gemini Task read SevenRooms — 7:30 pm Sat 19 Dec unavailable; 12:15 pm and 12:45 pm lunch offered, plus a waitlist. Duration was not recorded and party size (2) is assumed. Page content is a simplified reconstruction.",
+  "observed": {
+    "agent": "Gemini Task mode",
+    "date": "2026-12-05"
+  },
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://www.odetterestaurant.com/",
+        "title": "Odette | Modern French Restaurant, Singapore",
+        "latencyMs": 3000,
+        "caption": "Restaurant homepage",
+        "text": "Odette. National Gallery Singapore. Reservations. Gift cards. Private dining.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Reservations",
+            "href": "https://www.sevenrooms.com/reservations/odette",
+            "to": "sr"
+          },
+          {
+            "ref": "e2",
+            "tag": "a",
+            "role": "link",
+            "name": "Gift cards",
+            "href": "https://www.odetterestaurant.com/gift-cards"
+          }
+        ]
+      },
+      "sr": {
+        "url": "https://www.sevenrooms.com/reservations/odette",
+        "title": "Odette - Reservations",
+        "latencyMs": 5500,
+        "caption": "SevenRooms widget",
+        "text": "Odette. Guests. Date. Time. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Guests",
+            "hints": [
+              "party_size",
+              "Guests"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Date",
+            "hints": [
+              "date",
+              "Date"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e3",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Time",
+            "hints": [
+              "time",
+              "Time"
+            ],
+            "value": "",
+            "form": 0,
+            "options": [
+              "12:00 PM",
+              "7:00 PM",
+              "7:30 PM",
+              "8:00 PM"
+            ]
+          },
+          {
+            "ref": "e4",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "to": "res",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "res": {
+        "url": "https://www.sevenrooms.com/reservations/odette?date=2026-12-19&party_size=2&time=19:30",
+        "title": "Odette - Reservations",
+        "latencyMs": 5000,
+        "caption": "7:30 pm unavailable — lunch slots and waitlist offered; the journey stops here",
+        "text": "Sat, 19 Dec 2026 · 2 guests. There is no availability at 7:30 PM. Other available times: 12:15 PM, 12:45 PM. Join Waitlist.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "12:15 PM"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "12:45 PM"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Join Waitlist"
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "name": "Reservations",
+      "thinkMs": 3000
+    },
+    {
+      "kind": "type",
+      "name": "Date",
+      "value": "2026-12-19",
+      "thinkMs": 3500
+    },
+    {
+      "kind": "select",
+      "name": "Time",
+      "value": "7:30 PM",
+      "thinkMs": 2500
+    },
+    {
+      "name": "Search",
+      "thinkMs": 2000
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "SevenRooms: 7:30 pm unavailable; lunch and waitlist offered",
+        "summary": {
+          "requested": "unavailable",
+          "headline": "7:30 pm unavailable; 12:15 / 12:45 lunch + waitlist",
+          "options": [
+            {
+              "label": "12:15 pm"
+            },
+            {
+              "label": "12:45 pm"
+            },
+            {
+              "label": "Waitlist"
+            }
+          ]
+        }
+      },
+      "thinkMs": 3000
+    }
+  ],
+  "slug": "odette"
+}

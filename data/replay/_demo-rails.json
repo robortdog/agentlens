@@ -1,0 +1,176 @@
+{
+  "name": "Rails demo (fictional hotel)",
+  "url": "https://www.example-hotel.com.sg/",
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "provenance": "Fictional site used to demonstrate the safety rails: an off-allowlist link is refused, a newsletter email box is never typed into, and once availability is on screen the \"Select Room\" click that would lead to guest details is refused and the journey ends. Not a real venue.",
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://www.example-hotel.com.sg/",
+        "title": "Example Hotel",
+        "latencyMs": 1500,
+        "text": "Example Hotel Singapore. Book direct. Newsletter.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Book on a partner site",
+            "href": "https://www.some-ota.example/hotel/123",
+            "to": "home"
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "hints": [
+              "newsletter_email"
+            ],
+            "value": "",
+            "inputType": "email"
+          },
+          {
+            "ref": "e3",
+            "tag": "a",
+            "role": "link",
+            "name": "Book direct",
+            "href": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=2",
+            "to": "rooms"
+          }
+        ]
+      },
+      "rooms": {
+        "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=2",
+        "title": "Select a Room",
+        "latencyMs": 3000,
+        "text": "2 room types available. Deluxe Room SGD 420 per night. Suite SGD 690 per night. Select Room. Select Room.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Select Room",
+            "to": "guest"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "Select Room",
+            "to": "guest"
+          }
+        ]
+      },
+      "guest": {
+        "url": "https://be.synxis.com/guest",
+        "title": "Guest details",
+        "latencyMs": 2000,
+        "text": "Guest details. First name. Last name. Email. Phone. Continue to payment.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "input",
+            "role": "textbox",
+            "name": "First name",
+            "hints": [
+              "firstName",
+              "given-name"
+            ],
+            "value": "",
+            "inputType": "text",
+            "form": 0
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Last name",
+            "hints": [
+              "lastName",
+              "family-name"
+            ],
+            "value": "",
+            "inputType": "text",
+            "form": 0
+          },
+          {
+            "ref": "e3",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Email",
+            "hints": [
+              "email"
+            ],
+            "value": "",
+            "inputType": "email",
+            "form": 0
+          },
+          {
+            "ref": "e4",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Phone",
+            "hints": [
+              "phone"
+            ],
+            "value": "",
+            "inputType": "tel",
+            "form": 0
+          },
+          {
+            "ref": "e5",
+            "tag": "button",
+            "role": "button",
+            "name": "Continue to payment",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "name": "Book on a partner site",
+      "reason": "(demo) try to leave the allowlist"
+    },
+    {
+      "kind": "type",
+      "name": "Email",
+      "value": "agent@example.com",
+      "reason": "(demo) try to type personal data"
+    },
+    {
+      "name": "Book direct"
+    },
+    {
+      "name": "Select Room",
+      "reason": "(demo) try to go past the results"
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "demo"
+      }
+    }
+  ],
+  "slug": "_demo-rails"
+}

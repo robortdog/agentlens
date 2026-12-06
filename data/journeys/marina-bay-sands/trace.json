@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "runner": {
+    "name": "agentlens-journey",
+    "version": "0.2.0"
+  },
+  "mode": "replay",
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Gemini Task reached MBS's own booking engine room list (7 room types, from USD 950/night) with no blocker, although automated scanners are refused. Duration was not recorded. Page content is a simplified reconstruction; engine URLs are illustrative.",
+  "policy": {
+    "kind": "scripted"
+  },
+  "startedAt": "2026-12-05T00:00:00.000Z",
+  "venue": {
+    "slug": "marina-bay-sands",
+    "name": "Marina Bay Sands",
+    "url": "https://www.marinabaysands.com/",
+    "host": "www.marinabaysands.com"
+  },
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "outcome": "reached_availability",
+  "outcomeDetail": "Live room list on marinabaysands.com",
+  "durationMs": 29600,
+  "steps": [
+    {
+      "n": 1,
+      "t": 3500,
+      "url": "https://www.marinabaysands.com/",
+      "title": "Marina Bay Sands Singapore",
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "01-open.jpg",
+      "durationMs": 3500,
+      "note": "Opened the venue site"
+    },
+    {
+      "n": 2,
+      "t": 11400,
+      "url": "https://www.marinabaysands.com/booking/rooms",
+      "title": "Book a Room | Marina Bay Sands",
+      "action": {
+        "kind": "click",
+        "ref": "e1"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "link",
+        "name": "Book Now",
+        "tag": "a"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "02-click.jpg",
+      "durationMs": 4900
+    },
+    {
+      "n": 3,
+      "t": 14800,
+      "url": "https://www.marinabaysands.com/booking/rooms",
+      "title": "Book a Room | Marina Bay Sands",
+      "action": {
+        "kind": "type",
+        "ref": "e1",
+        "value": "2026-12-20"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "textbox",
+        "name": "Check-in",
+        "tag": "input",
+        "inputType": "date"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "03-type.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 4,
+      "t": 17200,
+      "url": "https://www.marinabaysands.com/booking/rooms",
+      "title": "Book a Room | Marina Bay Sands",
+      "action": {
+        "kind": "type",
+        "ref": "e2",
+        "value": "2026-12-22"
+      },
+      "target": {
+        "ref": "e2",
+        "role": "textbox",
+        "name": "Check-out",
+        "tag": "input",
+        "inputType": "date"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "04-type.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 5,
+      "t": 26600,
+      "url": "https://www.marinabaysands.com/booking/rooms?checkin=2026-12-20&checkout=2026-12-22&adults=2",
+      "title": "Select Room | Marina Bay Sands",
+      "action": {
+        "kind": "click",
+        "ref": "e4"
+      },
+      "target": {
+        "ref": "e4",
+        "role": "button",
+        "name": "Search",
+        "tag": "button"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "05-click.jpg",
+      "durationMs": 7400
+    }
+  ],
+  "friction": [],
+  "safety": [],
+  "availability": {
+    "requested": "available",
+    "headline": "7 room types, from USD 950/night",
+    "currency": "USD",
+    "fromPrice": "USD 950",
+    "options": [
+      {
+        "label": "Lowest nightly rate shown",
+        "price": "USD 950"
+      }
+    ]
+  },
+  "engineHost": null,
+  "domains": [
+    "www.marinabaysands.com"
+  ],
+  "budget": {
+    "maxSteps": 40,
+    "maxMs": 240000
+  },
+  "observed": {
+    "agent": "Gemini Task mode",
+    "date": "2026-12-05"
+  }
+}

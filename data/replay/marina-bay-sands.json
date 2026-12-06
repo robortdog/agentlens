@@ -1,0 +1,171 @@
+{
+  "name": "Marina Bay Sands",
+  "url": "https://www.marinabaysands.com/",
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Gemini Task reached MBS's own booking engine room list (7 room types, from USD 950/night) with no blocker, although automated scanners are refused. Duration was not recorded. Page content is a simplified reconstruction; engine URLs are illustrative.",
+  "observed": {
+    "agent": "Gemini Task mode",
+    "date": "2026-12-05"
+  },
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://www.marinabaysands.com/",
+        "title": "Marina Bay Sands Singapore",
+        "latencyMs": 3500,
+        "caption": "Homepage (real browser gets through; the scanner was refused)",
+        "text": "Marina Bay Sands. Hotel. SkyPark. Dining. Book Now.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Book Now",
+            "href": "https://www.marinabaysands.com/booking/rooms",
+            "to": "search"
+          }
+        ]
+      },
+      "search": {
+        "url": "https://www.marinabaysands.com/booking/rooms",
+        "title": "Book a Room | Marina Bay Sands",
+        "latencyMs": 4500,
+        "caption": "Own booking engine — dates and guests",
+        "text": "Check-in. Check-out. Adults. Children. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Check-in",
+            "hints": [
+              "checkInDate",
+              "Check-in"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Check-out",
+            "hints": [
+              "checkOutDate",
+              "Check-out"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e3",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adults"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "ref": "e4",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "to": "rooms",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "rooms": {
+        "url": "https://www.marinabaysands.com/booking/rooms?checkin=2026-12-20&checkout=2026-12-22&adults=2",
+        "title": "Select Room | Marina Bay Sands",
+        "latencyMs": 7000,
+        "caption": "Live room list — the journey stops here",
+        "text": "20 Dec – 22 Dec 2026 · 2 Adults. 7 room types available. From USD 950 per night. Select room. Room-by-room rates were not recorded in the study.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Select room"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "Select room"
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "name": "Book Now",
+      "thinkMs": 3000
+    },
+    {
+      "kind": "type",
+      "name": "Check-in",
+      "value": "2026-12-20",
+      "thinkMs": 3000
+    },
+    {
+      "kind": "type",
+      "name": "Check-out",
+      "value": "2026-12-22",
+      "thinkMs": 2000
+    },
+    {
+      "name": "Search",
+      "thinkMs": 2000
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "Live room list on marinabaysands.com",
+        "summary": {
+          "requested": "available",
+          "headline": "7 room types, from USD 950/night",
+          "currency": "USD",
+          "fromPrice": "USD 950",
+          "options": [
+            {
+              "label": "Lowest nightly rate shown",
+              "price": "USD 950"
+            }
+          ]
+        }
+      },
+      "thinkMs": 3000
+    }
+  ],
+  "slug": "marina-bay-sands"
+}

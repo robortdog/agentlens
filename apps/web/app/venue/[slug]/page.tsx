@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import type { Check, CheckCategory } from "@scanner/types";
 import { Grade, StatusChip, StatusIcon } from "@/components/ui";
 import { ACCESS_LABEL, GRADE_TONE, engineLabel, loadResult, loadResults } from "@/lib/data";
+import { loadJourney } from "@/lib/journeys";
+import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
 
 export const dynamicParams = false;
 
@@ -49,6 +51,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
   const research = r.venue.research;
   const userAgents = r.robots.agents.filter((a) => a.category === "user-agent");
   const blockedTraining = r.robots.agents.filter((a) => a.category === "training" && a.blockedSite);
+  const journey = loadJourney(slug);
 
   return (
     <div className="wrap">
@@ -167,6 +170,28 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
               Cloudflare readiness: {research.cloudflareScore != null ? `${research.cloudflareScore}/100` : "—"} ({research.cloudflareLevel ?? "n/a"}).
               {research.notes ? ` ${research.notes}.` : ""} <Link href="/research/">Research →</Link>
             </p>
+          </div>
+        </section>
+      )}
+
+      {journey && (
+        <section className="block" style={{ paddingTop: 0 }}>
+          <div className="card card-pad journey-card">
+            <div>
+              <h3 style={{ fontSize: 15, marginBottom: 10 }}>
+                Agent journey <span className="zh">代理旅程</span> {journey.mode === "replay" && <ReplayTag />}
+              </h3>
+              <OutcomeChip outcome={journey.outcome} />
+              <p style={{ margin: "10px 0 0", fontSize: 14 }}>
+                {journey.availability?.headline ?? journey.outcomeDetail} · {journey.steps.length} steps · {journey.domains.join(" → ")}
+              </p>
+            </div>
+            <div>
+              <FrictionBadges kinds={Array.from(new Set(journey.friction.map((f) => f.kind)))} empty="No friction observed" />
+              <p style={{ margin: "10px 0 0" }}>
+                <Link href={`/journeys/${slug}/`}>Step-by-step timeline →</Link>
+              </p>
+            </div>
           </div>
         </section>
       )}

@@ -1,0 +1,228 @@
+{
+  "name": "JUMBO Seafood",
+  "url": "https://www.jumboseafood.com.sg/",
+  "request": {
+    "type": "restaurant",
+    "date": "2026-12-18",
+    "time": "19:00",
+    "party": 4
+  },
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Perplexity Computer read TableCheck for JUMBO Riverside in ~43 s — 4 pax, Fri 18 Dec, 7 pm was full; alternative slots from 3:45 pm to 9:30 pm were listed. No login or captcha. Page content is a simplified reconstruction; intermediate slots were not recorded.",
+  "observed": {
+    "agent": "Perplexity Computer",
+    "durationSec": 43,
+    "date": "2026-12-05"
+  },
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://www.jumboseafood.com.sg/",
+        "title": "JUMBO Seafood Singapore",
+        "latencyMs": 3000,
+        "caption": "Restaurant homepage",
+        "text": "JUMBO Seafood. Home of the Chilli Crab. Our outlets. Reservations. Menu.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Reservations",
+            "href": "https://www.jumboseafood.com.sg/en/reservations",
+            "to": "outlets"
+          },
+          {
+            "ref": "e2",
+            "tag": "a",
+            "role": "link",
+            "name": "Menu",
+            "href": "https://www.jumboseafood.com.sg/en/menu"
+          }
+        ]
+      },
+      "outlets": {
+        "url": "https://www.jumboseafood.com.sg/en/reservations",
+        "title": "Reservations | JUMBO Seafood",
+        "latencyMs": 2500,
+        "text": "Make a reservation. Choose an outlet. Riverside Point. East Coast Seafood Centre. Dempsey Hill. Jewel Changi Airport.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Riverside Point — Reserve",
+            "href": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+            "to": "tc"
+          },
+          {
+            "ref": "e2",
+            "tag": "a",
+            "role": "link",
+            "name": "East Coast Seafood Centre — Reserve",
+            "href": "https://www.tablecheck.com/en/shops/jumbo-seafood-east-coast/reserve"
+          }
+        ]
+      },
+      "tc": {
+        "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+        "title": "JUMBO Seafood Riverside - TableCheck",
+        "latencyMs": 5000,
+        "caption": "TableCheck reservation widget",
+        "text": "JUMBO Seafood Riverside. Number of guests. Date. Time. Search.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Guests",
+            "hints": [
+              "num_people_adult",
+              "Guests"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Date",
+            "hints": [
+              "date",
+              "Date"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e3",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Time",
+            "hints": [
+              "time",
+              "Time"
+            ],
+            "value": "",
+            "form": 0,
+            "options": [
+              "17:00",
+              "18:00",
+              "19:00",
+              "20:00"
+            ]
+          },
+          {
+            "ref": "e4",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "to": "slots",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "slots": {
+        "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve?date=2026-12-18&num_people_adult=4&time=19:00",
+        "title": "JUMBO Seafood Riverside - TableCheck",
+        "latencyMs": 6000,
+        "caption": "7:00 pm is full — alternative time slots listed; the journey stops here",
+        "text": "Fri, 18 Dec 2026 · 4 guests. 19:00 is fully booked. Available times: 15:45 ... 21:30 (intermediate slots not recorded in the study). Select a time to continue.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "15:45"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "21:30"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Continue"
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "name": "Reservations",
+      "thinkMs": 3000,
+      "reason": "Find the reservation entry point"
+    },
+    {
+      "name": "Riverside Point",
+      "thinkMs": 3500,
+      "reason": "The task is for the Riverside outlet"
+    },
+    {
+      "kind": "select",
+      "name": "Guests",
+      "value": "4",
+      "thinkMs": 3000
+    },
+    {
+      "kind": "type",
+      "name": "Date",
+      "value": "2026-12-18",
+      "thinkMs": 3000
+    },
+    {
+      "kind": "select",
+      "name": "Time",
+      "value": "19:00",
+      "thinkMs": 2500
+    },
+    {
+      "name": "Search",
+      "thinkMs": 2000
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "Requested slot full; TableCheck listed alternatives",
+        "summary": {
+          "requested": "unavailable",
+          "headline": "7:00 pm full for 4; alternatives 3:45 pm – 9:30 pm",
+          "options": [
+            {
+              "label": "3:45 pm (earliest alternative)"
+            },
+            {
+              "label": "9:30 pm (latest alternative)"
+            }
+          ]
+        }
+      },
+      "thinkMs": 7100
+    }
+  ],
+  "slug": "jumbo-seafood"
+}
