@@ -106,7 +106,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
 @media (max-width: 640px) { .nav a span.zh, .gh { display: none; } .top .wrap { gap: 10px; } }
 
 /* hero */
-.hero { padding: 48px 0 24px; }
+.hero { padding-top: 48px; padding-bottom: 24px; }
 .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-ink); }
 .hero h1 { font-size: clamp(28px, 4vw, 42px); margin-top: 10px; max-width: 820px; }
 .hero p.lede { color: var(--ink-2); font-size: 17px; max-width: 720px; margin: 14px 0 0; }

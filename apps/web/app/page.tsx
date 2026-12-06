@@ -56,8 +56,8 @@ export default function Home() {
           <p>
             <strong>Readiness files ≠ bookability.</strong> In our field test, agent modes reached live availability on 5 of 5
             venues — including an L1 site and one that blocks scanners — by operating the human booking UI. The real chokepoints
-            are booking engines. AgentLens found an online engine for {withEngine} of {results.length} venues; {walled} wall off
-            automated requests entirely. <Link href="/research/">Read the research →</Link>
+            are booking engines. AgentLens found an online engine for {withEngine} of {results.length} venues; {walled} could not be scanned
+            by scripts at all (bot walls or DNS). <Link href="/research/">Read the research →</Link>
           </p>
         </div>
       </div>
