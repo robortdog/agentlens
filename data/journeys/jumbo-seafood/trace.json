@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "runner": {
+    "name": "agentlens-journey",
+    "version": "0.2.0"
+  },
+  "mode": "replay",
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Perplexity Computer read TableCheck for JUMBO Riverside in ~43 s — 4 pax, Fri 18 Dec, 7 pm was full; alternative slots from 3:45 pm to 9:30 pm were listed. No login or captcha. Page content is a simplified reconstruction; intermediate slots were not recorded.",
+  "policy": {
+    "kind": "scripted"
+  },
+  "startedAt": "2026-12-05T00:00:00.000Z",
+  "venue": {
+    "slug": "jumbo-seafood",
+    "name": "JUMBO Seafood",
+    "url": "https://www.jumboseafood.com.sg/",
+    "host": "www.jumboseafood.com.sg"
+  },
+  "request": {
+    "type": "restaurant",
+    "date": "2026-12-18",
+    "time": "19:00",
+    "party": 4
+  },
+  "outcome": "reached_availability",
+  "outcomeDetail": "Requested slot full; TableCheck listed alternatives",
+  "durationMs": 43000,
+  "steps": [
+    {
+      "n": 1,
+      "t": 3000,
+      "url": "https://www.jumboseafood.com.sg/",
+      "title": "JUMBO Seafood Singapore",
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "01-open.jpg",
+      "durationMs": 3000,
+      "note": "Opened the venue site"
+    },
+    {
+      "n": 2,
+      "t": 8900,
+      "url": "https://www.jumboseafood.com.sg/en/reservations",
+      "title": "Reservations | JUMBO Seafood",
+      "action": {
+        "kind": "click",
+        "ref": "e1",
+        "reason": "Find the reservation entry point"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "link",
+        "name": "Reservations",
+        "tag": "a"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "02-click.jpg",
+      "durationMs": 2900
+    },
+    {
+      "n": 3,
+      "t": 17800,
+      "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+      "title": "JUMBO Seafood Riverside - TableCheck",
+      "action": {
+        "kind": "click",
+        "ref": "e1",
+        "reason": "The task is for the Riverside outlet"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "link",
+        "name": "Riverside Point — Reserve",
+        "tag": "a"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "03-click.jpg",
+      "durationMs": 5400
+    },
+    {
+      "n": 4,
+      "t": 21200,
+      "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+      "title": "JUMBO Seafood Riverside - TableCheck",
+      "action": {
+        "kind": "select",
+        "ref": "e1",
+        "value": "4"
+      },
+      "target": {
+        "ref": "e1",
+        "role": "combobox",
+        "name": "Guests",
+        "tag": "select"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "04-select.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 5,
+      "t": 24600,
+      "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+      "title": "JUMBO Seafood Riverside - TableCheck",
+      "action": {
+        "kind": "type",
+        "ref": "e2",
+        "value": "2026-12-18"
+      },
+      "target": {
+        "ref": "e2",
+        "role": "textbox",
+        "name": "Date",
+        "tag": "input",
+        "inputType": "date"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "05-type.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 6,
+      "t": 27500,
+      "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve",
+      "title": "JUMBO Seafood Riverside - TableCheck",
+      "action": {
+        "kind": "select",
+        "ref": "e3",
+        "value": "19:00"
+      },
+      "target": {
+        "ref": "e3",
+        "role": "combobox",
+        "name": "Time",
+        "tag": "select"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "06-select.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 7,
+      "t": 35900,
+      "url": "https://www.tablecheck.com/en/shops/jumbo-seafood-riverside/reserve?date=2026-12-18&num_people_adult=4&time=19:00",
+      "title": "JUMBO Seafood Riverside - TableCheck",
+      "action": {
+        "kind": "click",
+        "ref": "e4"
+      },
+      "target": {
+        "ref": "e4",
+        "role": "button",
+        "name": "Search",
+        "tag": "button"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "07-click.jpg",
+      "durationMs": 6400
+    }
+  ],
+  "friction": [],
+  "safety": [],
+  "availability": {
+    "requested": "unavailable",
+    "headline": "7:00 pm full for 4; alternatives 3:45 pm – 9:30 pm",
+    "options": [
+      {
+        "label": "3:45 pm (earliest alternative)"
+      },
+      {
+        "label": "9:30 pm (latest alternative)"
+      }
+    ]
+  },
+  "engineHost": "www.tablecheck.com",
+  "domains": [
+    "www.jumboseafood.com.sg",
+    "www.tablecheck.com"
+  ],
+  "budget": {
+    "maxSteps": 40,
+    "maxMs": 240000
+  },
+  "observed": {
+    "agent": "Perplexity Computer",
+    "durationSec": 43,
+    "date": "2026-12-05"
+  }
+}

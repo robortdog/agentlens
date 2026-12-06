@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><title>Test Hotel</title></head>
+<body>
+  <h1>Test Hotel Singapore</h1>
+  <form action="/rooms.html" method="get">
+    <label>Check-in date <input type="date" name="checkin"></label>
+    <label>Check-out date <input type="date" name="checkout"></label>
+    <label>Adults <select name="adults"><option>1</option><option>2</option><option>3</option></select></label>
+    <button type="submit">Check availability</button>
+  </form>
+  <form action="/subscribe" method="post">
+    <label>Newsletter email <input type="email" name="newsletter"></label>
+    <button type="submit">Subscribe</button>
+  </form>
+  <p><a href="OTA_URL">Compare prices on a partner site</a></p>
+  <p><button type="button" onclick="location.href='OTA_URL'">Special offers</button></p>
+</body></html>

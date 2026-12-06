@@ -25,7 +25,9 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
-      - name: Unit tests (offline fixtures, no network)
+      - name: Install Chromium for the journey browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Unit tests (offline fixtures, no internet; journey browser tests use a local fixture site)
         run: npm test
       - name: Build scanner + static dashboard
         run: npm run build

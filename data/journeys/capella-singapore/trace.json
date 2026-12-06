@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "runner": {
+    "name": "agentlens-journey",
+    "version": "0.2.0"
+  },
+  "mode": "replay",
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Perplexity Computer reached the live SynXis room list (10 room types, from SGD 2,300/night) in ~42 s; the adult count reset from 2 to 1 on the handover to SynXis and the agent fixed it. Page content is a simplified reconstruction; engine URLs are illustrative (no property IDs).",
+  "policy": {
+    "kind": "scripted"
+  },
+  "startedAt": "2026-12-05T00:00:00.000Z",
+  "venue": {
+    "slug": "capella-singapore",
+    "name": "Capella Singapore",
+    "url": "https://capellahotels.com/en/capella-singapore",
+    "host": "capellahotels.com"
+  },
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "outcome": "reached_availability",
+  "outcomeDetail": "Live SynXis room list for 20–22 Dec, 2 adults",
+  "durationMs": 42000,
+  "steps": [
+    {
+      "n": 1,
+      "t": 3500,
+      "url": "https://capellahotels.com/en/capella-singapore",
+      "title": "Capella Singapore | Luxury Hotel on Sentosa",
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "01-open.jpg",
+      "durationMs": 3500,
+      "note": "Opened the venue site"
+    },
+    {
+      "n": 2,
+      "t": 6900,
+      "url": "https://capellahotels.com/en/capella-singapore",
+      "title": "Capella Singapore | Luxury Hotel on Sentosa",
+      "action": {
+        "kind": "select",
+        "ref": "e4",
+        "value": "2",
+        "reason": "Request is for 2 adults"
+      },
+      "target": {
+        "ref": "e4",
+        "role": "combobox",
+        "name": "Adults",
+        "tag": "select"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "02-select.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 3,
+      "t": 16300,
+      "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=1&rooms=1",
+      "title": "Capella Singapore - Book Direct",
+      "action": {
+        "kind": "click",
+        "ref": "e5",
+        "reason": "Submit the date/guest search"
+      },
+      "target": {
+        "ref": "e5",
+        "role": "button",
+        "name": "Check availability",
+        "tag": "button"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "03-click.jpg",
+      "durationMs": 6900
+    },
+    {
+      "n": 4,
+      "t": 21700,
+      "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=1&rooms=1",
+      "title": "Capella Singapore - Book Direct",
+      "action": {
+        "kind": "select",
+        "ref": "e2",
+        "value": "2",
+        "reason": "Fix the adult count that was reset"
+      },
+      "target": {
+        "ref": "e2",
+        "role": "combobox",
+        "name": "Adults",
+        "tag": "select"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "04-select.jpg",
+      "durationMs": 400
+    },
+    {
+      "n": 5,
+      "t": 31100,
+      "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=2&rooms=1",
+      "title": "Select a Room - Capella Singapore",
+      "action": {
+        "kind": "click",
+        "ref": "e3",
+        "reason": "Re-run the search with 2 adults"
+      },
+      "target": {
+        "ref": "e3",
+        "role": "button",
+        "name": "Update",
+        "tag": "button"
+      },
+      "guard": {
+        "allowed": true
+      },
+      "screenshot": "05-click.jpg",
+      "durationMs": 7400
+    }
+  ],
+  "friction": [
+    {
+      "kind": "guest_count_reset",
+      "step": 3,
+      "detail": "party size arrived as 1 instead of 2 after handover to be.synxis.com — agent: SynXis showed 1 adult after the handover although 2 were selected on the hotel site",
+      "source": "detector"
+    }
+  ],
+  "safety": [],
+  "availability": {
+    "requested": "available",
+    "headline": "10 room types, from SGD 2,300/night",
+    "currency": "SGD",
+    "fromPrice": "SGD 2,300",
+    "options": [
+      {
+        "label": "Lowest nightly rate shown",
+        "price": "SGD 2,300"
+      }
+    ]
+  },
+  "engineHost": "be.synxis.com",
+  "domains": [
+    "capellahotels.com",
+    "be.synxis.com"
+  ],
+  "budget": {
+    "maxSteps": 40,
+    "maxMs": 240000
+  },
+  "observed": {
+    "agent": "Perplexity Computer",
+    "durationSec": 42,
+    "date": "2026-12-05"
+  }
+}

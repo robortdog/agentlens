@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-05T00:00:00.000Z",
+  "count": 5,
+  "journeys": [
+    {
+      "slug": "capella-singapore",
+      "name": "Capella Singapore",
+      "type": "hotel",
+      "outcome": "reached_availability",
+      "outcomeDetail": "Live SynXis room list for 20–22 Dec, 2 adults",
+      "durationMs": 42000,
+      "steps": 5,
+      "friction": [
+        "guest_count_reset"
+      ],
+      "engineHost": "be.synxis.com",
+      "headline": "10 room types, from SGD 2,300/night",
+      "mode": "replay",
+      "startedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "slug": "fullerton-hotel",
+      "name": "The Fullerton Hotel Singapore",
+      "type": "hotel",
+      "outcome": "reached_availability",
+      "outcomeDetail": "Live room list on secure.fullertonhotels.com",
+      "durationMs": 45000,
+      "steps": 8,
+      "friction": [
+        "popup_or_cookie_wall",
+        "date_picker_misfire"
+      ],
+      "engineHost": "secure.fullertonhotels.com",
+      "headline": "14+ room types, from SGD 490/night",
+      "mode": "replay",
+      "startedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "slug": "jumbo-seafood",
+      "name": "JUMBO Seafood",
+      "type": "restaurant",
+      "outcome": "reached_availability",
+      "outcomeDetail": "Requested slot full; TableCheck listed alternatives",
+      "durationMs": 43000,
+      "steps": 7,
+      "friction": [],
+      "engineHost": "www.tablecheck.com",
+      "headline": "7:00 pm full for 4; alternatives 3:45 pm – 9:30 pm",
+      "mode": "replay",
+      "startedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "slug": "marina-bay-sands",
+      "name": "Marina Bay Sands",
+      "type": "hotel",
+      "outcome": "reached_availability",
+      "outcomeDetail": "Live room list on marinabaysands.com",
+      "durationMs": 29600,
+      "steps": 5,
+      "friction": [],
+      "engineHost": null,
+      "headline": "7 room types, from USD 950/night",
+      "mode": "replay",
+      "startedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "slug": "odette",
+      "name": "Odette",
+      "type": "restaurant",
+      "outcome": "reached_availability",
+      "outcomeDetail": "SevenRooms: 7:30 pm unavailable; lunch and waitlist offered",
+      "durationMs": 29100,
+      "steps": 5,
+      "friction": [],
+      "engineHost": "www.sevenrooms.com",
+      "headline": "7:30 pm unavailable; 12:15 / 12:45 lunch + waitlist",
+      "mode": "replay",
+      "startedAt": "2026-12-05T00:00:00.000Z"
+    }
+  ]
+}

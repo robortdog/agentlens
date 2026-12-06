@@ -1,0 +1,236 @@
+{
+  "name": "Capella Singapore",
+  "url": "https://capellahotels.com/en/capella-singapore",
+  "request": {
+    "type": "hotel",
+    "date": "2026-12-20",
+    "checkout": "2026-12-22",
+    "party": 2
+  },
+  "provenance": "Reconstructed from AgentLens round-2 manual field test, 5 Dec 2026 (research/2026-12-sg-hotel-fnb.md): Perplexity Computer reached the live SynXis room list (10 room types, from SGD 2,300/night) in ~42 s; the adult count reset from 2 to 1 on the handover to SynXis and the agent fixed it. Page content is a simplified reconstruction; engine URLs are illustrative (no property IDs).",
+  "observed": {
+    "agent": "Perplexity Computer",
+    "durationSec": 42,
+    "date": "2026-12-05"
+  },
+  "site": {
+    "start": "home",
+    "pages": {
+      "home": {
+        "url": "https://capellahotels.com/en/capella-singapore",
+        "title": "Capella Singapore | Luxury Hotel on Sentosa",
+        "latencyMs": 3500,
+        "caption": "Venue homepage — booking bar with dates and guests",
+        "text": "Capella Singapore. A sanctuary on Sentosa island. Rooms, suites and colonial manors. Check in. Check out. Adults. Check availability. Dining. Wellness. Offers.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "a",
+            "role": "link",
+            "name": "Rooms & Suites",
+            "href": "https://capellahotels.com/en/capella-singapore/rooms"
+          },
+          {
+            "ref": "e2",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Check in",
+            "hints": [
+              "checkin",
+              "Check-in date"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e3",
+            "tag": "input",
+            "role": "textbox",
+            "name": "Check out",
+            "hints": [
+              "checkout",
+              "Check-out date"
+            ],
+            "value": "",
+            "inputType": "date",
+            "form": 0
+          },
+          {
+            "ref": "e4",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adults"
+            ],
+            "value": "2",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "ref": "e5",
+            "tag": "button",
+            "role": "button",
+            "name": "Check availability",
+            "to": "synxis",
+            "form": 0,
+            "submits": true
+          },
+          {
+            "ref": "e6",
+            "tag": "a",
+            "role": "link",
+            "name": "Offers",
+            "href": "https://capellahotels.com/en/capella-singapore/offers"
+          }
+        ]
+      },
+      "synxis": {
+        "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=1&rooms=1",
+        "title": "Capella Singapore - Book Direct",
+        "latencyMs": 6500,
+        "caption": "Handover to SynXis — adults arrived as 1 instead of 2",
+        "text": "Capella Singapore. Arrive Sun, 20 Dec 2026. Depart Tue, 22 Dec 2026. 1 Room, 1 Adult, 0 Children. Edit search. Update.",
+        "forms": [
+          {
+            "index": 0,
+            "fields": [
+              "e2"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Edit dates"
+          },
+          {
+            "ref": "e2",
+            "tag": "select",
+            "role": "combobox",
+            "name": "Adults",
+            "hints": [
+              "adult",
+              "Adults"
+            ],
+            "value": "1",
+            "form": 0,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Update",
+            "to": "rooms",
+            "form": 0,
+            "submits": true
+          }
+        ]
+      },
+      "rooms": {
+        "url": "https://be.synxis.com/?arrive=2026-12-20&depart=2026-12-22&adult=2&rooms=1",
+        "title": "Select a Room - Capella Singapore",
+        "latencyMs": 7000,
+        "caption": "Live room list — the journey stops here",
+        "text": "Select a room. 20 Dec – 22 Dec 2026 · 2 Adults. 10 room types available. Rates from SGD 2,300 per night, taxes and fees extra. Room-by-room rates were not recorded in the study. Select Room. Select Room.",
+        "elements": [
+          {
+            "ref": "e1",
+            "tag": "button",
+            "role": "button",
+            "name": "Select Room"
+          },
+          {
+            "ref": "e2",
+            "tag": "button",
+            "role": "button",
+            "name": "Select Room"
+          },
+          {
+            "ref": "e3",
+            "tag": "button",
+            "role": "button",
+            "name": "Sort by price"
+          }
+        ]
+      }
+    }
+  },
+  "script": [
+    {
+      "kind": "select",
+      "name": "Adults",
+      "value": "2",
+      "thinkMs": 3000,
+      "reason": "Request is for 2 adults"
+    },
+    {
+      "name": "Check availability",
+      "thinkMs": 2500,
+      "reason": "Submit the date/guest search"
+    },
+    {
+      "friction": {
+        "kind": "guest_count_reset",
+        "detail": "SynXis showed 1 adult after the handover although 2 were selected on the hotel site"
+      },
+      "thinkMs": 2000
+    },
+    {
+      "kind": "select",
+      "name": "Adults",
+      "value": "2",
+      "thinkMs": 3000,
+      "reason": "Fix the adult count that was reset"
+    },
+    {
+      "name": "Update",
+      "thinkMs": 2000,
+      "reason": "Re-run the search with 2 adults"
+    },
+    {
+      "finish": {
+        "outcome": "reached_availability",
+        "note": "Live SynXis room list for 20–22 Dec, 2 adults",
+        "summary": {
+          "requested": "available",
+          "headline": "10 room types, from SGD 2,300/night",
+          "currency": "SGD",
+          "fromPrice": "SGD 2,300",
+          "options": [
+            {
+              "label": "Lowest nightly rate shown",
+              "price": "SGD 2,300"
+            }
+          ]
+        }
+      },
+      "thinkMs": 10900
+    }
+  ],
+  "slug": "capella-singapore"
+}
