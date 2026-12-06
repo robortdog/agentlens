@@ -1,0 +1,27 @@
+# SYNTHETIC demo booking export
+booking_id,created_at,engine,al_sid,amount,currency,source
+HV1019,2026-11-17T09:53:50.667Z,be.synxis.com,,398,SGD,phone
+HV1020,2026-11-18T00:00:00.000Z,be.synxis.com,,878,SGD,walk-in
+HV1000,2026-11-19T04:11:05.821Z,be.synxis.com,95de47b2931a,1179,SGD,website
+HV1001,2026-11-20T14:22:58.255Z,be.synxis.com,ab0fd109a36f,955,SGD,website
+HV1004,2026-11-21T06:16:48.181Z,be.synxis.com,,773,SGD,website
+HV1021,2026-11-21T06:23:56.729Z,be.synxis.com,,1176,SGD,phone
+HV1003,2026-11-21T07:41:14.164Z,be.synxis.com,2eb3a265f369,930,SGD,website
+HV1005,2026-11-21T08:49:48.433Z,be.synxis.com,b368104b39df,1051,SGD,website
+HV1002,2026-11-21T10:57:48.733Z,be.synxis.com,8613e8e86002,1730,SGD,website
+HV1006,2026-11-22T00:19:36.194Z,be.synxis.com,1eff846e0ece,1361,SGD,website
+HV1022,2026-11-22T16:57:00.081Z,be.synxis.com,,629,SGD,phone
+HV1009,2026-11-23T00:06:59.824Z,be.synxis.com,b056d27896b9,1300,SGD,website
+HV1008,2026-11-23T04:21:11.770Z,be.synxis.com,529d24b4e79f,864,SGD,website
+HV1007,2026-11-23T12:00:32.182Z,be.synxis.com,,526,SGD,website
+HV1023,2026-11-25T00:00:00.000Z,be.synxis.com,,380,SGD,email
+HV1010,2026-11-25T14:16:15.627Z,be.synxis.com,,1126,SGD,website
+HV1011,2026-11-26T01:24:30.068Z,be.synxis.com,3b9653139d6c,1308,SGD,website
+HV1012,2026-11-27T08:46:38.008Z,be.synxis.com,,1823,SGD,website
+HV1013,2026-11-27T22:26:01.085Z,be.synxis.com,,476,SGD,website
+HV1015,2026-11-28T06:59:05.112Z,be.synxis.com,fafb3681f004,616,SGD,website
+HV1014,2026-11-28T10:14:26.510Z,be.synxis.com,f96240d84122,1767,SGD,website
+HV1016,2026-11-28T13:52:32.824Z,be.synxis.com,72f7d2775870,1663,SGD,website
+HV1018,2026-11-29T22:32:54.866Z,be.synxis.com,9ea368d7aab5,1392,SGD,website
+HV1017,2026-11-30T06:37:36.770Z,be.synxis.com,94aab4f3f866,1499,SGD,website
+HV1024,2026-11-30T09:17:26.266Z,be.synxis.com,,1258,SGD,email

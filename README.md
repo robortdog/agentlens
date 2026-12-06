@@ -2,9 +2,9 @@
 
 **Can AI agents actually book with you — and would you even know if they did?**
 
-AgentLens is an open-source scanner, agent journey runner and dashboard that checks hotel and restaurant websites the way an AI agent sees them: whether agents are let in, which **booking engine** sits behind the "Book now" button, whether an agent can read the facts it needs, and what to fix first. A safety-railed agent runner (Phase 2) then tries to reach live availability through the real booking UI. It starts with Singapore: 21 venues, real data, December 2026.
+AgentLens is an open-source scanner, agent journey runner and dashboard that checks hotel and restaurant websites the way an AI agent sees them: whether agents are let in, which **booking engine** sits behind the "Book now" button, whether an agent can read the facts it needs, and what to fix first. A safety-railed agent runner (Phase 2) then tries to reach live availability through the real booking UI, and a log analyser (Phase 3) shows how much of a site's traffic and bookings come from AI. It starts with Singapore: 21 venues, real data, December 2026.
 
-[中文简介](#中文简介) · [Findings](#what-we-found) · [Agent journeys](#phase-2-agent-journeys) · [Journey safety](#how-journey-safety-works) · [Quickstart](#quickstart) · [How it works](#how-it-works) · [Roadmap](#roadmap)
+[中文简介](#中文简介) · [Findings](#what-we-found) · [Agent journeys](#phase-2-agent-journeys) · [Journey safety](#how-journey-safety-works) · [AI traffic](#phase-3-agent-traffic-analytics) · [Quickstart](#quickstart) · [How it works](#how-it-works) · [Roadmap](#roadmap)
 
 ![AgentLens leaderboard](docs/screenshots/leaderboard-light.png)
 
@@ -144,6 +144,75 @@ npm run journeys:replay             # rebuild the published replay traces + wire
 
 Each run writes `trace.json` (steps, actions, URLs, timings, guard decisions, friction, safety events, availability summary, token usage) and compressed JPEG screenshots to its `--out` directory. `data/journeys/index.json` feeds the dashboard's Journeys page, the per-venue timeline and the leaderboard's *Journey* column.
 
+## Phase 3: agent-traffic analytics
+
+**"Would you even know if they did?"** Round 2 showed that agent modes reach live availability through remote cloud browsers that look like people, and that the booking engine (SynXis, SevenRooms, TableCheck) sits on another domain. So a hotel's analytics cannot tell which visits, or which bookings, came from AI. `agentlens traffic` answers four questions from logs you already have: how much of my traffic is AI, what kind is it, where does it drop off, and which bookings did it drive?
+
+```bash
+npm run traffic:demo                 # generate the SYNTHETIC demo logs + reports (seeded, reproducible)
+npm run traffic -- access.log --format nginx --bookings synxis-export.csv --out reports/
+npx agentlens traffic cf-logpush.ndjson --format cloudflare-json --type restaurant   # after npm run build
+```
+
+Formats: `nginx` and `apache` (Combined Log Format, plus optional `key="value"` extras for headers), `cloudflare-json` (Logpush `http_requests`, using `ClientASN` and `RequestHeaders` when present), and `vercel` (log drains, JSON array or NDJSON). Output: a terminal summary, a JSON report and a self-contained HTML report, plus the dashboard's **AI Traffic** pages.
+
+### Seven classes, rules first and heuristics last
+
+| Class | Examples | How it is decided |
+|---|---|---|
+| AI agent browser | Claude-Agent, Google-Agent, ChatGPT agent, Gemini Task / Perplexity Computer style cloud browsers | Declared UA token + IP list, a Web Bot Auth signature, or **heuristics with a probability** |
+| AI user-triggered fetcher | ChatGPT-User, Claude-User, Perplexity-User, Google-GeminiNotebook | UA token, verified against published IPs |
+| AI search crawler | OAI-SearchBot, PerplexityBot, Claude-SearchBot, DuckAssistBot | UA token + IPs |
+| AI training crawler | GPTBot, ClaudeBot, CCBot, Bytespider, meta-externalagent, Amazonbot | UA token + IPs (where published) |
+| Search crawler | Googlebot, Bingbot, Applebot | UA token + IPs / reverse DNS |
+| Unknown / spoofed bot | curl, python-requests, SEO bots, **anything claiming a vendor bot from the wrong IP** | generic patterns, failed verification |
+| Human | everyone else, including people who clicked a link in an AI answer (reported separately as *AI-referred*) | default |
+
+1. **Bot registry** ([`packages/traffic/data/bots.json`](packages/traffic/data/bots.json)): 32 bots. Every token cites the vendor page it came from and the date it was re-read (6 Dec 2026): OpenAI, Anthropic (incl. the new Claude-Agent hosted browser and its SAIL IP file), Perplexity, Google (incl. Google-Agent), Meta, Apple, Bing, Common Crawl, DuckDuckGo. Robots-only control tokens (Google-Extended, Applebot-Extended) are listed as such: they never appear in a User-Agent.
+2. **IP verification** ([`ip-ranges.json`](packages/traffic/data/ip-ranges.json), 17 vendor lists + AWS EC2 / Google Cloud): refreshed by `npm run traffic:refresh`, versioned in git, never fetched by tests or the CLI. A vendor UA from outside the vendor's ranges is **spoofed**. Bots without a published list (Bytespider, Meta's crawlers) are *unverifiable*, not spoofed. Hashed IPs skip verification. `--rdns` adds forward-confirmed reverse DNS for hostname-only vendors (the only networked option).
+3. **Web Bot Auth** (IETF `draft-ietf-webbotauth-httpsig-protocol`, RFC 9421): parses `Signature-Agent` (Dictionary or legacy string), `Signature-Input` and `Signature`; checks `tag="web-bot-auth"`, coverage of `@authority` and `signature-agent`, `created`/`expires` and the 24 h window; verifies the Ed25519 signature when you supply the agent's key directory (`--keys`). A failed signature is reported as spoofed.
+4. **Agent-browser heuristics**, combined as `p = 1 − Π(1 − wᵢ)` and always shown with their reasons: cloud data-centre IP/ASN (0.35), page gaps under 8 s (0.3) and machine-regular (0.2), booking handoff within 60 s (0.15), no Accept-Language / Sec-CH-UA (0.15 each, when logged), HeadlessChrome (0.6) and, from the snippet, `navigator.webdriver` (0.7), headless JS markers (0.4), zero pointer/key/scroll events (0.25) and a default 1280×720-style viewport (0.1). **≥ 60 % → agent browser; 35–59 % → counted human, flagged "possible".**
+
+### Funnel and booking attribution
+
+Sessions (same IP + UA, 30 min gap) are followed through **visit → rooms/menu → booking-engine handoff → confirmation**. Handoffs are `/book`-style paths, URLs whose query points at a known engine, or snippet click beacons. A site JSON (`--site`) overrides the regexes, engines and time zone.
+
+Bookings come from an engine export (CSV) or webhook events (NDJSON / JSON). Each is matched, strongest first: **handoff token** (`al_sid` echoed by the engine, 0.95), **confirmation-page hit** within ±10 min (0.8 ÷ candidates), or **time window**: a handoff to the same engine up to 45 min before (0.55 ÷ candidates, credit split between candidates). The report gives bookings and value by class, the high-confidence share, and the method mix.
+
+### Site snippet (optional) and privacy
+
+[`snippet/agentlens.js`](snippet/agentlens.js) is **2.7 KB**, first-party, and sends one beacon per page view (`sendBeacon` to an endpoint you run): path, referrer *domain*, dwell time, interaction count, viewport, `navigator.webdriver` and headless markers. When a visitor clicks a booking-engine link it appends a random one-off `al_sid` token and records the handoff. It sets **no cookies and no storage**, creates no cross-site or persistent ID, does no fingerprinting beyond those automation markers, and does nothing under Global Privacy Control / Do Not Track (override with `data-respect-dnt="false"`).
+
+```html
+<script src="/agentlens.js" data-endpoint="/_al/b" data-engines="synxis.com,sevenrooms.com" defer></script>
+```
+
+[`snippet/collector.mjs`](snippet/collector.mjs) is a reference collector: it replaces the IP with `HMAC-SHA256(salt, ip)` (16 hex chars) using a random salt that lives only in memory and **rotates every 24 h**, records only whether the IP is in a cloud range, the first Accept-Language tag and whether client hints were present, and writes a log `agentlens traffic` reads as `nginx`. Sites on hosted builders without access logs can run on the collector alone.
+
+**PDPA (Singapore) and GDPR.** Access logs and beacons can contain personal data (IP addresses are personal data under GDPR; under the PDPA an IP that can be tied to a person is, too). What AgentLens does to help: it runs on your own machine, sends nothing anywhere unless you pass `--rdns`, and the snippet/collector minimise by default (no cookies or storage, so no ePrivacy cookie consent for the snippet itself; rotating-salt IP hashes; referrer reduced to a domain; GPC/DNT respected). What remains yours as the data controller / organisation: state the purpose (security and service analytics) in your privacy notice; rely on legitimate interests (GDPR Art. 6(1)(f), with a short balancing test) or the PDPA's legitimate-interests / business-improvement exceptions with notification; keep raw logs only as long as needed (e.g. 30 days) and the aggregate reports instead; restrict access; don't join hashed IPs back to guests; and put a data-processing agreement in place if a vendor (Cloudflare, Vercel) holds the logs. Booking exports contain guest data: keep only booking id, time, engine, token and value for attribution, never names or contacts. This is engineering guidance, not legal advice.
+
+### Demo findings (SYNTHETIC data)
+
+Two fictional venues on `.example` domains, 17–30 Nov 2026, generated by a seeded script and labelled **SYNTHETIC** everywhere: *Harbourview Hotel* (nginx logs + snippet, SynXis CSV export) and *Tanjong Table* (Cloudflare logs without the snippet, SevenRooms webhooks). People use documentation-only IPs; vendor bots use addresses from the vendors' published ranges; spoofers and undeclared agents come from AWS / Google Cloud ranges; agent sessions follow round-2 timing (~7–8 s per page, handoff in ~40 s).
+
+| | Hotel | Restaurant |
+|---|---|---|
+| Sessions / AI share | 1,020 / 31 % | 932 / 35 % |
+| Agent-browser sessions (+ "possible") | 52 (+37) | 43 (+44) |
+| Agent browsers reaching the engine | 49 of 52 | 40 of 43 |
+| Humans reaching the engine | 57 of 561 | 67 of 457 |
+| Spoofed vendor-bot sessions | 5 | 6 |
+| Bookings matched to a visit | 20 of 25 (14 by token) | 24 of 29 (19 by token) |
+| Bookings credited to agent browsers | 4 | 6.5 |
+
+Scored against the generator's ground truth: **with the snippet, 39 of 39 undeclared cloud agents were caught; from logs alone, 27 of 41** (the other 14 landed in "possible"). No real person was labelled an agent, but 37 / 25 were flagged "possible", which is why that band is counted as human. Every spoofed bot and both forged Web Bot Auth signatures were caught. Agents running in the visitor's own browser were mostly missed, as expected. These numbers describe the generator, not the market: they show what the report looks like and how detection degrades without the snippet. A real merchant pilot is the next step.
+
+| AI Traffic overview: classes, signals, cited bot registry | Site report: AI sessions per day, funnel by class, attribution |
+|---|---|
+| ![AI traffic overview](docs/screenshots/traffic-overview.png) | ![Hotel traffic report](docs/screenshots/traffic-hotel.png) |
+| **Restaurant report, dark** | **Mobile** |
+| ![Restaurant traffic report, dark](docs/screenshots/traffic-restaurant-dark.png) | ![Traffic report, mobile](docs/screenshots/traffic-mobile.png) |
+
 ## Screenshots
 
 | Venue detail: every check, engine evidence, fix list | Dark mode |
@@ -264,6 +333,9 @@ docs/screenshots/    images used in this README
 - **TLS and bot fingerprinting.** Sites like Capella and Shangri-La challenge *any* scripted request, so "walled off" means walled off to scripts. Real agent browsers may still get through, as Marina Bay Sands showed.
 - **"Known agent path" rests on 5 manual runs** from December 2026, not on a benchmark.
 - **Point-in-time results.** Sites change. Marina Bay Sands timed out for scripts on one run and answered on the next.
+- **Agent traffic is partly invisible.** Agents running in the visitor's own browser on a home connection look like people. Undeclared cloud agents are caught by probability, not proof; a person on a corporate VPN who clicks fast can be flagged "possible". The demo accuracy figures come from synthetic data.
+- **IP lists age.** Vendors change ranges; re-run `npm run traffic:refresh` (the files are versioned). Bytespider and Meta's crawlers have no IP list in the registry, so their claims stay unverifiable. Logs rarely keep Web Bot Auth headers unless you add them to the log format or Cloudflare custom fields.
+- **Attribution needs a join key.** Without a token echoed by the engine or a confirmation-page return, attribution falls back to a time window and is split between candidate sessions.
 - **Venue pages vs brand sites.** Some venues sit on group sites (Paradise Group, COMO Dempsey), so the scan reflects the group's homepage.
 
 ## Roadmap
@@ -271,7 +343,9 @@ docs/screenshots/    images used in this README
 - [x] **Phase 1: Scanner + leaderboard** (this repo). robots rules for AI agents, bot-access probe, booking-engine detection, schema.org, discovery files, a transparent score with a fix list, and a Singapore dashboard.
 - [x] **Phase 2: Agent journey runner.** Playwright plus Claude, with code-level safety rails, records steps, time, tokens, screenshots and friction for a concrete request, plus an offline replay mode. Published data is still replays of the 5 manual runs.
 - [ ] **Phase 2.1: live benchmark.** Run the live batch on all 21 venues (and repeat runs over time) to turn "known agent path" into a measured, per-engine friction report.
-- [ ] **Phase 3: Agent-traffic analytics.** A lightweight site snippet and a server-log analyser that classify sessions as *AI crawler* (GPTBot, PerplexityBot…), *user-triggered fetch* (ChatGPT-User…), *agent browser* (remote-browser fingerprints, interaction timing) or *human*, and attribute bookings to them. This answers "would you even know if they did?"
+- [x] **Phase 3: Agent-traffic analytics.** Classifier library with IP and Web Bot Auth verification, log CLI for nginx / Apache / Cloudflare / Vercel, a 2.7 KB privacy-first snippet and collector, booking attribution, and the AI Traffic dashboard. Published numbers are SYNTHETIC demo data.
+- [ ] **Phase 3.1: real merchant pilot.** Run `agentlens traffic` on 2–3 Singapore hotels' and restaurants' real logs and engine exports (under a data agreement, aggregates only), and tune the heuristic weights against what actually happens.
+- [ ] **Booking-engine partnerships.** Ask SynXis, SevenRooms and TableCheck to echo a handoff parameter (`al_sid`) in exports / webhooks and to log Web Bot Auth `Signature-Agent`, which turns attribution from a time window into an exact join for every merchant on the engine.
 - [ ] Later: more cities (Bangkok, Tokyo, Sydney), engine-level scorecards for SynXis / SevenRooms / TableCheck, and a GitHub Pages deployment (`NEXT_PUBLIC_BASE_PATH` is already supported).
 
 ## 中文简介
@@ -285,9 +359,10 @@ docs/screenshots/    images used in this README
 - **扫描结果**：21 家中 15 家能从官网找到在线预订引擎，7 家用的是我们亲眼看到代理成功操作过的引擎。3 家对脚本请求全面设防，3 家的 robots.txt 屏蔽了代理会访问的预订链接。只有 1 家声明了 `ReserveAction`。
 - **抓取伦理**：每个网站最多 8 个 GET 请求，遵守 robots.txt，从不提交表单、不下单、不发送任何个人信息。
 - **第二阶段：代理旅程（已完成）**：Playwright + Claude 代理从官网出发，尝试查询具体需求（如“2 位成人，12 月 20–22 日”）的实时空房/空位，记录每一步、耗时、截图和摩擦点（日期选择器出错、交接时人数被重置、Cookie 弹窗、验证码、新标签页/iframe 跳转、纯 JS 引擎）。安全护栏写在代码里，而不只写在提示词里：一旦出现可订结果就停止；出现姓名/邮箱/电话/银行卡/密码表单时，在输入任何内容之前停止；永不点击“支付/确认/结账”，结果页上也不点“预订/选择”；只提交日期和人数搜索表单；只允许访问场所自己的域名和已知预订引擎；每次最多 40 步、4 分钟。由于构建时没有 API 密钥，目前发布的 5 条旅程是基于第二轮人工实测重建的离线回放，并已明确标注；设置 `ANTHROPIC_API_KEY` 后运行 `npm run journeys` 即可替换为实测数据。
-- **路线图**：第三阶段做“代理流量分析”（区分 AI 爬虫、代理浏览器和真人会话，并把预订归因到 AI）。
+- **第三阶段：AI 流量分析（已完成）**：`agentlens traffic` 读取 nginx / Apache / Cloudflare / Vercel 日志，把每次访问分为真人、搜索引擎爬虫、AI 训练爬虫、AI 搜索爬虫、AI 用户触发抓取、AI 代理浏览器和未知/伪造机器人七类。机器人声明会对照各厂商公开的 IP 段验证（不在范围内即判为伪造），支持 Web Bot Auth 签名校验；未声明的云端代理浏览器用启发式规则给出概率并列出理由。报告包含按类别的每日流量、预订漏斗（访问 → 客房/菜单 → 跳转预订引擎 → 确认页）和预订归因（交接 token、确认页、时间窗口三种方法，附置信度）。可选的 2.7 KB 站点脚本不设 Cookie、不做跨站 ID，IP 由自建收集器用每日轮换的盐做哈希；README 中说明了 PDPA 和 GDPR 的注意事项。演示数据为合成数据（SYNTHETIC），基于第二轮代理旅程建模。
+- **路线图**：真实商户试点；推动 SynXis、SevenRooms、TableCheck 等预订引擎在导出数据中回传交接参数。
 
-快速开始：`npm install && npm run dev`，然后打开 http://localhost:3000 。离线演示代理旅程：`npm run demo`。
+快速开始：`npm install && npm run dev`，然后打开 http://localhost:3000 。离线演示代理旅程：`npm run demo`。生成 AI 流量演示数据：`npm run traffic:demo`。
 
 ## License
 

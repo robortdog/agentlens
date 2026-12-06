@@ -28,6 +28,9 @@
       ],
       "@scanner/*": [
         "../../packages/scanner/src/*"
+      ],
+      "@traffic/*": [
+        "../../packages/traffic/src/*"
       ]
     }
   },

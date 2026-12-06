@@ -1,0 +1,42 @@
+{
+  "name": "@agentlens/traffic",
+  "version": "0.1.0",
+  "description": "Agent-traffic analytics for hotel and restaurant sites: classify requests and sessions (human, search crawler, AI training / search crawler, user-triggered AI fetcher, AI agent browser, unknown bot), verify vendor IPs and Web Bot Auth signatures, build funnels and attribute bookings.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cli": {
+      "source": "./src/cli.ts",
+      "types": "./dist/cli.d.ts",
+      "default": "./dist/cli.js"
+    },
+    "./data/*": "./data/*"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "cli": "tsx src/cli.ts",
+    "demo": "tsx src/demo/generate.ts",
+    "refresh": "node scripts/refresh-bot-data.mjs",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

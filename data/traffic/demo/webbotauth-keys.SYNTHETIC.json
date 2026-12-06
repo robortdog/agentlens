@@ -1,0 +1,13 @@
+{
+  "$comment": "SYNTHETIC demo key directory. Stands in for https://chatgpt.com/.well-known/http-message-signatures-directory so the demo can verify signatures offline. Not a real OpenAI key.",
+  "https://chatgpt.com": {
+    "keys": [
+      {
+        "crv": "Ed25519",
+        "x": "Z18UUK6-6xp0QneszuINOXyLJP_vd2YNf50yZWW6dq0",
+        "kty": "OKP",
+        "kid": "qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas"
+      }
+    ]
+  }
+}

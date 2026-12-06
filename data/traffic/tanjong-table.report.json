@@ -1,0 +1,2782 @@
+{
+  "version": 1,
+  "meta": {
+    "site": "Tanjong Table (SYNTHETIC)",
+    "siteType": "restaurant",
+    "generatedAt": "2026-12-06T00:00:00.000Z",
+    "input": "tanjong-table.SYNTHETIC.ndjson",
+    "format": "cloudflare-json",
+    "synthetic": true,
+    "from": "2026-11-16T16:15:17.209Z",
+    "to": "2026-11-30T15:36:24.010Z",
+    "records": 7185,
+    "parseErrors": 0,
+    "sessions": 932,
+    "registryVersion": "2026-12-06.1",
+    "ipRangesVersion": "2026-12-06.1"
+  },
+  "classes": {
+    "human": {
+      "sessions": 457,
+      "requests": 3747,
+      "pages": 1676
+    },
+    "ai_agent_browser": {
+      "sessions": 43,
+      "requests": 398,
+      "pages": 193
+    },
+    "ai_user_fetcher": {
+      "sessions": 139,
+      "requests": 225,
+      "pages": 225
+    },
+    "ai_search_crawler": {
+      "sessions": 48,
+      "requests": 283,
+      "pages": 283
+    },
+    "ai_training_crawler": {
+      "sessions": 97,
+      "requests": 1241,
+      "pages": 1241
+    },
+    "search_crawler": {
+      "sessions": 99,
+      "requests": 940,
+      "pages": 940
+    },
+    "unknown_bot": {
+      "sessions": 49,
+      "requests": 351,
+      "pages": 342
+    }
+  },
+  "byDay": [
+    {
+      "date": "2026-11-17",
+      "human": 32,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 8,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 6,
+      "search_crawler": 8,
+      "unknown_bot": 2
+    },
+    {
+      "date": "2026-11-18",
+      "human": 32,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 4,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 6,
+      "search_crawler": 8,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-19",
+      "human": 23,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 11,
+      "ai_search_crawler": 2,
+      "ai_training_crawler": 4,
+      "search_crawler": 10,
+      "unknown_bot": 2
+    },
+    {
+      "date": "2026-11-20",
+      "human": 32,
+      "ai_agent_browser": 3,
+      "ai_user_fetcher": 5,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 5,
+      "search_crawler": 7,
+      "unknown_bot": 6
+    },
+    {
+      "date": "2026-11-21",
+      "human": 39,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 8,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 9,
+      "search_crawler": 2,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-22",
+      "human": 30,
+      "ai_agent_browser": 3,
+      "ai_user_fetcher": 11,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 10,
+      "search_crawler": 8,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-23",
+      "human": 35,
+      "ai_agent_browser": 1,
+      "ai_user_fetcher": 9,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 6,
+      "search_crawler": 9,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-24",
+      "human": 36,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 12,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 8,
+      "search_crawler": 3,
+      "unknown_bot": 1
+    },
+    {
+      "date": "2026-11-25",
+      "human": 33,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 12,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 5,
+      "search_crawler": 5,
+      "unknown_bot": 5
+    },
+    {
+      "date": "2026-11-26",
+      "human": 30,
+      "ai_agent_browser": 5,
+      "ai_user_fetcher": 11,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 8,
+      "search_crawler": 7,
+      "unknown_bot": 6
+    },
+    {
+      "date": "2026-11-27",
+      "human": 39,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 15,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 6,
+      "search_crawler": 8,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-28",
+      "human": 41,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 6,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 8,
+      "search_crawler": 10,
+      "unknown_bot": 5
+    },
+    {
+      "date": "2026-11-29",
+      "human": 31,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 11,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 9,
+      "search_crawler": 5,
+      "unknown_bot": 1
+    },
+    {
+      "date": "2026-11-30",
+      "human": 24,
+      "ai_agent_browser": 3,
+      "ai_user_fetcher": 16,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 7,
+      "search_crawler": 9,
+      "unknown_bot": 4
+    }
+  ],
+  "topPages": {
+    "human": [
+      {
+        "path": "/",
+        "hits": 302
+      },
+      {
+        "path": "/menu/dinner",
+        "hits": 171
+      },
+      {
+        "path": "/menu",
+        "hits": 167
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 158
+      },
+      {
+        "path": "/private-dining",
+        "hits": 152
+      },
+      {
+        "path": "/dining/chefs-table",
+        "hits": 150
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 147
+      },
+      {
+        "path": "/contact",
+        "hits": 81
+      },
+      {
+        "path": "/gallery",
+        "hits": 74
+      },
+      {
+        "path": "/about",
+        "hits": 68
+      }
+    ],
+    "ai_agent_browser": [
+      {
+        "path": "/",
+        "hits": 43
+      },
+      {
+        "path": "/reservations",
+        "hits": 40
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 28
+      },
+      {
+        "path": "/menu/dinner",
+        "hits": 27
+      },
+      {
+        "path": "/menu",
+        "hits": 23
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 14
+      },
+      {
+        "path": "/private-dining",
+        "hits": 11
+      },
+      {
+        "path": "/dining/chefs-table",
+        "hits": 7
+      }
+    ],
+    "ai_user_fetcher": [
+      {
+        "path": "/menu/dinner",
+        "hits": 64
+      },
+      {
+        "path": "/menu",
+        "hits": 46
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 34
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 33
+      },
+      {
+        "path": "/",
+        "hits": 28
+      },
+      {
+        "path": "/dining/chefs-table",
+        "hits": 11
+      },
+      {
+        "path": "/private-dining",
+        "hits": 9
+      }
+    ],
+    "ai_search_crawler": [
+      {
+        "path": "/robots.txt",
+        "hits": 48
+      },
+      {
+        "path": "/",
+        "hits": 22
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 22
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 21
+      },
+      {
+        "path": "/private-dining",
+        "hits": 21
+      },
+      {
+        "path": "/gift-cards",
+        "hits": 19
+      },
+      {
+        "path": "/menu",
+        "hits": 19
+      },
+      {
+        "path": "/sitemap.xml",
+        "hits": 19
+      },
+      {
+        "path": "/events",
+        "hits": 16
+      },
+      {
+        "path": "/llms.txt",
+        "hits": 16
+      }
+    ],
+    "ai_training_crawler": [
+      {
+        "path": "/menu",
+        "hits": 98
+      },
+      {
+        "path": "/robots.txt",
+        "hits": 97
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 96
+      },
+      {
+        "path": "/contact",
+        "hits": 89
+      },
+      {
+        "path": "/gallery",
+        "hits": 88
+      },
+      {
+        "path": "/llms.txt",
+        "hits": 86
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 85
+      },
+      {
+        "path": "/private-dining",
+        "hits": 85
+      },
+      {
+        "path": "/gift-cards",
+        "hits": 84
+      },
+      {
+        "path": "/menu/dinner",
+        "hits": 82
+      }
+    ],
+    "search_crawler": [
+      {
+        "path": "/robots.txt",
+        "hits": 99
+      },
+      {
+        "path": "/contact",
+        "hits": 71
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 70
+      },
+      {
+        "path": "/dining/chefs-table",
+        "hits": 69
+      },
+      {
+        "path": "/",
+        "hits": 64
+      },
+      {
+        "path": "/gallery",
+        "hits": 63
+      },
+      {
+        "path": "/events",
+        "hits": 62
+      },
+      {
+        "path": "/menu/dinner",
+        "hits": 62
+      },
+      {
+        "path": "/sitemap.xml",
+        "hits": 62
+      },
+      {
+        "path": "/gift-cards",
+        "hits": 61
+      }
+    ],
+    "unknown_bot": [
+      {
+        "path": "/",
+        "hits": 37
+      },
+      {
+        "path": "/menu/dinner",
+        "hits": 33
+      },
+      {
+        "path": "/dining/chefs-table",
+        "hits": 31
+      },
+      {
+        "path": "/private-dining",
+        "hits": 29
+      },
+      {
+        "path": "/menu",
+        "hits": 28
+      },
+      {
+        "path": "/menu/drinks",
+        "hits": 28
+      },
+      {
+        "path": "/wp-login.php",
+        "hits": 28
+      },
+      {
+        "path": "/.env",
+        "hits": 25
+      },
+      {
+        "path": "/xmlrpc.php",
+        "hits": 22
+      },
+      {
+        "path": "/menu/lunch",
+        "hits": 19
+      }
+    ]
+  },
+  "funnel": {
+    "human": {
+      "landing": 457,
+      "content": 401,
+      "handoff": 67,
+      "confirmation": 8
+    },
+    "ai_agent_browser": {
+      "landing": 43,
+      "content": 43,
+      "handoff": 40,
+      "confirmation": 0
+    },
+    "ai_user_fetcher": {
+      "landing": 139,
+      "content": 127,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "ai_search_crawler": {
+      "landing": 48,
+      "content": 44,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "ai_training_crawler": {
+      "landing": 97,
+      "content": 96,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "search_crawler": {
+      "landing": 99,
+      "content": 98,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "unknown_bot": {
+      "landing": 49,
+      "content": 48,
+      "handoff": 0,
+      "confirmation": 0
+    }
+  },
+  "bots": [
+    {
+      "botId": "googlebot",
+      "name": "Googlebot",
+      "vendor": "Google",
+      "class": "search_crawler",
+      "sessions": 62,
+      "requests": 605,
+      "verification": {
+        "verified": 62
+      }
+    },
+    {
+      "botId": "gptbot",
+      "name": "GPTBot",
+      "vendor": "OpenAI",
+      "class": "ai_training_crawler",
+      "sessions": 34,
+      "requests": 469,
+      "verification": {
+        "verified": 34
+      }
+    },
+    {
+      "botId": "claudebot",
+      "name": "ClaudeBot",
+      "vendor": "Anthropic",
+      "class": "ai_training_crawler",
+      "sessions": 22,
+      "requests": 277,
+      "verification": {
+        "verified": 22
+      }
+    },
+    {
+      "botId": "bytespider",
+      "name": "Bytespider",
+      "vendor": "ByteDance",
+      "class": "ai_training_crawler",
+      "sessions": 20,
+      "requests": 221,
+      "verification": {
+        "unverifiable": 20
+      }
+    },
+    {
+      "botId": "bingbot",
+      "name": "Bingbot",
+      "vendor": "Microsoft",
+      "class": "search_crawler",
+      "sessions": 23,
+      "requests": 210,
+      "verification": {
+        "verified": 23
+      }
+    },
+    {
+      "botId": "meta-externalagent",
+      "name": "meta-externalagent",
+      "vendor": "Meta",
+      "class": "ai_training_crawler",
+      "sessions": 13,
+      "requests": 165,
+      "verification": {
+        "unverifiable": 13
+      }
+    },
+    {
+      "botId": "perplexitybot",
+      "name": "PerplexityBot",
+      "vendor": "Perplexity",
+      "class": "ai_search_crawler",
+      "sessions": 21,
+      "requests": 134,
+      "verification": {
+        "verified": 21
+      }
+    },
+    {
+      "botId": "applebot",
+      "name": "Applebot",
+      "vendor": "Apple",
+      "class": "search_crawler",
+      "sessions": 14,
+      "requests": 125,
+      "verification": {
+        "verified": 14
+      }
+    },
+    {
+      "botId": "oai-searchbot",
+      "name": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "class": "ai_search_crawler",
+      "sessions": 20,
+      "requests": 112,
+      "verification": {
+        "verified": 20
+      }
+    },
+    {
+      "botId": "chatgpt-user",
+      "name": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "class": "ai_user_fetcher",
+      "sessions": 67,
+      "requests": 109,
+      "verification": {
+        "verified": 67
+      }
+    },
+    {
+      "botId": "ccbot",
+      "name": "CCBot",
+      "vendor": "Common Crawl",
+      "class": "ai_training_crawler",
+      "sessions": 8,
+      "requests": 109,
+      "verification": {
+        "verified": 8
+      }
+    },
+    {
+      "botId": "perplexity-user",
+      "name": "Perplexity-User",
+      "vendor": "Perplexity",
+      "class": "ai_user_fetcher",
+      "sessions": 47,
+      "requests": 72,
+      "verification": {
+        "verified": 47
+      }
+    },
+    {
+      "botId": "claude-agent",
+      "name": "Claude-Agent (hosted browser)",
+      "vendor": "Anthropic",
+      "class": "ai_agent_browser",
+      "sessions": 6,
+      "requests": 58,
+      "verification": {
+        "verified": 6
+      }
+    },
+    {
+      "botId": "chatgpt-agent",
+      "name": "ChatGPT agent (cloud browser)",
+      "vendor": "OpenAI",
+      "class": "ai_agent_browser",
+      "sessions": 6,
+      "requests": 52,
+      "verification": {
+        "verified": 6
+      }
+    },
+    {
+      "botId": "claude-user",
+      "name": "Claude-User",
+      "vendor": "Anthropic",
+      "class": "ai_user_fetcher",
+      "sessions": 25,
+      "requests": 44,
+      "verification": {
+        "verified": 25
+      }
+    },
+    {
+      "botId": "claude-searchbot",
+      "name": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "class": "ai_search_crawler",
+      "sessions": 7,
+      "requests": 37,
+      "verification": {
+        "verified": 7
+      }
+    },
+    {
+      "botId": "google-agent",
+      "name": "Google-Agent",
+      "vendor": "Google",
+      "class": "ai_agent_browser",
+      "sessions": 1,
+      "requests": 11,
+      "verification": {
+        "verified": 1
+      }
+    }
+  ],
+  "spoofs": [
+    {
+      "claimed": "PerplexityBot",
+      "ip": "99.151.147.58",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "sessions": 1,
+      "requests": 32,
+      "firstSeen": "2026-11-27T11:56:21.679Z",
+      "reason": "99.151.147.58 is outside every range Perplexity publishes for PerplexityBot"
+    },
+    {
+      "claimed": "ClaudeBot",
+      "ip": "3.2.110.170",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+      "sessions": 1,
+      "requests": 31,
+      "firstSeen": "2026-11-28T02:36:19.919Z",
+      "reason": "3.2.110.170 is outside every range Anthropic publishes for ClaudeBot"
+    },
+    {
+      "claimed": "Googlebot",
+      "ip": "15.129.84.97",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "sessions": 1,
+      "requests": 27,
+      "firstSeen": "2026-11-26T13:24:59.266Z",
+      "reason": "15.129.84.97 is outside every range Google publishes for Googlebot"
+    },
+    {
+      "claimed": "GPTBot",
+      "ip": "64.66.134.245",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.4; +https://openai.com/gptbot)",
+      "sessions": 1,
+      "requests": 16,
+      "firstSeen": "2026-11-17T19:45:12.017Z",
+      "reason": "64.66.134.245 is outside every range OpenAI publishes for GPTBot"
+    },
+    {
+      "claimed": "ChatGPT agent (cloud browser)",
+      "ip": "35.54.53.103",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "sessions": 1,
+      "requests": 9,
+      "firstSeen": "2026-11-26T08:11:33.796Z",
+      "reason": "Web Bot Auth signature from https://chatgpt.com failed: signature does not verify"
+    },
+    {
+      "claimed": "ChatGPT agent (cloud browser)",
+      "ip": "51.74.124.65",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "sessions": 1,
+      "requests": 7,
+      "firstSeen": "2026-11-20T10:55:26.545Z",
+      "reason": "Web Bot Auth signature from https://chatgpt.com failed: signature does not verify"
+    }
+  ],
+  "agentBrowsers": [
+    {
+      "sessionId": "e228292dc219",
+      "start": "2026-11-17T12:06:40.918Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "af087b9add8e",
+      "start": "2026-11-18T05:19:11.857Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/private-dining",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.67.187.248 is in Anthropic's published range 34.67.187.248/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "ff7ac3d85d46",
+      "start": "2026-11-19T03:52:36.281Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/lunch",
+        "/dining/chefs-table",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.60.73.195 is in Anthropic's published range 34.60.73.195/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d41d6a7b4bb5",
+      "start": "2026-11-19T04:40:50.244Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/dinner",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "153e12829ab6",
+      "start": "2026-11-20T13:03:10.962Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1e1a9a34c94a",
+      "start": "2026-11-23T21:45:05.402Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Google-Agent",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Google-Agent\" (Google Google-Agent)"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "136.122.104.140 is in Google's published range 136.122.0.0/16 (google-user-agents)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "4d0f46bbe788",
+      "start": "2026-11-24T00:00:00.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.68.65.207 is in Anthropic's published range 34.68.65.207/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1ea9195be6c7",
+      "start": "2026-11-25T03:22:26.287Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "136.71.21.147 is in Anthropic's published range 136.71.21.147/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "5cf7eb67ac23",
+      "start": "2026-11-25T13:24:23.732Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "aa892f28d6b5",
+      "start": "2026-11-26T12:55:37.085Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/lunch",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "0de715df02c5",
+      "start": "2026-11-27T07:33:26.936Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/lunch",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.171.207.92 is in Anthropic's published range 34.171.207.92/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "154e689878f7",
+      "start": "2026-11-29T02:28:23.685Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu",
+        "/menu/dinner",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "b4c7aabb462d",
+      "start": "2026-11-29T21:47:01.226Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/menu",
+        "/private-dining",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.67.187.248 is in Anthropic's published range 34.67.187.248/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "116b7bbfee1f",
+      "start": "2026-11-20T21:54:13.705Z",
+      "probability": 0.88,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/private-dining",
+        "/menu/lunch"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 6.9 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "a5319a22e8ae",
+      "start": "2026-11-22T23:48:46.599Z",
+      "probability": 0.85,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/drinks"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "3 pages, median 8.0 s between pages",
+          "weight": 0.3
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "297c766999c7",
+      "start": "2026-11-25T23:04:22.023Z",
+      "probability": 0.78,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/dinner"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "92dce101653a",
+      "start": "2026-11-17T07:27:01.252Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.4 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "42960f63bde4",
+      "start": "2026-11-18T03:15:03.826Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/dinner",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 6.6 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.04)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1840d3ca7417",
+      "start": "2026-11-18T07:58:08.555Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu",
+        "/menu/dinner",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 6.9 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 27 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "e1272919ef2f",
+      "start": "2026-11-18T08:31:55.901Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 6.9 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "16b4ff9e4a45",
+      "start": "2026-11-19T00:00:00.000Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/dining/chefs-table",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 6.5 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 26 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1e8d3b9317e4",
+      "start": "2026-11-19T11:56:57.420Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.6 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "39c8837bb689",
+      "start": "2026-11-20T06:14:55.882Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.9 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "21fad64a9489",
+      "start": "2026-11-20T09:39:09.309Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.6 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "a1595258766d",
+      "start": "2026-11-21T13:54:13.069Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/dining/chefs-table",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 6.8 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 27 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d76e3c56e0f4",
+      "start": "2026-11-22T04:03:34.277Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.9 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "36319eceb8d2",
+      "start": "2026-11-22T12:16:10.030Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.2 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "cf9059b94279",
+      "start": "2026-11-22T13:20:38.913Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/dining/chefs-table",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.8 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.08)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "6796565ecee4",
+      "start": "2026-11-24T19:05:09.838Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu",
+        "/menu/dinner",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 8.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d1281cd97d19",
+      "start": "2026-11-25T08:45:33.657Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/private-dining",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.6 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 30 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "acb9b14fc459",
+      "start": "2026-11-26T07:20:36.926Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 6.7 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "adf7cb2074f1",
+      "start": "2026-11-26T13:54:40.074Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/lunch",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.4 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 30 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "8de496f26d94",
+      "start": "2026-11-26T13:55:57.384Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.4 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "66de916a8f3d",
+      "start": "2026-11-27T00:00:00.000Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu",
+        "/menu/drinks",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.6 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 30 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "93d54ddb62cb",
+      "start": "2026-11-27T02:33:08.223Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 6.5 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 26 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "a3bc3c7206e4",
+      "start": "2026-11-27T09:42:17.801Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/lunch",
+        "/menu/drinks",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 6.8 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 26 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "112ee3e490a4",
+      "start": "2026-11-28T09:44:25.838Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.7 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 31 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "25d1a6c0dc82",
+      "start": "2026-11-28T12:13:03.088Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/private-dining",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.2 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 28 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "ba09aa4ea9dd",
+      "start": "2026-11-29T08:03:49.359Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/dining/chefs-table",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.3 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.03)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "fe3041682ed1",
+      "start": "2026-11-29T08:28:46.314Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/dining/chefs-table",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Amazon (AWS)), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.8 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 31 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "0034e2f7ae20",
+      "start": "2026-11-29T14:43:55.673Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/menu/lunch",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.7 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.01)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 31 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "b26d89752e7c",
+      "start": "2026-11-30T03:00:01.558Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/drinks",
+        "/dining/chefs-table",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.4 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "00871305a9bc",
+      "start": "2026-11-30T04:02:07.633Z",
+      "probability": 0.69,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/menu/dinner",
+        "/menu/dinner",
+        "/menu",
+        "/reservations"
+      ],
+      "reasons": [
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (Google Cloud), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.3 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.02)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    }
+  ],
+  "possibleAgents": 44,
+  "aiReferrals": [
+    {
+      "source": "Perplexity",
+      "sessions": 13,
+      "handoffs": 4
+    },
+    {
+      "source": "Claude",
+      "sessions": 10,
+      "handoffs": 3
+    },
+    {
+      "source": "Gemini",
+      "sessions": 10,
+      "handoffs": 2
+    },
+    {
+      "source": "ChatGPT",
+      "sessions": 10,
+      "handoffs": 1
+    }
+  ],
+  "attribution": {
+    "bookings": 29,
+    "attributed": 24,
+    "byClass": {
+      "human": {
+        "bookings": 17.5,
+        "highConfidence": 16,
+        "value": 9675
+      },
+      "ai_agent_browser": {
+        "bookings": 6.5,
+        "highConfidence": 5,
+        "value": 3744
+      },
+      "ai_user_fetcher": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "ai_search_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "ai_training_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "search_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "unknown_bot": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "unattributed": {
+        "bookings": 5,
+        "highConfidence": 0,
+        "value": 1760
+      }
+    },
+    "byMethod": {
+      "token": 19,
+      "confirmation": 2,
+      "time-window": 3,
+      "none": 5
+    },
+    "rows": [
+      {
+        "id": "HV1025",
+        "time": "2026-11-18T07:48:19.252Z",
+        "engine": "www.sevenrooms.com",
+        "value": 616,
+        "currency": "SGD",
+        "method": "confirmation",
+        "confidence": 0.8,
+        "sessions": [
+          {
+            "id": "10b7cde5ca89",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1026",
+        "time": "2026-11-18T08:48:46.696Z",
+        "engine": "www.sevenrooms.com",
+        "value": 481,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "e1272919ef2f",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1027",
+        "time": "2026-11-19T00:13:08.069Z",
+        "engine": "www.sevenrooms.com",
+        "value": 702,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "e12a0b917c9c",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1029",
+        "time": "2026-11-20T00:18:03.548Z",
+        "engine": "www.sevenrooms.com",
+        "value": 327,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "d163407e5fe8",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1048",
+        "time": "2026-11-20T05:04:16.529Z",
+        "engine": "www.sevenrooms.com",
+        "value": 401,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1031",
+        "time": "2026-11-20T06:25:10.867Z",
+        "engine": "www.sevenrooms.com",
+        "value": 235,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "39c8837bb689",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1030",
+        "time": "2026-11-20T06:54:29.968Z",
+        "engine": "www.sevenrooms.com",
+        "value": 431,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.28,
+        "sessions": [
+          {
+            "id": "39c8837bb689",
+            "class": "ai_agent_browser",
+            "share": 0.5
+          },
+          {
+            "id": "5a0f8e1c48b8",
+            "class": "human",
+            "share": 0.5
+          }
+        ]
+      },
+      {
+        "id": "HV1028",
+        "time": "2026-11-20T09:17:18.869Z",
+        "engine": "www.sevenrooms.com",
+        "value": 357,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "5e7e9e0f0d30",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1033",
+        "time": "2026-11-21T00:21:13.062Z",
+        "engine": "www.sevenrooms.com",
+        "value": 279,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "e9ffdad59826",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1032",
+        "time": "2026-11-21T06:55:59.483Z",
+        "engine": "www.sevenrooms.com",
+        "value": 371,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "f2ccf7426620",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1034",
+        "time": "2026-11-21T20:01:58.664Z",
+        "engine": "www.sevenrooms.com",
+        "value": 853,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "73948aaf4f22",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1049",
+        "time": "2026-11-22T08:48:29.741Z",
+        "engine": "www.sevenrooms.com",
+        "value": 325,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1035",
+        "time": "2026-11-22T13:26:55.577Z",
+        "engine": "www.sevenrooms.com",
+        "value": 766,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "470665a0b0a7",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1037",
+        "time": "2026-11-23T00:07:36.994Z",
+        "engine": "www.sevenrooms.com",
+        "value": 416,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "543e4f8b6ba2",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1036",
+        "time": "2026-11-23T14:22:56.090Z",
+        "engine": "www.sevenrooms.com",
+        "value": 867,
+        "currency": "SGD",
+        "method": "confirmation",
+        "confidence": 0.8,
+        "sessions": [
+          {
+            "id": "2332bb46c01e",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1038",
+        "time": "2026-11-24T00:12:12.609Z",
+        "engine": "www.sevenrooms.com",
+        "value": 883,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "4d0f46bbe788",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1040",
+        "time": "2026-11-24T23:20:30.730Z",
+        "engine": "www.sevenrooms.com",
+        "value": 597,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.55,
+        "sessions": [
+          {
+            "id": "f50df0ff216a",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1041",
+        "time": "2026-11-25T01:13:14.736Z",
+        "engine": "www.sevenrooms.com",
+        "value": 552,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "820fb8e7af7a",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1042",
+        "time": "2026-11-25T04:17:07.803Z",
+        "engine": "www.sevenrooms.com",
+        "value": 678,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "18db2df3bd7a",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1039",
+        "time": "2026-11-25T07:39:19.339Z",
+        "engine": "www.sevenrooms.com",
+        "value": 442,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "3a83bd6aff02",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1050",
+        "time": "2026-11-25T10:04:55.324Z",
+        "engine": "www.sevenrooms.com",
+        "value": 431,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1051",
+        "time": "2026-11-27T10:38:26.176Z",
+        "engine": "www.sevenrooms.com",
+        "value": 472,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1043",
+        "time": "2026-11-28T12:22:58.925Z",
+        "engine": "www.sevenrooms.com",
+        "value": 376,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "25d1a6c0dc82",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1052",
+        "time": "2026-11-28T12:38:56.846Z",
+        "engine": "www.sevenrooms.com",
+        "value": 683,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.55,
+        "sessions": [
+          {
+            "id": "25d1a6c0dc82",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1044",
+        "time": "2026-11-29T00:15:07.061Z",
+        "engine": "www.sevenrooms.com",
+        "value": 384,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "6391d15d57ce",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1045",
+        "time": "2026-11-29T00:24:45.564Z",
+        "engine": "www.sevenrooms.com",
+        "value": 827,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "4356f5fd0a4e",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1046",
+        "time": "2026-11-29T02:54:10.402Z",
+        "engine": "www.sevenrooms.com",
+        "value": 870,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "154e689878f7",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1053",
+        "time": "2026-11-29T12:47:09.367Z",
+        "engine": "www.sevenrooms.com",
+        "value": 131,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1047",
+        "time": "2026-11-30T00:12:20.194Z",
+        "engine": "www.sevenrooms.com",
+        "value": 425,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "dca757ab0769",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      }
+    ]
+  },
+  "evaluation": {
+    "note": "Scored against the generator's ground truth. Synthetic data only: real traffic will be harder.",
+    "rows": [
+      {
+        "kind": "agent-declared",
+        "total": 7,
+        "asAgent": 7,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-forged",
+        "total": 2,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 2,
+        "spoofFlag": 2
+      },
+      {
+        "kind": "agent-headless",
+        "total": 3,
+        "asAgent": 3,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-signed",
+        "total": 6,
+        "asAgent": 6,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-undeclared",
+        "total": 41,
+        "asAgent": 27,
+        "possible": 14,
+        "asHuman": 14,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "ai-referred",
+        "total": 43,
+        "asAgent": 0,
+        "possible": 2,
+        "asHuman": 43,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "crawler",
+        "total": 244,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 244,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "fetcher",
+        "total": 139,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 139,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "human",
+        "total": 394,
+        "asAgent": 0,
+        "possible": 25,
+        "asHuman": 394,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "local-agent",
+        "total": 6,
+        "asAgent": 0,
+        "possible": 3,
+        "asHuman": 6,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "other-bot",
+        "total": 43,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 43,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "spoof",
+        "total": 4,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 4,
+        "spoofFlag": 4
+      }
+    ]
+  }
+}
