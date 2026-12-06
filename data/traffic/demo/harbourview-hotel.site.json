@@ -1,0 +1,28 @@
+{
+  "name": "Harbourview Hotel Singapore (SYNTHETIC)",
+  "type": "hotel",
+  "landing": [
+    "^/$",
+    "^/(en|zh|ja)/?$",
+    "^/index\\.html?$"
+  ],
+  "content": [
+    "^/(en/)?(rooms|suites|accommodation|stay|offers|packages)(/|$)"
+  ],
+  "handoff": [
+    "^/(en/)?(book|booking|reserve|reservations?|availability)(/|\\?|$)",
+    "^/go/"
+  ],
+  "confirmation": [
+    "^/(en/)?(booking|reservations?)/(confirm|confirmation|thank-?you|complete)",
+    "^/thank-?you"
+  ],
+  "engines": [
+    "be.synxis.com"
+  ],
+  "tokenParam": "al_sid",
+  "beaconPath": "/_al/b",
+  "sessionGapMinutes": 30,
+  "timezone": "Asia/Singapore",
+  "$comment": "SYNTHETIC demo site config"
+}

@@ -1,0 +1,68 @@
+import { CLASS_LABEL, FUNNEL_LABEL } from "./labels.js";
+import type { TrafficReport } from "./report.js";
+import { FUNNEL_STEPS, TRAFFIC_CLASSES } from "./types.js";
+
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const pct = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : "—");
+
+/** A single self-contained HTML file (no external assets) for site owners who don't run the dashboard. */
+export function renderHtml(r: TrafficReport): string {
+  const total = r.meta.sessions;
+  const ai = r.classes.ai_agent_browser.sessions + r.classes.ai_user_fetcher.sessions + r.classes.ai_search_crawler.sessions + r.classes.ai_training_crawler.sessions;
+  const maxDay = Math.max(1, ...r.byDay.map((d) => TRAFFIC_CLASSES.reduce((n, c) => n + d[c], 0)));
+  const bars = r.byDay
+    .map((d) => {
+      const segs = TRAFFIC_CLASSES.map((c) => (d[c] ? `<span title="${esc(CLASS_LABEL[c].en)}: ${d[c]}" style="height:${(d[c] / maxDay) * 100}%;background:${CLASS_LABEL[c].color}"></span>` : "")).join("");
+      return `<div class="col" title="${d.date}"><div class="stack">${segs}</div><small>${d.date.slice(5)}</small></div>`;
+    })
+    .join("");
+  const classRows = TRAFFIC_CLASSES.map(
+    (c) =>
+      `<tr><td><i style="background:${CLASS_LABEL[c].color}"></i>${esc(CLASS_LABEL[c].en)}</td><td class="n">${r.classes[c].sessions}</td><td class="n">${pct(r.classes[c].sessions, total)}</td><td class="n">${r.classes[c].pages}</td>${FUNNEL_STEPS.map((s) => `<td class="n">${r.funnel[c][s]}</td>`).join("")}<td class="n">${r.attribution ? r.attribution.byClass[c].bookings : "—"}</td></tr>`,
+  ).join("");
+  const spoofRows = r.spoofs.map((s) => `<tr><td>${esc(s.claimed)}</td><td><code>${esc(s.ip)}</code></td><td class="n">${s.requests}</td><td>${esc(s.reason)}</td></tr>`).join("");
+  const agentRows = r.agentBrowsers
+    .slice(0, 25)
+    .map((a) => `<tr><td>${esc(a.start.replace("T", " ").slice(0, 16))}</td><td>${esc(a.label)}</td><td class="n">${Math.round(a.probability * 100)}%</td><td>${esc(a.pages.join(" → "))}</td><td><ul>${a.reasons.map((x) => `<li>${esc(x.detail)}</li>`).join("")}</ul></td></tr>`)
+    .join("");
+  const bookingRows = r.attribution?.rows
+    .map((b) => `<tr><td>${esc(b.id)}</td><td>${esc(b.time.replace("T", " ").slice(0, 16))}</td><td>${esc(b.engine ?? "")}</td><td>${esc(b.method)}</td><td class="n">${Math.round(b.confidence * 100)}%</td><td>${b.sessions.map((s) => `${esc(CLASS_LABEL[s.class].short)}${s.share < 1 ? ` (${Math.round(s.share * 100)}%)` : ""}`).join(", ") || "—"}</td></tr>`)
+    .join("");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI traffic · ${esc(r.meta.site)}</title>
+<style>
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--line:rgba(0,0,0,.1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:rgba(255,255,255,.1);color-scheme:dark}}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px}h2{margin:28px 0 10px;font-size:19px}
+.synthetic{background:#fbb315;color:#0b0b0b;font-weight:700;padding:8px 12px;border-radius:8px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile b{font-size:28px;display:block}.tile span{color:var(--ink2);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.chart{display:flex;gap:4px;align-items:flex-end;height:180px;padding:16px}.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%}
+.stack{flex:1;width:100%;display:flex;flex-direction:column-reverse}.stack span{display:block;width:100%}.col small{color:var(--ink2);font-size:10px;margin-top:4px}
+ul{margin:0;padding-left:16px}code{font-size:12px}p.note{color:var(--ink2);font-size:13px}
+</style></head><body><main>
+<h1>AI traffic · ${esc(r.meta.site)}</h1>
+<p class="note">${esc(r.meta.from?.slice(0, 10))} – ${esc(r.meta.to?.slice(0, 10))} · ${r.meta.records} requests · ${total} sessions · ${esc(r.meta.format)} · registry ${esc(r.meta.registryVersion)} · IP ranges ${esc(r.meta.ipRangesVersion)}</p>
+${r.meta.synthetic ? '<div class="synthetic">SYNTHETIC DEMO DATA — generated by a seeded script, not real visitors.</div>' : ""}
+<div class="tiles">
+<div class="tile"><b>${pct(ai, total)}</b><span>of sessions are AI (${ai} of ${total})</span></div>
+<div class="tile"><b>${r.classes.ai_agent_browser.sessions}</b><span>AI agent-browser sessions (${r.possibleAgents} more possible)</span></div>
+<div class="tile"><b>${r.spoofs.reduce((n, s) => n + s.sessions, 0)}</b><span>spoofed vendor-bot sessions</span></div>
+<div class="tile"><b>${r.attribution ? `${r.attribution.attributed}/${r.attribution.bookings}` : "—"}</b><span>bookings attributed to a session</span></div>
+</div>
+<h2>Sessions per day by class</h2><div class="card"><div class="chart">${bars}</div></div>
+<h2>Classes, funnel and bookings</h2>
+<div class="card"><table><thead><tr><th>Class</th><th class="n">Sessions</th><th class="n">Share</th><th class="n">Pages</th>${FUNNEL_STEPS.map((s) => `<th class="n">${esc(FUNNEL_LABEL[s][r.meta.siteType])}</th>`).join("")}<th class="n">Bookings</th></tr></thead><tbody>${classRows}</tbody></table></div>
+<p class="note">Bookings are fractional when a booking matches several sessions. Agent-browser counts come from heuristics and are probabilities, not facts.</p>
+<h2>Spoofed bots</h2><div class="card"><table><thead><tr><th>Claimed</th><th>IP</th><th class="n">Requests</th><th>Why</th></tr></thead><tbody>${spoofRows || '<tr><td colspan="4">None detected.</td></tr>'}</tbody></table></div>
+<h2>AI agent-browser sessions</h2><div class="card"><table><thead><tr><th>Start (UTC)</th><th>Agent</th><th class="n">Probability</th><th>Path</th><th>Reasons</th></tr></thead><tbody>${agentRows || '<tr><td colspan="5">None.</td></tr>'}</tbody></table></div>
+${r.attribution ? `<h2>Booking attribution</h2><div class="card"><table><thead><tr><th>Booking</th><th>Time (UTC)</th><th>Engine</th><th>Method</th><th class="n">Confidence</th><th>Sessions</th></tr></thead><tbody>${bookingRows}</tbody></table></div>` : ""}
+<p class="note">Generated by AgentLens traffic ${esc(r.meta.generatedAt)}.</p>
+</main></body></html>
+`;
+}

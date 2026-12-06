@@ -1,0 +1,3399 @@
+{
+  "version": 1,
+  "meta": {
+    "site": "Harbourview Hotel Singapore (SYNTHETIC)",
+    "siteType": "hotel",
+    "generatedAt": "2026-12-06T00:00:00.000Z",
+    "input": "harbourview-hotel.SYNTHETIC.log",
+    "format": "nginx",
+    "synthetic": true,
+    "from": "2026-11-16T16:23:41.000Z",
+    "to": "2026-11-30T15:12:56.000Z",
+    "records": 10098,
+    "parseErrors": 0,
+    "sessions": 1020,
+    "registryVersion": "2026-12-06.1",
+    "ipRangesVersion": "2026-12-06.1"
+  },
+  "classes": {
+    "human": {
+      "sessions": 561,
+      "requests": 6421,
+      "pages": 1997
+    },
+    "ai_agent_browser": {
+      "sessions": 52,
+      "requests": 628,
+      "pages": 229
+    },
+    "ai_user_fetcher": {
+      "sessions": 119,
+      "requests": 207,
+      "pages": 207
+    },
+    "ai_search_crawler": {
+      "sessions": 48,
+      "requests": 305,
+      "pages": 305
+    },
+    "ai_training_crawler": {
+      "sessions": 95,
+      "requests": 1229,
+      "pages": 1229
+    },
+    "search_crawler": {
+      "sessions": 99,
+      "requests": 939,
+      "pages": 939
+    },
+    "unknown_bot": {
+      "sessions": 46,
+      "requests": 369,
+      "pages": 354
+    }
+  },
+  "byDay": [
+    {
+      "date": "2026-11-17",
+      "human": 35,
+      "ai_agent_browser": 1,
+      "ai_user_fetcher": 4,
+      "ai_search_crawler": 2,
+      "ai_training_crawler": 7,
+      "search_crawler": 4,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-18",
+      "human": 29,
+      "ai_agent_browser": 1,
+      "ai_user_fetcher": 4,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 5,
+      "search_crawler": 10,
+      "unknown_bot": 1
+    },
+    {
+      "date": "2026-11-19",
+      "human": 37,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 6,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 8,
+      "search_crawler": 7,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-20",
+      "human": 48,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 7,
+      "ai_search_crawler": 2,
+      "ai_training_crawler": 8,
+      "search_crawler": 12,
+      "unknown_bot": 5
+    },
+    {
+      "date": "2026-11-21",
+      "human": 50,
+      "ai_agent_browser": 5,
+      "ai_user_fetcher": 8,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 10,
+      "search_crawler": 6,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-22",
+      "human": 37,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 8,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 5,
+      "search_crawler": 9,
+      "unknown_bot": 2
+    },
+    {
+      "date": "2026-11-23",
+      "human": 42,
+      "ai_agent_browser": 2,
+      "ai_user_fetcher": 9,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 6,
+      "search_crawler": 7,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-24",
+      "human": 38,
+      "ai_agent_browser": 5,
+      "ai_user_fetcher": 8,
+      "ai_search_crawler": 1,
+      "ai_training_crawler": 6,
+      "search_crawler": 6,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-25",
+      "human": 35,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 10,
+      "ai_search_crawler": 6,
+      "ai_training_crawler": 8,
+      "search_crawler": 7,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-26",
+      "human": 42,
+      "ai_agent_browser": 4,
+      "ai_user_fetcher": 10,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 5,
+      "search_crawler": 6,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-27",
+      "human": 47,
+      "ai_agent_browser": 3,
+      "ai_user_fetcher": 10,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 6,
+      "search_crawler": 7,
+      "unknown_bot": 3
+    },
+    {
+      "date": "2026-11-28",
+      "human": 42,
+      "ai_agent_browser": 7,
+      "ai_user_fetcher": 11,
+      "ai_search_crawler": 5,
+      "ai_training_crawler": 8,
+      "search_crawler": 6,
+      "unknown_bot": 4
+    },
+    {
+      "date": "2026-11-29",
+      "human": 38,
+      "ai_agent_browser": 7,
+      "ai_user_fetcher": 9,
+      "ai_search_crawler": 3,
+      "ai_training_crawler": 5,
+      "search_crawler": 6,
+      "unknown_bot": 2
+    },
+    {
+      "date": "2026-11-30",
+      "human": 41,
+      "ai_agent_browser": 3,
+      "ai_user_fetcher": 15,
+      "ai_search_crawler": 4,
+      "ai_training_crawler": 8,
+      "search_crawler": 6,
+      "unknown_bot": 4
+    }
+  ],
+  "topPages": {
+    "human": [
+      {
+        "path": "/",
+        "hits": 373
+      },
+      {
+        "path": "/rooms",
+        "hits": 186
+      },
+      {
+        "path": "/rooms/deluxe-king",
+        "hits": 178
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 163
+      },
+      {
+        "path": "/rooms/harbour-suite",
+        "hits": 163
+      },
+      {
+        "path": "/offers/stay-longer",
+        "hits": 151
+      },
+      {
+        "path": "/offers",
+        "hits": 149
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 123
+      },
+      {
+        "path": "/meetings",
+        "hits": 77
+      },
+      {
+        "path": "/contact",
+        "hits": 76
+      }
+    ],
+    "ai_agent_browser": [
+      {
+        "path": "/",
+        "hits": 52
+      },
+      {
+        "path": "/book",
+        "hits": 49
+      },
+      {
+        "path": "/rooms/harbour-suite",
+        "hits": 36
+      },
+      {
+        "path": "/rooms/deluxe-king",
+        "hits": 26
+      },
+      {
+        "path": "/rooms",
+        "hits": 24
+      },
+      {
+        "path": "/offers/stay-longer",
+        "hits": 15
+      },
+      {
+        "path": "/offers",
+        "hits": 11
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 9
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 6
+      },
+      {
+        "path": "/dining",
+        "hits": 1
+      }
+    ],
+    "ai_user_fetcher": [
+      {
+        "path": "/rooms/deluxe-king",
+        "hits": 38
+      },
+      {
+        "path": "/rooms",
+        "hits": 36
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 33
+      },
+      {
+        "path": "/offers",
+        "hits": 32
+      },
+      {
+        "path": "/rooms/harbour-suite",
+        "hits": 26
+      },
+      {
+        "path": "/",
+        "hits": 25
+      },
+      {
+        "path": "/offers/stay-longer",
+        "hits": 10
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 7
+      }
+    ],
+    "ai_search_crawler": [
+      {
+        "path": "/robots.txt",
+        "hits": 48
+      },
+      {
+        "path": "/llms.txt",
+        "hits": 21
+      },
+      {
+        "path": "/rooms",
+        "hits": 21
+      },
+      {
+        "path": "/",
+        "hits": 19
+      },
+      {
+        "path": "/about",
+        "hits": 17
+      },
+      {
+        "path": "/contact",
+        "hits": 17
+      },
+      {
+        "path": "/dining",
+        "hits": 17
+      },
+      {
+        "path": "/gallery",
+        "hits": 17
+      },
+      {
+        "path": "/rooms/deluxe-king",
+        "hits": 17
+      },
+      {
+        "path": "/meetings",
+        "hits": 16
+      }
+    ],
+    "ai_training_crawler": [
+      {
+        "path": "/rooms/harbour-suite",
+        "hits": 96
+      },
+      {
+        "path": "/robots.txt",
+        "hits": 95
+      },
+      {
+        "path": "/dining",
+        "hits": 85
+      },
+      {
+        "path": "/about",
+        "hits": 80
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 80
+      },
+      {
+        "path": "/contact",
+        "hits": 75
+      },
+      {
+        "path": "/sitemap.xml",
+        "hits": 74
+      },
+      {
+        "path": "/",
+        "hits": 69
+      },
+      {
+        "path": "/offers",
+        "hits": 69
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 69
+      }
+    ],
+    "search_crawler": [
+      {
+        "path": "/robots.txt",
+        "hits": 99
+      },
+      {
+        "path": "/offers/stay-longer",
+        "hits": 65
+      },
+      {
+        "path": "/",
+        "hits": 63
+      },
+      {
+        "path": "/rooms",
+        "hits": 61
+      },
+      {
+        "path": "/dining",
+        "hits": 58
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 56
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 56
+      },
+      {
+        "path": "/llms.txt",
+        "hits": 55
+      },
+      {
+        "path": "/gallery",
+        "hits": 54
+      },
+      {
+        "path": "/offers",
+        "hits": 54
+      }
+    ],
+    "unknown_bot": [
+      {
+        "path": "/offers",
+        "hits": 37
+      },
+      {
+        "path": "/rooms/deluxe-king",
+        "hits": 36
+      },
+      {
+        "path": "/",
+        "hits": 31
+      },
+      {
+        "path": "/offers/breakfast-included",
+        "hits": 31
+      },
+      {
+        "path": "/rooms/family-room",
+        "hits": 30
+      },
+      {
+        "path": "/offers/stay-longer",
+        "hits": 27
+      },
+      {
+        "path": "/.env",
+        "hits": 25
+      },
+      {
+        "path": "/rooms",
+        "hits": 25
+      },
+      {
+        "path": "/xmlrpc.php",
+        "hits": 25
+      },
+      {
+        "path": "/rooms/harbour-suite",
+        "hits": 23
+      }
+    ]
+  },
+  "funnel": {
+    "human": {
+      "landing": 561,
+      "content": 469,
+      "handoff": 57,
+      "confirmation": 7
+    },
+    "ai_agent_browser": {
+      "landing": 52,
+      "content": 52,
+      "handoff": 49,
+      "confirmation": 0
+    },
+    "ai_user_fetcher": {
+      "landing": 119,
+      "content": 107,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "ai_search_crawler": {
+      "landing": 48,
+      "content": 41,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "ai_training_crawler": {
+      "landing": 95,
+      "content": 95,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "search_crawler": {
+      "landing": 99,
+      "content": 95,
+      "handoff": 0,
+      "confirmation": 0
+    },
+    "unknown_bot": {
+      "landing": 46,
+      "content": 43,
+      "handoff": 0,
+      "confirmation": 0
+    }
+  },
+  "bots": [
+    {
+      "botId": "googlebot",
+      "name": "Googlebot",
+      "vendor": "Google",
+      "class": "search_crawler",
+      "sessions": 62,
+      "requests": 593,
+      "verification": {
+        "verified": 62
+      }
+    },
+    {
+      "botId": "gptbot",
+      "name": "GPTBot",
+      "vendor": "OpenAI",
+      "class": "ai_training_crawler",
+      "sessions": 28,
+      "requests": 370,
+      "verification": {
+        "verified": 28
+      }
+    },
+    {
+      "botId": "bytespider",
+      "name": "Bytespider",
+      "vendor": "ByteDance",
+      "class": "ai_training_crawler",
+      "sessions": 24,
+      "requests": 297,
+      "verification": {
+        "unverifiable": 24
+      }
+    },
+    {
+      "botId": "bingbot",
+      "name": "Bingbot",
+      "vendor": "Microsoft",
+      "class": "search_crawler",
+      "sessions": 27,
+      "requests": 263,
+      "verification": {
+        "verified": 27
+      }
+    },
+    {
+      "botId": "claudebot",
+      "name": "ClaudeBot",
+      "vendor": "Anthropic",
+      "class": "ai_training_crawler",
+      "sessions": 21,
+      "requests": 262,
+      "verification": {
+        "verified": 21
+      }
+    },
+    {
+      "botId": "meta-externalagent",
+      "name": "meta-externalagent",
+      "vendor": "Meta",
+      "class": "ai_training_crawler",
+      "sessions": 19,
+      "requests": 260,
+      "verification": {
+        "unverifiable": 19
+      }
+    },
+    {
+      "botId": "perplexitybot",
+      "name": "PerplexityBot",
+      "vendor": "Perplexity",
+      "class": "ai_search_crawler",
+      "sessions": 19,
+      "requests": 129,
+      "verification": {
+        "verified": 19
+      }
+    },
+    {
+      "botId": "oai-searchbot",
+      "name": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "class": "ai_search_crawler",
+      "sessions": 20,
+      "requests": 116,
+      "verification": {
+        "verified": 20
+      }
+    },
+    {
+      "botId": "chatgpt-user",
+      "name": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "class": "ai_user_fetcher",
+      "sessions": 58,
+      "requests": 103,
+      "verification": {
+        "verified": 58
+      }
+    },
+    {
+      "botId": "applebot",
+      "name": "Applebot",
+      "vendor": "Apple",
+      "class": "search_crawler",
+      "sessions": 10,
+      "requests": 83,
+      "verification": {
+        "verified": 10
+      }
+    },
+    {
+      "botId": "perplexity-user",
+      "name": "Perplexity-User",
+      "vendor": "Perplexity",
+      "class": "ai_user_fetcher",
+      "sessions": 40,
+      "requests": 71,
+      "verification": {
+        "verified": 40
+      }
+    },
+    {
+      "botId": "claude-searchbot",
+      "name": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "class": "ai_search_crawler",
+      "sessions": 9,
+      "requests": 60,
+      "verification": {
+        "verified": 9
+      }
+    },
+    {
+      "botId": "claude-agent",
+      "name": "Claude-Agent (hosted browser)",
+      "vendor": "Anthropic",
+      "class": "ai_agent_browser",
+      "sessions": 4,
+      "requests": 49,
+      "verification": {
+        "verified": 4
+      }
+    },
+    {
+      "botId": "ccbot",
+      "name": "CCBot",
+      "vendor": "Common Crawl",
+      "class": "ai_training_crawler",
+      "sessions": 3,
+      "requests": 40,
+      "verification": {
+        "verified": 3
+      }
+    },
+    {
+      "botId": "claude-user",
+      "name": "Claude-User",
+      "vendor": "Anthropic",
+      "class": "ai_user_fetcher",
+      "sessions": 21,
+      "requests": 33,
+      "verification": {
+        "verified": 21
+      }
+    },
+    {
+      "botId": "google-agent",
+      "name": "Google-Agent",
+      "vendor": "Google",
+      "class": "ai_agent_browser",
+      "sessions": 3,
+      "requests": 32,
+      "verification": {
+        "verified": 3
+      }
+    },
+    {
+      "botId": "chatgpt-agent",
+      "name": "ChatGPT agent (cloud browser)",
+      "vendor": "OpenAI",
+      "class": "ai_agent_browser",
+      "sessions": 2,
+      "requests": 25,
+      "verification": {
+        "verified": 2
+      }
+    }
+  ],
+  "spoofs": [
+    {
+      "claimed": "Googlebot",
+      "ip": "216.198.243.242",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "sessions": 1,
+      "requests": 39,
+      "firstSeen": "2026-11-23T20:13:22.000Z",
+      "reason": "216.198.243.242 is outside every range Google publishes for Googlebot"
+    },
+    {
+      "claimed": "PerplexityBot",
+      "ip": "216.198.213.253",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "sessions": 1,
+      "requests": 34,
+      "firstSeen": "2026-11-20T00:05:30.000Z",
+      "reason": "216.198.213.253 is outside every range Perplexity publishes for PerplexityBot"
+    },
+    {
+      "claimed": "Googlebot",
+      "ip": "52.95.227.123",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "sessions": 1,
+      "requests": 25,
+      "firstSeen": "2026-11-25T00:17:52.000Z",
+      "reason": "52.95.227.123 is outside every range Google publishes for Googlebot"
+    },
+    {
+      "claimed": "ChatGPT agent (cloud browser)",
+      "ip": "15.253.6.24",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "sessions": 1,
+      "requests": 11,
+      "firstSeen": "2026-11-26T12:00:26.000Z",
+      "reason": "Web Bot Auth signature from https://chatgpt.com failed: signature does not verify"
+    },
+    {
+      "claimed": "ChatGPT agent (cloud browser)",
+      "ip": "3.2.126.106",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "sessions": 1,
+      "requests": 10,
+      "firstSeen": "2026-11-20T09:53:15.000Z",
+      "reason": "Web Bot Auth signature from https://chatgpt.com failed: signature does not verify"
+    }
+  ],
+  "agentBrowsers": [
+    {
+      "sessionId": "65bbf2fc6b76",
+      "start": "2026-11-17T11:14:20.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Google-Agent",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Google-Agent\" (Google Google-Agent)"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "136.121.41.175 is in Google's published range 136.121.40.0/21 (google-user-agents)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "e2500913a23b",
+      "start": "2026-11-18T00:00:00.000Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/family-room",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "35882dd4ba20",
+      "start": "2026-11-21T01:47:08.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/family-room",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.68.65.207 is in Anthropic's published range 34.68.65.207/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "4c0bccdd5124",
+      "start": "2026-11-22T08:56:05.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers/breakfast-included",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.171.207.92 is in Anthropic's published range 34.171.207.92/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "ab4e32e4629f",
+      "start": "2026-11-26T00:03:16.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/harbour-suite",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.67.187.248 is in Anthropic's published range 34.67.187.248/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "7ed291f9001d",
+      "start": "2026-11-27T00:00:00.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Google-Agent",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Google-Agent\" (Google Google-Agent)"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "74.125.232.83 is in Google's published range 74.125.232.80/28 (google-user-agents)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "ead456411c2c",
+      "start": "2026-11-28T03:30:34.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Google-Agent",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Google-Agent\" (Google Google-Agent)"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "136.121.16.117 is in Google's published range 136.121.16.0/24 (google-user-agents)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d22c29d91287",
+      "start": "2026-11-28T12:59:43.000Z",
+      "probability": 0.99,
+      "method": "ua-token",
+      "label": "Claude-Agent (hosted browser)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers/stay-longer",
+        "/offers/breakfast-included",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "ua-token",
+          "detail": "User-Agent contains \"Claude-Agent\" (Anthropic Claude-Agent (hosted browser))"
+        },
+        {
+          "signal": "ip-verified",
+          "detail": "34.67.187.248 is in Anthropic's published range 34.67.187.248/32 (anthropic-sail-agent)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "e3300cafe842",
+      "start": "2026-11-29T04:16:57.000Z",
+      "probability": 0.99,
+      "method": "web-bot-auth",
+      "label": "ChatGPT agent (cloud browser)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "web-bot-auth",
+          "detail": "Web Bot Auth signature from https://chatgpt.com verified (keyid qAj2n6QuN1P_-OaFcqN5v08wD-jiZbqq_qiZgvIuDas)"
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "fc04b7315585",
+      "start": "2026-11-26T02:01:09.000Z",
+      "probability": 0.98,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/harbour-suite"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "webdriver",
+          "detail": "navigator.webdriver was true (snippet)",
+          "weight": 0.7
+        },
+        {
+          "signal": "headless-js",
+          "detail": "headless browser markers in JS (snippet)",
+          "weight": 0.4
+        },
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "3 pages, median 7.0 s between pages",
+          "weight": 0.3
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "53a9e30d9e8c",
+      "start": "2026-11-29T12:37:43.000Z",
+      "probability": 0.98,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/deluxe-king"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "webdriver",
+          "detail": "navigator.webdriver was true (snippet)",
+          "weight": 0.7
+        },
+        {
+          "signal": "headless-js",
+          "detail": "headless browser markers in JS (snippet)",
+          "weight": 0.4
+        },
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "3 pages, median 7.0 s between pages",
+          "weight": 0.3
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "d657dfa385e3",
+      "start": "2026-11-21T08:35:26.000Z",
+      "probability": 0.97,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers",
+        "/rooms"
+      ],
+      "reasons": [
+        {
+          "signal": "headless-ua",
+          "detail": "User-Agent says HeadlessChrome",
+          "weight": 0.6
+        },
+        {
+          "signal": "webdriver",
+          "detail": "navigator.webdriver was true (snippet)",
+          "weight": 0.7
+        },
+        {
+          "signal": "headless-js",
+          "detail": "headless browser markers in JS (snippet)",
+          "weight": 0.4
+        },
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "no-client-hints",
+          "detail": "Chrome User-Agent without Sec-CH-UA client hints",
+          "weight": 0.15
+        }
+      ],
+      "handoff": false
+    },
+    {
+      "sessionId": "d97c769c3672",
+      "start": "2026-11-19T01:24:08.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/harbour-suite",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "48d75bf6cfea",
+      "start": "2026-11-19T05:10:07.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 6.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.07)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 19 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1586b81c6f00",
+      "start": "2026-11-19T06:08:35.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.17)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "50f4b66e0681",
+      "start": "2026-11-23T12:32:43.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers/stay-longer",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.10)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 28 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "ce75bfdd5df1",
+      "start": "2026-11-25T10:07:09.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/family-room",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 27 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "81fb498dd090",
+      "start": "2026-11-25T19:45:24.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.07)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "6ddc48e21544",
+      "start": "2026-11-27T13:35:42.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers/breakfast-included",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.07)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "191e3adc2a03",
+      "start": "2026-11-28T00:00:00.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "87f65b500ed9",
+      "start": "2026-11-28T11:38:09.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers/breakfast-included",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.07)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 20 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "9aa233ace488",
+      "start": "2026-11-28T13:44:55.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers",
+        "/rooms/family-room",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "295196b98f21",
+      "start": "2026-11-29T04:45:55.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/family-room",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "4 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "8dbd835d0880",
+      "start": "2026-11-29T10:55:52.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/harbour-suite",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "fb97984d4d4f",
+      "start": "2026-11-30T00:00:00.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/family-room",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.10)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 28 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "62868605f87f",
+      "start": "2026-11-30T09:48:16.000Z",
+      "probability": 0.79,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "5 pages, median 7.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "c2f931a44f90",
+      "start": "2026-11-19T04:12:49.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.10)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "827d9f1f2dd0",
+      "start": "2026-11-20T11:31:52.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.19)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 49 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "6b09e4424d0a",
+      "start": "2026-11-20T11:35:25.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/harbour-suite",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.24)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 51 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "1e04764f8aa7",
+      "start": "2026-11-21T07:49:21.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.05)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 26 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "e36a57ac42e9",
+      "start": "2026-11-21T08:38:06.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "f194c9dcad17",
+      "start": "2026-11-21T19:04:27.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/family-room",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 31 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "70cd6cb2f583",
+      "start": "2026-11-22T00:00:00.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/deluxe-king",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.07)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 30 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "6d68b0d3cbbd",
+      "start": "2026-11-22T07:03:49.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers/stay-longer",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.00)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 32 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "f049373e4fde",
+      "start": "2026-11-23T00:00:00.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d1c0c66e9037",
+      "start": "2026-11-23T19:56:34.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/harbour-suite",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.05)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 33 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "923b90eb7bca",
+      "start": "2026-11-24T04:52:46.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.22)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 35 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "044f41acdf34",
+      "start": "2026-11-24T08:47:59.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.00)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "72f581ab251a",
+      "start": "2026-11-25T12:53:34.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/rooms/family-room",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "a02e10c26c4a",
+      "start": "2026-11-26T00:55:03.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/family-room",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.10)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "85975648292d",
+      "start": "2026-11-28T06:16:48.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.13)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 22 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "e11c9aff2de4",
+      "start": "2026-11-28T07:51:55.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/offers/stay-longer",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 23 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "77e3229f9633",
+      "start": "2026-11-28T18:43:58.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.00)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 32 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "af40d73f8288",
+      "start": "2026-11-29T01:39:06.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/offers/breakfast-included",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.05)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 33 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "f7b94028b9f8",
+      "start": "2026-11-29T03:20:45.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.00)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 24 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "d92f60dc604c",
+      "start": "2026-11-29T22:23:41.000Z",
+      "probability": 0.7,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/deluxe-king",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.06)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 25 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "2d81ea2165c6",
+      "start": "2026-11-24T00:00:00.000Z",
+      "probability": 0.64,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/harbour-suite",
+        "/rooms",
+        "/dining",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 5 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "fast-pages",
+          "detail": "6 pages, median 6.0 s between pages",
+          "weight": 0.3
+        },
+        {
+          "signal": "regular-timing",
+          "detail": "page gaps are machine-regular (CV 0.25)",
+          "weight": 0.2
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 33 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "f2ad0cf93be7",
+      "start": "2026-11-21T14:16:48.000Z",
+      "probability": 0.63,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/harbour-suite",
+        "/rooms/harbour-suite",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 56 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "6acca1c5af81",
+      "start": "2026-11-24T00:05:22.000Z",
+      "probability": 0.63,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/harbour-suite",
+        "/offers/breakfast-included",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 36 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "963b539eafb0",
+      "start": "2026-11-25T12:00:00.000Z",
+      "probability": 0.63,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 3 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 29 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "2ecad5db4efd",
+      "start": "2026-11-25T12:19:43.000Z",
+      "probability": 0.63,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms",
+        "/rooms/harbour-suite",
+        "/rooms",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (AWS-EC2), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 46 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    },
+    {
+      "sessionId": "94521ec1769d",
+      "start": "2026-11-27T08:56:42.000Z",
+      "probability": 0.63,
+      "method": "heuristics",
+      "label": "Undeclared agent browser (inferred)",
+      "pages": [
+        "/",
+        "/rooms/deluxe-king",
+        "/rooms/deluxe-king",
+        "/offers",
+        "/book"
+      ],
+      "reasons": [
+        {
+          "signal": "no-interaction",
+          "detail": "no pointer, key or scroll events across 4 page view(s) (snippet)",
+          "weight": 0.25
+        },
+        {
+          "signal": "default-viewport",
+          "detail": "viewport 1280×720 is a common automation default",
+          "weight": 0.1
+        },
+        {
+          "signal": "datacenter-ip",
+          "detail": "client IP is in a cloud data centre (GCP), not a consumer ISP",
+          "weight": 0.35
+        },
+        {
+          "signal": "straight-to-booking",
+          "detail": "reached the booking handoff 48 s after landing",
+          "weight": 0.15
+        }
+      ],
+      "handoff": true
+    }
+  ],
+  "possibleAgents": 37,
+  "aiReferrals": [
+    {
+      "source": "ChatGPT",
+      "sessions": 13,
+      "handoffs": 2
+    },
+    {
+      "source": "Claude",
+      "sessions": 11,
+      "handoffs": 2
+    },
+    {
+      "source": "Perplexity",
+      "sessions": 11,
+      "handoffs": 1
+    },
+    {
+      "source": "Gemini",
+      "sessions": 8,
+      "handoffs": 2
+    }
+  ],
+  "attribution": {
+    "bookings": 25,
+    "attributed": 20,
+    "byClass": {
+      "human": {
+        "bookings": 16,
+        "highConfidence": 13,
+        "value": 18101
+      },
+      "ai_agent_browser": {
+        "bookings": 4,
+        "highConfidence": 4,
+        "value": 5414
+      },
+      "ai_user_fetcher": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "ai_search_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "ai_training_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "search_crawler": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "unknown_bot": {
+        "bookings": 0,
+        "highConfidence": 0,
+        "value": 0
+      },
+      "unattributed": {
+        "bookings": 5,
+        "highConfidence": 0,
+        "value": 3543
+      }
+    },
+    "byMethod": {
+      "token": 14,
+      "confirmation": 3,
+      "time-window": 3,
+      "none": 5
+    },
+    "rows": [
+      {
+        "id": "HV1019",
+        "time": "2026-11-17T09:53:50.667Z",
+        "engine": "be.synxis.com",
+        "value": 398,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1020",
+        "time": "2026-11-18T00:00:00.000Z",
+        "engine": "be.synxis.com",
+        "value": 878,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1000",
+        "time": "2026-11-19T04:11:05.821Z",
+        "engine": "be.synxis.com",
+        "value": 1179,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "87823507ebfc",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1001",
+        "time": "2026-11-20T14:22:58.255Z",
+        "engine": "be.synxis.com",
+        "value": 955,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "5cf82a2acc48",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1004",
+        "time": "2026-11-21T06:16:48.181Z",
+        "engine": "be.synxis.com",
+        "value": 773,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.55,
+        "sessions": [
+          {
+            "id": "976da184c9c1",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1021",
+        "time": "2026-11-21T06:23:56.729Z",
+        "engine": "be.synxis.com",
+        "value": 1176,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.55,
+        "sessions": [
+          {
+            "id": "976da184c9c1",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1003",
+        "time": "2026-11-21T07:41:14.164Z",
+        "engine": "be.synxis.com",
+        "value": 930,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "d4dd43bee546",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1005",
+        "time": "2026-11-21T08:49:48.433Z",
+        "engine": "be.synxis.com",
+        "value": 1051,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "e36a57ac42e9",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1002",
+        "time": "2026-11-21T10:57:48.733Z",
+        "engine": "be.synxis.com",
+        "value": 1730,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "bd2f79bf8c2d",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1006",
+        "time": "2026-11-22T00:19:36.194Z",
+        "engine": "be.synxis.com",
+        "value": 1361,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "f2b722c4f6af",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1022",
+        "time": "2026-11-22T16:57:00.081Z",
+        "engine": "be.synxis.com",
+        "value": 629,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1009",
+        "time": "2026-11-23T00:06:59.824Z",
+        "engine": "be.synxis.com",
+        "value": 1300,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "abbbc5a73fdb",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1008",
+        "time": "2026-11-23T04:21:11.770Z",
+        "engine": "be.synxis.com",
+        "value": 864,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "d824d12636c8",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1007",
+        "time": "2026-11-23T12:00:32.182Z",
+        "engine": "be.synxis.com",
+        "value": 526,
+        "currency": "SGD",
+        "method": "confirmation",
+        "confidence": 0.8,
+        "sessions": [
+          {
+            "id": "607fdf2b4add",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1023",
+        "time": "2026-11-25T00:00:00.000Z",
+        "engine": "be.synxis.com",
+        "value": 380,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      },
+      {
+        "id": "HV1010",
+        "time": "2026-11-25T14:16:15.627Z",
+        "engine": "be.synxis.com",
+        "value": 1126,
+        "currency": "SGD",
+        "method": "time-window",
+        "confidence": 0.55,
+        "sessions": [
+          {
+            "id": "3d1dfc1ae449",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1011",
+        "time": "2026-11-26T01:24:30.068Z",
+        "engine": "be.synxis.com",
+        "value": 1308,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "a02e10c26c4a",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1012",
+        "time": "2026-11-27T08:46:38.008Z",
+        "engine": "be.synxis.com",
+        "value": 1823,
+        "currency": "SGD",
+        "method": "confirmation",
+        "confidence": 0.8,
+        "sessions": [
+          {
+            "id": "c123a3ae4994",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1013",
+        "time": "2026-11-27T22:26:01.085Z",
+        "engine": "be.synxis.com",
+        "value": 476,
+        "currency": "SGD",
+        "method": "confirmation",
+        "confidence": 0.8,
+        "sessions": [
+          {
+            "id": "6787270446a5",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1015",
+        "time": "2026-11-28T06:59:05.112Z",
+        "engine": "be.synxis.com",
+        "value": 616,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "79bb7c1428d6",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1014",
+        "time": "2026-11-28T10:14:26.510Z",
+        "engine": "be.synxis.com",
+        "value": 1767,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "a265752af221",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1016",
+        "time": "2026-11-28T13:52:32.824Z",
+        "engine": "be.synxis.com",
+        "value": 1663,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "9aa233ace488",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1018",
+        "time": "2026-11-29T22:32:54.866Z",
+        "engine": "be.synxis.com",
+        "value": 1392,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "d92f60dc604c",
+            "class": "ai_agent_browser",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1017",
+        "time": "2026-11-30T06:37:36.770Z",
+        "engine": "be.synxis.com",
+        "value": 1499,
+        "currency": "SGD",
+        "method": "token",
+        "confidence": 0.95,
+        "sessions": [
+          {
+            "id": "ce4e2153d9c1",
+            "class": "human",
+            "share": 1
+          }
+        ]
+      },
+      {
+        "id": "HV1024",
+        "time": "2026-11-30T09:17:26.266Z",
+        "engine": "be.synxis.com",
+        "value": 1258,
+        "currency": "SGD",
+        "method": "none",
+        "confidence": 0,
+        "sessions": []
+      }
+    ]
+  },
+  "evaluation": {
+    "note": "Scored against the generator's ground truth. Synthetic data only: real traffic will be harder.",
+    "rows": [
+      {
+        "kind": "agent-declared",
+        "total": 7,
+        "asAgent": 7,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-forged",
+        "total": 2,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 2,
+        "spoofFlag": 2
+      },
+      {
+        "kind": "agent-headless",
+        "total": 3,
+        "asAgent": 3,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-signed",
+        "total": 2,
+        "asAgent": 2,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "agent-undeclared",
+        "total": 39,
+        "asAgent": 39,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "ai-referred",
+        "total": 43,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 43,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "crawler",
+        "total": 242,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 242,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "fetcher",
+        "total": 120,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 119,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "human",
+        "total": 518,
+        "asAgent": 0,
+        "possible": 37,
+        "asHuman": 518,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "local-agent",
+        "total": 1,
+        "asAgent": 1,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 0,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "other-bot",
+        "total": 41,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 41,
+        "spoofFlag": 0
+      },
+      {
+        "kind": "spoof",
+        "total": 3,
+        "asAgent": 0,
+        "possible": 0,
+        "asHuman": 0,
+        "asBot": 3,
+        "spoofFlag": 3
+      }
+    ]
+  }
+}

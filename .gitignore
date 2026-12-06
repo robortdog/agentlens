@@ -15,3 +15,7 @@ apps/web/AGENTS.md
 
 # copied from data/journeys at build time
 apps/web/public/journeys/
+
+# full synthetic demo logs are reproducible (npm run traffic:demo); only excerpts are committed
+data/traffic/demo/harbourview-hotel.SYNTHETIC.log
+data/traffic/demo/tanjong-table.SYNTHETIC.ndjson

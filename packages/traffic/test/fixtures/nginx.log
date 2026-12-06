@@ -1,0 +1,6 @@
+# comment lines are ignored
+198.51.100.7 - - [20/Nov/2026:10:00:00 +0800] "GET /rooms?x=1 HTTP/1.1" 200 1234 "https://www.google.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" host="www.hotel.example" accept_language="en-SG,en;q=0.9" signature_agent="-"
+2001:db8::1 - - [20/Nov/2026:10:00:01 +0800] "GET / HTTP/2.0" 304 0 "-" "Agent \"quoted\" UA"
+203.0.113.4 - - [20/Nov/2026:10:00:02 +0800] "GET /robots.txt HTTP/1.1" 200 120 "-" "Mozilla/5.0 (compatible; GPTBot/1.4)"
+this is not a log line
+203.0.113.5 - - [20/Nov/2026:10:00:03 +0800] "GET /rooms HTTP/1.1" 200 99 "-" "Mozilla/5.0 Chrome/143.0.0.0" signature_agent="sig1=\"https://chatgpt.com\"" signature_input="sig1=(\"@authority\")"

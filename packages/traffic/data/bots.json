@@ -1,0 +1,642 @@
+{
+  "$comment": "AgentLens bot registry. Tokens are matched case-insensitively as whole words in the User-Agent. 'ipLists' name entries in ip-ranges.json (refreshed by scripts/refresh-bot-data.mjs); 'rdns' are reverse-DNS suffixes for forward-confirmed reverse DNS. 'checked' is the date the vendor page was last read for this file; null means the token comes from public documentation that was not re-read in that pass. Robots-only control tokens (Google-Extended, Applebot-Extended) never appear in a User-Agent and are listed under 'controlTokens'. HeadlessChrome is deliberately not a generic bot pattern: it is scored by the agent-browser heuristics instead.",
+  "version": "2026-12-06.1",
+  "updated": "2026-12-06",
+  "classes": {
+    "human": "A person in a normal browser.",
+    "search_crawler": "Classic search-engine crawlers (Googlebot, Bingbot, Applebot…).",
+    "ai_training_crawler": "Crawlers that collect content to train AI models (GPTBot, ClaudeBot, CCBot, Bytespider, meta-externalagent…).",
+    "ai_search_crawler": "Crawlers that index content for AI search / answer engines (OAI-SearchBot, PerplexityBot, Claude-SearchBot…).",
+    "ai_user_fetcher": "One-off fetches triggered by a person asking an AI assistant (ChatGPT-User, Claude-User, Perplexity-User…). Usually no JS, no assets.",
+    "ai_agent_browser": "A full (often remote / cloud) browser driven by an AI agent on a user's behalf: declared (Claude-Agent, Google-Agent), signed (Web Bot Auth) or inferred from heuristics.",
+    "unknown_bot": "Automated traffic that is not a known vendor bot, including spoofed vendor User-Agents."
+  },
+  "sources": [
+    {
+      "id": "openai",
+      "url": "https://developers.openai.com/api/docs/bots",
+      "checked": "2026-12-06",
+      "note": "GPTBot/1.4, OAI-SearchBot/1.4, ChatGPT-User/1.0, OAI-AdsBot/1.0 with IP lists. platform.openai.com/docs/bots redirects here."
+    },
+    {
+      "id": "openai-agent",
+      "url": "https://developers.openai.com/commerce/agent-access",
+      "checked": "2026-12-06",
+      "note": "ChatGPT cloud-browser requests are signed with Web Bot Auth (RFC 9421): Signature-Agent \"https://chatgpt.com\", key directory https://chatgpt.com/.well-known/http-message-signatures-directory. Applies to signed cloud browser requests, not crawlers."
+    },
+    {
+      "id": "anthropic",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "checked": "2026-12-06",
+      "note": "ClaudeBot (training), Claude-User (user-initiated), Claude-SearchBot (search). IP list https://claude.com/crawling/bots.json."
+    },
+    {
+      "id": "anthropic-agent",
+      "url": "https://support.claude.com/en/articles/18234133",
+      "checked": "2026-12-06",
+      "note": "Anthropic-hosted browsers send a real Chrome UA with the token Claude-Agent; IPs published in SAIL format (draft-kelley-webbotauth-sail-00) at https://claude.com/.well-known/sail. No request signing described."
+    },
+    {
+      "id": "perplexity",
+      "url": "https://docs.perplexity.ai/guides/bots",
+      "checked": "2026-12-06",
+      "note": "PerplexityBot (search, robots.txt applies) and Perplexity-User (user-triggered, generally ignores robots.txt). IP lists published. No signing, no Comet entry."
+    },
+    {
+      "id": "google-common",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+      "checked": "2026-12-06",
+      "note": "Googlebot and other common crawlers; Google-Extended is a robots.txt control token only."
+    },
+    {
+      "id": "google-user",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/google-user-triggered-fetchers",
+      "checked": "2026-12-06",
+      "note": "Google-Agent (agents on Google infrastructure acting on user request; IPs in user-triggered-agents.json; Google is experimenting with Web Bot Auth as https://agent.bot.goog) and Google-GeminiNotebook."
+    },
+    {
+      "id": "google-verify",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot",
+      "checked": "2026-12-06",
+      "note": "IP lists moved to https://developers.google.com/static/crawling/ipranges/*.json; rDNS suffixes googlebot.com, google.com, googleusercontent.com."
+    },
+    {
+      "id": "meta",
+      "url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "checked": "2026-12-06",
+      "note": "meta-externalagent (training / indexing), meta-externalfetcher (user-requested fetches, may bypass robots.txt), facebookexternalhit (link previews), Meta-WebIndexer."
+    },
+    {
+      "id": "apple",
+      "url": "https://support.apple.com/en-us/119829",
+      "checked": "2026-12-06",
+      "note": "Applebot crawls (search; data may also train Apple models). Applebot-Extended is a control token and does not crawl."
+    },
+    {
+      "id": "bing",
+      "url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "checked": null,
+      "note": "bingbot; IP list https://www.bing.com/toolbox/bingbot.json (fetched 2026-12-06)."
+    },
+    {
+      "id": "commoncrawl",
+      "url": "https://commoncrawl.org/ccbot",
+      "checked": null,
+      "note": "CCBot; IP list https://index.commoncrawl.org/ccbot.json (fetched 2026-12-06; recommends FCrDNS too)."
+    },
+    {
+      "id": "duckduckgo",
+      "url": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "checked": null,
+      "note": "DuckAssistBot; IP list https://duckduckgo.com/duckassistbot.json (fetched 2026-12-06)."
+    },
+    {
+      "id": "webbotauth",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
+      "checked": "2026-12-06",
+      "note": "draft-ietf-webbotauth-httpsig-protocol-01: Signature / Signature-Input / Signature-Agent; tag=\"web-bot-auth\"; keyid = base64url JWK SHA-256 thumbprint; created + expires (<=24h); must cover @authority or @target-uri and signature-agent; Signature-Agent is a Dictionary of https URIs (verifiers MAY accept the legacy bare string)."
+    },
+    {
+      "id": "cloudflare-wba",
+      "url": "https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/",
+      "checked": "2026-12-06",
+      "note": "Cloudflare verifies Web Bot Auth for verified bots and agents; still documents the bare quoted-string Signature-Agent form."
+    },
+    {
+      "id": "community",
+      "url": "https://github.com/ai-robots-txt/ai.robots.txt",
+      "checked": null,
+      "note": "Community list used for tokens without a vendor page re-read in this pass (Bytespider, Amazonbot, cohere-ai, MistralAI-User, YouBot, Diffbot, ImagesiftBot)."
+    }
+  ],
+  "controlTokens": [
+    {
+      "token": "Google-Extended",
+      "source": "google-common",
+      "note": "robots.txt control for Gemini training/grounding; Google crawls with normal Googlebot UAs."
+    },
+    {
+      "token": "Applebot-Extended",
+      "source": "apple",
+      "note": "robots.txt control for Apple foundation-model training; does not crawl."
+    }
+  ],
+  "bots": [
+    {
+      "id": "gptbot",
+      "name": "GPTBot",
+      "vendor": "OpenAI",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "GPTBot"
+      ],
+      "ipLists": [
+        "openai-gptbot"
+      ],
+      "source": "openai",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "oai-searchbot",
+      "name": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "OAI-SearchBot"
+      ],
+      "ipLists": [
+        "openai-searchbot"
+      ],
+      "source": "openai",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "chatgpt-user",
+      "name": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "ChatGPT-User"
+      ],
+      "ipLists": [
+        "openai-chatgpt-user"
+      ],
+      "source": "openai",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "oai-adsbot",
+      "name": "OAI-AdsBot",
+      "vendor": "OpenAI",
+      "class": "unknown_bot",
+      "tokens": [
+        "OAI-AdsBot"
+      ],
+      "ipLists": [
+        "openai-adsbot"
+      ],
+      "source": "openai",
+      "checked": "2026-12-06",
+      "note": "Ad landing-page safety checks; not AI training or search. Counted as other bot."
+    },
+    {
+      "id": "chatgpt-agent",
+      "name": "ChatGPT agent (cloud browser)",
+      "vendor": "OpenAI",
+      "class": "ai_agent_browser",
+      "tokens": [],
+      "signatureAgents": [
+        "https://chatgpt.com"
+      ],
+      "source": "openai-agent",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "claudebot",
+      "name": "ClaudeBot",
+      "vendor": "Anthropic",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "ClaudeBot"
+      ],
+      "ipLists": [
+        "anthropic-bots"
+      ],
+      "source": "anthropic",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "claude-searchbot",
+      "name": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "Claude-SearchBot"
+      ],
+      "ipLists": [
+        "anthropic-bots"
+      ],
+      "source": "anthropic",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "claude-user",
+      "name": "Claude-User",
+      "vendor": "Anthropic",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "Claude-User"
+      ],
+      "ipLists": [
+        "anthropic-bots"
+      ],
+      "source": "anthropic",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "claude-agent",
+      "name": "Claude-Agent (hosted browser)",
+      "vendor": "Anthropic",
+      "class": "ai_agent_browser",
+      "tokens": [
+        "Claude-Agent"
+      ],
+      "ipLists": [
+        "anthropic-sail-agent"
+      ],
+      "source": "anthropic-agent",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "perplexitybot",
+      "name": "PerplexityBot",
+      "vendor": "Perplexity",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "PerplexityBot"
+      ],
+      "ipLists": [
+        "perplexity-bot"
+      ],
+      "source": "perplexity",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "perplexity-user",
+      "name": "Perplexity-User",
+      "vendor": "Perplexity",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "Perplexity-User"
+      ],
+      "ipLists": [
+        "perplexity-user"
+      ],
+      "source": "perplexity",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "google-agent",
+      "name": "Google-Agent",
+      "vendor": "Google",
+      "class": "ai_agent_browser",
+      "tokens": [
+        "Google-Agent"
+      ],
+      "ipLists": [
+        "google-user-agents"
+      ],
+      "signatureAgents": [
+        "https://agent.bot.goog"
+      ],
+      "source": "google-user",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "google-gemininotebook",
+      "name": "Google-GeminiNotebook",
+      "vendor": "Google",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "Google-GeminiNotebook",
+        "Google-NotebookLM"
+      ],
+      "ipLists": [
+        "google-user-fetchers",
+        "google-user-fetchers-google"
+      ],
+      "rdns": [
+        "google.com",
+        "googleusercontent.com"
+      ],
+      "source": "google-user",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "googlebot",
+      "name": "Googlebot",
+      "vendor": "Google",
+      "class": "search_crawler",
+      "tokens": [
+        "Googlebot",
+        "Googlebot-Image",
+        "Googlebot-News",
+        "Googlebot-Video",
+        "Google-InspectionTool",
+        "GoogleOther"
+      ],
+      "ipLists": [
+        "google-common"
+      ],
+      "rdns": [
+        "googlebot.com",
+        "google.com"
+      ],
+      "source": "google-verify",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "google-special",
+      "name": "Google special-case crawlers",
+      "vendor": "Google",
+      "class": "search_crawler",
+      "tokens": [
+        "AdsBot-Google",
+        "AdsBot-Google-Mobile",
+        "Mediapartners-Google",
+        "Storebot-Google"
+      ],
+      "ipLists": [
+        "google-special"
+      ],
+      "rdns": [
+        "google.com"
+      ],
+      "source": "google-verify",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "bingbot",
+      "name": "Bingbot",
+      "vendor": "Microsoft",
+      "class": "search_crawler",
+      "tokens": [
+        "bingbot",
+        "BingPreview"
+      ],
+      "ipLists": [
+        "bing-bot"
+      ],
+      "rdns": [
+        "search.msn.com"
+      ],
+      "source": "bing",
+      "checked": null
+    },
+    {
+      "id": "applebot",
+      "name": "Applebot",
+      "vendor": "Apple",
+      "class": "search_crawler",
+      "tokens": [
+        "Applebot"
+      ],
+      "ipLists": [
+        "apple-bot"
+      ],
+      "rdns": [
+        "applebot.apple.com"
+      ],
+      "source": "apple",
+      "checked": "2026-12-06",
+      "note": "Apple says Applebot data may also train its models unless Applebot-Extended is disallowed; counted as search."
+    },
+    {
+      "id": "duckduckbot",
+      "name": "DuckDuckBot",
+      "vendor": "DuckDuckGo",
+      "class": "search_crawler",
+      "tokens": [
+        "DuckDuckBot"
+      ],
+      "source": "duckduckgo",
+      "checked": null
+    },
+    {
+      "id": "duckassistbot",
+      "name": "DuckAssistBot",
+      "vendor": "DuckDuckGo",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "DuckAssistBot"
+      ],
+      "ipLists": [
+        "duckduckgo-assist"
+      ],
+      "source": "duckduckgo",
+      "checked": null
+    },
+    {
+      "id": "yandexbot",
+      "name": "YandexBot",
+      "vendor": "Yandex",
+      "class": "search_crawler",
+      "tokens": [
+        "YandexBot"
+      ],
+      "rdns": [
+        "yandex.ru",
+        "yandex.net",
+        "yandex.com"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "baiduspider",
+      "name": "Baiduspider",
+      "vendor": "Baidu",
+      "class": "search_crawler",
+      "tokens": [
+        "Baiduspider"
+      ],
+      "rdns": [
+        "baidu.com",
+        "baidu.jp"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "ccbot",
+      "name": "CCBot",
+      "vendor": "Common Crawl",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "CCBot"
+      ],
+      "ipLists": [
+        "commoncrawl-ccbot"
+      ],
+      "rdns": [
+        "crawl.commoncrawl.org"
+      ],
+      "source": "commoncrawl",
+      "checked": null
+    },
+    {
+      "id": "bytespider",
+      "name": "Bytespider",
+      "vendor": "ByteDance",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "Bytespider"
+      ],
+      "source": "community",
+      "checked": null,
+      "note": "No published IP list; cannot be verified."
+    },
+    {
+      "id": "meta-externalagent",
+      "name": "meta-externalagent",
+      "vendor": "Meta",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "meta-externalagent"
+      ],
+      "source": "meta",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "meta-externalfetcher",
+      "name": "meta-externalfetcher",
+      "vendor": "Meta",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "meta-externalfetcher"
+      ],
+      "source": "meta",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "meta-webindexer",
+      "name": "Meta-WebIndexer",
+      "vendor": "Meta",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "Meta-WebIndexer"
+      ],
+      "source": "meta",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "facebookexternalhit",
+      "name": "facebookexternalhit",
+      "vendor": "Meta",
+      "class": "unknown_bot",
+      "tokens": [
+        "facebookexternalhit"
+      ],
+      "source": "meta",
+      "checked": "2026-12-06",
+      "note": "Link-preview fetcher; counted as other bot."
+    },
+    {
+      "id": "amazonbot",
+      "name": "Amazonbot",
+      "vendor": "Amazon",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "Amazonbot"
+      ],
+      "rdns": [
+        "crawl.amazonbot.amazon"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "cohere",
+      "name": "cohere-ai",
+      "vendor": "Cohere",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "cohere-ai",
+        "cohere-training-data-crawler"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "mistralai-user",
+      "name": "MistralAI-User",
+      "vendor": "Mistral",
+      "class": "ai_user_fetcher",
+      "tokens": [
+        "MistralAI-User"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "youbot",
+      "name": "YouBot",
+      "vendor": "You.com",
+      "class": "ai_search_crawler",
+      "tokens": [
+        "YouBot"
+      ],
+      "source": "community",
+      "checked": null
+    },
+    {
+      "id": "diffbot",
+      "name": "Diffbot",
+      "vendor": "Diffbot",
+      "class": "ai_training_crawler",
+      "tokens": [
+        "Diffbot"
+      ],
+      "source": "community",
+      "checked": null
+    }
+  ],
+  "genericBotPatterns": [
+    "bot\\b",
+    "crawler",
+    "spider",
+    "scraper",
+    "\\bcurl/",
+    "\\bwget/",
+    "python-requests",
+    "python-urllib",
+    "aiohttp",
+    "httpx",
+    "go-http-client",
+    "java/",
+    "okhttp",
+    "node-fetch",
+    "axios/",
+    "undici",
+    "libwww-perl",
+    "scrapy",
+    "phantomjs",
+    "AhrefsBot",
+    "SemrushBot",
+    "MJ12bot",
+    "DotBot",
+    "PetalBot"
+  ],
+  "cloudAsns": {
+    "$comment": "Data-centre ASNs used by the agent-browser heuristic when the log carries an ASN (Cloudflare ClientASN). Hosting ASNs are public routing data (PeeringDB / RIR records).",
+    "16509": "Amazon (AWS)",
+    "14618": "Amazon (AWS)",
+    "15169": "Google",
+    "396982": "Google Cloud",
+    "8075": "Microsoft (Azure)",
+    "14061": "DigitalOcean",
+    "16276": "OVH",
+    "24940": "Hetzner",
+    "31898": "Oracle Cloud",
+    "45102": "Alibaba Cloud",
+    "63949": "Akamai (Linode)",
+    "20473": "Vultr (Choopa)",
+    "132203": "Tencent Cloud",
+    "13335": "Cloudflare"
+  },
+  "aiReferrers": {
+    "$comment": "Referrer hosts of AI assistants. A browser session arriving from one of these is a person clicking a link in an AI answer (AI-referred human), not an agent.",
+    "chatgpt.com": "ChatGPT",
+    "chat.openai.com": "ChatGPT",
+    "perplexity.ai": "Perplexity",
+    "www.perplexity.ai": "Perplexity",
+    "gemini.google.com": "Gemini",
+    "claude.ai": "Claude",
+    "copilot.microsoft.com": "Copilot",
+    "www.bing.com/chat": "Copilot",
+    "chat.deepseek.com": "DeepSeek",
+    "you.com": "You.com",
+    "kimi.moonshot.cn": "Kimi",
+    "doubao.com": "Doubao"
+  }
+}

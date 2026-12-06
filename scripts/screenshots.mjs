@@ -28,7 +28,7 @@ const server = await startServer(path.resolve("apps/web/out"), PORT);
 // A throwaway profile so headless Chrome never attaches to (or waits on) your running browser.
 const profile = mkdtempSync(path.join(os.tmpdir(), "agentlens-shot-"));
 
-const SHOTS = [
+const ALL = [
   ["leaderboard-light.png", "/", "light", 1440, 1500],
   ["leaderboard-dark.png", "/", "dark", 1440, 1500],
   ["venue-detail.png", "/venue/fullerton-hotel/", "light", 1440, 1900],
@@ -38,8 +38,15 @@ const SHOTS = [
   ["journeys.png", "/journeys/", "light", 1440, 1300],
   ["journey-timeline.png", "/journeys/capella-singapore/", "light", 1440, 1900],
   ["journey-timeline-dark.png", "/journeys/fullerton-hotel/", "dark", 1440, 2500],
+  ["traffic-overview.png", "/traffic/", "light", 1440, 2400],
+  ["traffic-hotel.png", "/traffic/harbourview-hotel/", "light", 1440, 3600],
+  ["traffic-restaurant-dark.png", "/traffic/tanjong-table/", "dark", 1440, 3600],
+  ["traffic-mobile.png", "/traffic/harbourview-hotel/", "light", 500, 2000],
 ];
 
+// `npm run screenshots -- traffic` re-shoots only matching names.
+const only = process.argv[2];
+const SHOTS = only ? ALL.filter(([n]) => n.includes(only)) : ALL;
 for (const [name, route, theme, w, h] of SHOTS) {
   const url = `http://localhost:${PORT}${route}?theme=${theme}`;
   // Async on purpose: the static server runs in this same process and must keep serving.

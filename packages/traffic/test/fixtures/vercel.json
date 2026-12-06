@@ -1,0 +1,5 @@
+[
+{"id":"1","deploymentId":"dpl_x","source":"edge","host":"hotel.example","timestamp":1795139200100,"projectId":"p","level":"info","path":"/rooms","statusCode":200,"proxy":{"timestamp":1795139200000,"method":"GET","host":"hotel.example","path":"/rooms?page=1","userAgent":["Mozilla/5.0 (compatible; ChatGPT-User/1.0)"],"referer":"","statusCode":200,"clientIp":"192.0.2.33","scheme":"https"}},
+{"id":"2","deploymentId":"dpl_x","source":"lambda","host":"hotel.example","timestamp":1795139200200,"projectId":"p","level":"info","message":"console.log without a request"},
+{"id":"3","deploymentId":"dpl_x","source":"static","host":"hotel.example","timestamp":1795139201000,"projectId":"p","level":"info","proxy":{"timestamp":1795139201000,"method":"GET","host":"hotel.example","path":"/","userAgent":["Mozilla/5.0 Chrome/143.0.0.0"],"statusCode":200,"clientIp":"192.0.2.34"}}
+]

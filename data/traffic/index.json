@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "generatedAt": "2026-12-06T00:00:00.000Z",
+  "reports": [
+    {
+      "slug": "harbourview-hotel",
+      "name": "Harbourview Hotel Singapore (SYNTHETIC)",
+      "type": "hotel",
+      "file": "harbourview-hotel.report.json"
+    },
+    {
+      "slug": "tanjong-table",
+      "name": "Tanjong Table (SYNTHETIC)",
+      "type": "restaurant",
+      "file": "tanjong-table.report.json"
+    }
+  ]
+}

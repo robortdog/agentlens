@@ -26,6 +26,10 @@ Usage
                                   one journey per venue, sequential; live when an API key is set, else replay
   agentlens journeys-index <journeys-dir>     rebuild journeys/index.json
 
+  agentlens traffic <logfile> --format nginx|apache|cloudflare-json|vercel [--bookings file] [--out dir]
+                                  classify visits (human / crawlers / AI fetchers / agent browsers), funnel,
+                                  spoofed bots and booking attribution — offline. agentlens traffic --help
+
 Options
   --json         print the JSON result only (no human summary)
   --out          write JSON to this file (scan) or directory (batch, default data/results)
@@ -47,6 +51,14 @@ function arg(args: string[], name: string): string | undefined {
 
 async function main(argv: string[]): Promise<number> {
   const [cmd, target, ...rest] = argv;
+  if (cmd === "traffic") {
+    // Phase 3 lives in @agentlens/traffic; resolved at runtime so the scanner builds on its own.
+    const spec = "@agentlens/traffic/cli";
+    const { runTrafficCli } = (await import(spec)) as { runTrafficCli: (argv: string[]) => Promise<number> };
+    // Under `npm run … -w`, resolve the user's paths from where they typed the command.
+    if (process.env.INIT_CWD) process.chdir(process.env.INIT_CWD);
+    return runTrafficCli(argv.slice(1));
+  }
   if (!cmd || cmd === "-h" || cmd === "--help" || cmd === "help") {
     console.log(HELP);
     return 0;

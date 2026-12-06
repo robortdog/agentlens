@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/", en: "Leaderboard", zh: "排行榜" },
   { href: "/journeys/", en: "Journeys", zh: "代理旅程" },
+  { href: "/traffic/", en: "AI Traffic", zh: "AI 流量" },
   { href: "/research/", en: "Research", zh: "研究" },
   { href: "/methodology/", en: "Methodology", zh: "评分方法" },
 ];
