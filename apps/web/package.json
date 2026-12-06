@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node ../../scripts/sync-journey-assets.mjs && next dev -p 3000",
-    "build": "node ../../scripts/sync-journey-assets.mjs && next build",
+    "build": "node ../../scripts/sync-journey-assets.mjs && next build && node ../../scripts/flatten-rsc-segments.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
