@@ -5,6 +5,7 @@ import type { Check, CheckCategory } from "@scanner/types";
 import { Grade, StatusChip, StatusIcon } from "@/components/ui";
 import { ACCESS_LABEL, GRADE_TONE, engineLabel, loadResult, loadResults } from "@/lib/data";
 import { loadJourney } from "@/lib/journeys";
+import { pageMeta } from "@/lib/site";
 import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
 
 export const dynamicParams = false;
@@ -16,7 +17,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const r = loadResult(slug);
-  return { title: r?.venue?.name ?? "Venue" };
+  if (!r?.venue) return { title: "Venue" };
+  const scanned = new Date(r.scannedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" });
+  return pageMeta({
+    title: `${r.venue.name} — agent-readiness score`,
+    description: `${r.venue.name} scored ${r.score.total}/100 (grade ${r.score.grade}) in the AgentLens read-only scan of ${r.host} on ${scanned}. Booking engine: ${engineLabel(r)}. The score is a website scan, not a booking attempt.`,
+    path: `/venue/${slug}/`,
+  });
 }
 
 const CATS: { id: CheckCategory; en: string; zh: string; blurb: string }[] = [

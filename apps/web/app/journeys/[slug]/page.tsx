@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
 import { FRICTION, RULE, actionLabel, loadJourney, loadJourneyIndex, requestLabel, seconds, shot } from "@/lib/journeys";
 import { loadResult } from "@/lib/data";
+import { pageMeta } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -13,7 +14,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${loadJourney(slug)?.venue.name ?? "Journey"} — agent journey` };
+  const t = loadJourney(slug);
+  const name = t?.venue.name ?? "Journey";
+  const kind = t?.mode === "replay" ? "Replay of a manual field test, not a live run" : "Recorded agent run";
+  return pageMeta({
+    title: `${name} — agent journey`,
+    description: `${kind}: an AI agent going from the ${name} website toward live availability, step by step, with the friction it hit and where it stopped.`,
+    path: `/journeys/${slug}/`,
+  });
 }
 
 function host(u: string): string {

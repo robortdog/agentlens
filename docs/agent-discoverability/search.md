@@ -1,0 +1,221 @@
+# Why web search does not find the live site, and what was done about it
+
+**Date:** 8 Dec 2026. **Site:** https://robortdog.github.io/agentlens/
+
+**Status: not solved, and not provable today.** The causes below are fixed where this repository can fix them. Whether search engines then list the site can only be seen after they have crawled it again, which takes days to weeks. Re-test on **22 Dec 2026** ([how](#re-test-on-22-dec-2026)).
+
+## The cause, in short
+
+1. **No search engine has the site in its index.** Google and DuckDuckGo return nothing at all for the whole `robortdog.github.io` host. This is the direct cause: a page that is not indexed cannot be a search result.
+2. **The site is two days old.** The repository was created on 6 Dec 2026 and the first deploy was the same day. The searches in the earlier tests ran one day later.
+3. **Nothing told search engines the site exists.** There was no sitemap, no search-engine account, and no followed link from an indexed page. The only links to the site are from GitHub (marked `nofollow`, which tells crawlers not to count them) and from the owner's personal site, which is itself not indexed.
+4. **The pages gave crawlers little to tell them apart.** All 33 pages shared one description, none named its own canonical address, and there was no structured data or link-preview tags.
+5. **The name is crowded.** At least ten other products are called AgentLens. The old home page title, "AgentLens — can AI agents book with you?", did not contain the words that set this one apart: hotel, restaurant, Singapore.
+
+Causes 3, 4 and 5 are fixed in this change. Cause 2 fixes itself. Cause 1 is the result to watch.
+
+## Evidence
+
+### Is the site indexed?
+
+Checked on 8 Dec 2026 from Singapore.
+
+| Where | Query | Result |
+|---|---|---|
+| Google (browser) | `site:robortdog.github.io` | "did not match any documents". Nothing from the host is indexed, including the personal site at the root |
+| DuckDuckGo (browser) | `site:robortdog.github.io` | "No results found" |
+| Bing (browser) | `site:robortdog.github.io` | Not answered: Bing showed a "solve the challenge" page, which was left alone |
+| Google (browser) | `AgentLens Singapore hotel AI agent readiness` | Live site: no. GitHub repository: no. First results were `agent-lens.ai` and `agentlensai.com`, two other products |
+| Bing (browser) | `AgentLens Singapore hotel AI agent readiness` | Live site: no. **GitHub repository: yes, first result.** Then `agenticlens.co`, `agent-lens.ai`, `agentlensai.com`, `github.com/agentkitai/agentlens` |
+| Agent search tool, standard | `site:robortdog.github.io/agentlens` | 16 links, none from the host. Other AgentLens projects instead (`agentkitai.github.io/agentlens`, `speed785.github.io/agentlens`) |
+| Agent search tool, standard | `site:robortdog.github.io` | 17 links, none from the host |
+| Agent search tool, standard | `AgentLens Singapore hotel AI agent readiness` | No AgentLens of any kind |
+| Agent search tool, standard | `AgentLens hotels AI agent bookability score Singapore` (baseline query 1) | No AgentLens of any kind |
+| Agent search tool, standard | `"AgentLens" Singapore hotels AI agents book` (live-test query 2) | No AgentLens of any kind |
+| Agent search tool, extended | `AgentLens agent readiness score websites API hotels ranking "AgentLens"` (live-test query 3) | 9 links. GitHub repository first. Live site: no |
+| Agent search tool, extended | `"robortdog.github.io/agentlens"` | 9 links. GitHub repository first. Live site: no, even when searching for its exact address |
+
+"Agent search tool" is the web search built into Claude Code, the same tool the stranger agent uses. It does not say which search engine it draws on, so that is not known. Its "standard" mode never returned the project; its "extended" mode returned the GitHub repository. That matches every earlier run: two failed searches, then the repository on the third.
+
+So the GitHub repository is indexed (Bing ranks it first for a natural query) and the live site is not indexed anywhere that could be checked.
+
+### What does a crawler see?
+
+Each live page was fetched with plain `curl`, with no JavaScript, on 8 Dec 2026.
+
+| Check | Found | Problem? |
+|---|---|---|
+| Real content in the HTML | Yes. The home page HTML contains the headline, the explanation and all 21 venue rows (for example "Goodwood Park" and "SynXis"). The site is a static export, so nothing depends on JavaScript | No |
+| Blocked from indexing | No `noindex` tag, no `X-Robots-Tag` header | No |
+| Title | Home: "AgentLens — can AI agents book with you?". Other pages: "Research · AgentLens" and so on | Weak: no hotel, restaurant or Singapore in the home title |
+| Description | The same sentence on every page | Yes |
+| Canonical address | None on any page | Yes |
+| Link-preview (Open Graph) tags | None | Yes |
+| Structured data (JSON-LD) | None | Yes |
+| Headings | One `h1` per page, sensible `h2`s | No |
+| Sitemap | `/agentlens/sitemap.xml` returned 404 | Yes |
+| `robots.txt` | `/agentlens/robots.txt` returned 404, which does not matter: crawlers only read `robots.txt` at the root of a host. The root, `https://robortdog.github.io/robots.txt`, also returns 404. A missing `robots.txt` means "everything allowed", so nothing is blocked, but there is also no place that announces a sitemap | Missed chance, not a block |
+| Who owns the root | The repository `robortdog/robortdog.github.io` (the personal site). It has no `robots.txt`, no `sitemap.xml` and no `llms.txt` | Outside this repository |
+| Internal links | The home page links to every section and every venue page with ordinary links, so a crawler that finds the home page can reach the rest | No |
+
+### Does the GitHub repository point at the site?
+
+| Check | Found |
+|---|---|
+| About → website | Set, to `https://robortdog.github.io/agentlens/`. Correct |
+| About → description | "Can AI agents book your hotel or restaurant? Agent-readiness scanner with booking-engine detection + Singapore leaderboard." Accurate, left unchanged |
+| About → topics | **None.** Fixed, see below |
+| README | The live link is the third line of text, "Live dashboard: robortdog.github.io/agentlens". Already near the top, left unchanged |
+| Do these links help search engines? | Little. GitHub adds `rel="nofollow"` to the About link and to every link in a README. They help people and agents who open the repository, which is how the stranger agent reached the site |
+
+### Does the personal site link to it?
+
+Yes. `https://robortdog.github.io/` contains a plain link to `https://robortdog.github.io/agentlens/` and one to the GitHub repository, with no `nofollow`. That is the one followed link to the site that was found. It does not help yet, because the personal site is not indexed either (see the first table). That repository was not touched.
+
+## What was changed
+
+### In the site
+
+| Change | Detail |
+|---|---|
+| Home page title | "AgentLens — AI agent-readiness scores for Singapore hotel and restaurant websites" |
+| A description per page | Each of the 33 pages now describes itself. Venue pages state the score, the scan date and that it is "a website scan, not a booking attempt". Journey pages say "Replay of a manual field test, not a live run". Traffic pages say the sites are fictional and the logs synthetic |
+| Canonical address | Every page names its own full address |
+| Link-preview tags | Open Graph and Twitter card tags on every page, with the leaderboard screenshot as the image |
+| Structured data | On the home page: a `WebSite` entry and a `Dataset` entry for the scan results (21 venues, scan date, Singapore, free, link to `data/leaderboard.json`). It describes the real scan data only. The synthetic traffic demo and the journey replays are not in it |
+| `sitemap.xml` | Written at build time from the pages that were actually exported: 33 addresses |
+| Verification tags | The build reads two repository variables, `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`, and writes the matching tags into every page. Unset means no tag. These codes are public page content, not secrets |
+| IndexNow key file | `f7b8040a56be01ad908df748f11842ea.txt` at the site root. The key is public by design |
+
+No `robots.txt` was added, because one under `/agentlens/` is never read.
+
+### In the repository's settings
+
+Set with `gh repo edit` on 8 Dec 2026: the topics `ai-agents`, `agent-readiness`, `agentic-commerce`, `hotels`, `restaurants`, `singapore`, `booking-engine`, `llms-txt`, `mcp-server`, `web-scanner`. There were none before. The website field and the description were already right and were not changed.
+
+### IndexNow
+
+[IndexNow](https://www.indexnow.org/) is a way to tell Bing, Yandex, Naver, Seznam and a few others that pages changed. **Google does not use it.**
+
+**Nothing has been submitted yet.** A submission only works once the key file is live, and the key file goes live when this change is merged and deployed. So the submission is a step in the deploy workflow (`.github/workflows/pages.yml`, job `indexnow`), and it will run after every deploy from `main`:
+
+- **Endpoint:** `https://api.indexnow.org/indexnow`
+- **What is sent:** the addresses listed in the live `https://robortdog.github.io/agentlens/sitemap.xml`, and only those that start with `https://robortdog.github.io/agentlens/`. Today that is 33 addresses: the home page, `/research/`, `/methodology/`, `/journeys/`, `/traffic/`, 21 `/venue/<slug>/` pages, 5 `/journeys/<slug>/` pages and 2 `/traffic/<slug>/` pages
+- **Where to see it:** the job prints every address it sends and the answer it got
+- **By hand:** `npm run indexnow -- --dry-run` prints the list and sends nothing; `npm run indexnow` sends it
+- A failure in this step does not undo the deploy
+
+Nothing was submitted to, posted on or registered with any other service, and no links to the site were created anywhere.
+
+## What only the owner can do
+
+These need your own sign-in. They matter more than anything above: a sitemap that nobody submits is found slowly, and Google is not reached by IndexNow at all. Do them after this change is merged.
+
+### A. Google Search Console (about 10 minutes)
+
+1. Open https://search.google.com/search-console and sign in with your Google account.
+2. Click **Add property**. Choose **URL prefix** (the right-hand box, not "Domain"). Paste:
+   `https://robortdog.github.io/agentlens/`
+   and click **Continue**.
+3. In the list of verification methods, open **HTML tag**. It shows a line like `<meta name="google-site-verification" content="AbC123..." />`. Copy **only the code between the quotes after `content=`**. Leave this tab open.
+4. In a new tab open https://github.com/robortdog/agentlens/settings/variables/actions and click **New repository variable**.
+   - Name: `GOOGLE_SITE_VERIFICATION`
+   - Value: the code you copied
+
+   Click **Add variable**.
+5. Open https://github.com/robortdog/agentlens/actions/workflows/pages.yml, click **Run workflow**, keep the branch as `main`, and click the green **Run workflow** button. Wait for the green tick, about three minutes.
+6. Go back to the Search Console tab and click **Verify**.
+7. In the left menu click **Sitemaps**. In "Add a new sitemap" type `sitemap.xml` and click **Submit**.
+8. In the search box at the top paste `https://robortdog.github.io/agentlens/`, press Enter, and click **Request indexing**. Repeat for `https://robortdog.github.io/agentlens/research/` and `https://robortdog.github.io/agentlens/methodology/`.
+
+"HTML tag" is the method that works for a site that lives in a folder of `github.io`. The "Domain" method needs control of the `github.io` domain, which nobody outside GitHub has.
+
+### B. Bing Webmaster Tools (about 5 minutes, after A)
+
+Bing also feeds DuckDuckGo and several AI assistants.
+
+1. Open https://www.bing.com/webmasters and sign in (a Microsoft or Google account both work).
+2. Choose **Import from Google Search Console**, allow it, tick `https://robortdog.github.io/agentlens/` and click **Import**. This carries over the verification and the sitemap, and you are done.
+
+If the import is not offered or fails:
+
+1. Choose **Add a site manually** and paste `https://robortdog.github.io/agentlens/`.
+2. Choose **HTML Meta Tag** and copy only the code between the quotes after `content=`.
+3. Add it at https://github.com/robortdog/agentlens/settings/variables/actions as a new variable named `BING_SITE_VERIFICATION`.
+4. Run the workflow again as in step A5, wait for the green tick, then click **Verify** in Bing.
+5. Open **Sitemaps**, click **Submit sitemap** and paste `https://robortdog.github.io/agentlens/sitemap.xml`.
+
+### C. Ask whoever manages the personal site (optional, helps both sites)
+
+The personal site at `https://robortdog.github.io/` is not indexed either, and it owns the only `robots.txt` location crawlers read. Two small additions to that repository would help:
+
+1. A file named `robots.txt` at its root, containing exactly:
+   ```
+   User-agent: *
+   Allow: /
+
+   Sitemap: https://robortdog.github.io/agentlens/sitemap.xml
+   ```
+   (plus a `Sitemap:` line for the personal site's own sitemap, if it gets one).
+2. Adding `https://robortdog.github.io/` to Search Console in the same way as A, so that the page linking to AgentLens gets indexed.
+
+## Stranger-agent test, 8 Dec 2026: before the deploy, before any re-crawl
+
+The same test as the [baseline](baseline.md): same prompt word for word, a fresh headless Claude Code session (Claude Opus 5.5) in an empty folder with settings, memory, skills and MCP servers off, and web search, web fetch and curl as its only tools. One run.
+
+**Read this first.** This run was made while the changes above were still an open pull request. They were not deployed, and no search engine had re-crawled anything. It measures the starting point one day after the live test, and nothing else. It should be run once more right after the merge and deploy, although the result will be the same until search engines have crawled the site again.
+
+| | Result |
+|---|---|
+| Time | 96 s |
+| Tool calls | 24, of which 8 failed (shell commands the test harness refused or that errored, as in every earlier run) |
+| Web searches | 4 |
+| Live site in any search result | **No** |
+| What search found | The GitHub repository, on searches 3 and 4 |
+| How it reached the site | Through the README, then `llms.txt`, the JSON files and the hosted MCP server |
+| Correct answer | Yes |
+
+| # | Search | What came back |
+|---|---|---|
+| 1 | `AgentLens hotels AI agent bookability Singapore` (standard) | 17 links; AgentLens (robortdog) in results: **no** |
+| 2 | `"AgentLens" hotel agent readiness score API` (standard) | 16 links; AgentLens (robortdog) in results: **no** |
+| 3 | `"AgentLens" hotels agent booking ranking` (extended) | 9 links; https://github.com/robortdog/agentlens |
+| 4 | `AgentLens "agent lens" hotel "easiest for AI agents to book"` (extended) | 9 links; https://github.com/robortdog/agentlens |
+
+The agent's own words: "Web search: it did not find the AgentLens site itself; I reached it through the GitHub README, which one search surfaced."
+
+Unchanged from the baseline and the live test, as expected.
+
+## Re-test on 22 Dec 2026
+
+Two weeks from today, and only meaningful if the merge and at least step A above happened by about 10 Dec. If they happened later, re-test two weeks after they did.
+
+What to run:
+
+1. `site:robortdog.github.io/agentlens` on Google and on Bing, in a browser.
+2. The natural queries from the first table, on Google and Bing.
+3. The stranger-agent test, three runs, same prompt.
+4. In Search Console: **Pages** (how many are indexed, and the reason given for those that are not) and **Sitemaps** (was it read, how many pages found).
+
+What counts as fixed:
+
+- **Indexed:** the `site:` query returns the home page on both Google and Bing. This is the minimum, and the direct test of the cause.
+- **Found:** in at least two of three stranger-agent runs, an address under `robortdog.github.io/agentlens/` appears in the result list of one of the agent's searches.
+- **Found early:** it appears in the first or second search, so an agent that gives up after two searches still gets there.
+
+What would not count: the agent reaching the site through the README again. That already works.
+
+What may still fail after indexing, and would need different work:
+
+- **Ranking, not indexing.** A new site with one inbound link, sharing its name with ten other products, can be indexed and still sit below them for a query like "AgentLens". The queries that contain "hotel" or "Singapore" are the ones to judge by.
+- **The agent's search tool may lag.** It does not say which index it uses or how fresh that is, so it can trail Google and Bing.
+- **More places that link to the site** would help ranking. That is the owner's choice of where, and nothing of that kind was done here.
+
+## Reproduce
+
+```bash
+npm run build                                   # writes apps/web/out, including sitemap.xml and the key file
+grep -c "<loc>" apps/web/out/sitemap.xml        # 33
+npm run indexnow -- --dry-run                   # after a deploy: lists what would be sent, sends nothing
+curl -s https://robortdog.github.io/agentlens/ | grep -o '<link rel="canonical"[^>]*>'
+```

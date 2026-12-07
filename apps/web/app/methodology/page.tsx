@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Methodology" };
+export const metadata: Metadata = pageMeta({
+  title: "Methodology",
+  description:
+    "How the AgentLens agent-readiness score is built: 100 points across access (30), booking (35), facts (25) and discovery (10), what each check measures, and what the score does not tell you.",
+  path: "/methodology/",
+});
 
 const ROWS = [
   ["Access", "访问", 30, "Homepage loads for a self-declared AI agent (15) · robots.txt lets user-triggered agents in — ChatGPT-User, Perplexity-User, Claude-User (10) · AI search crawlers allowed (5). Training-crawler opt-outs are shown but never penalised."],

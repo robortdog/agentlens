@@ -7,6 +7,7 @@ A fresh agent that had never seen this project was given one task, **"Find out w
 - [baseline.md](baseline.md): before any change, against the live public web
 - [after.md](after.md): after the changes, against local copies, before anything was published
 - [live.md](live.md): after the changes were merged and the MCP server was deployed, against the live public web
+- [search.md](search.md): why web search does not find the live site, what was changed on 8 Dec 2026, the steps only the owner can take, and the re-test due on 22 Dec 2026
 - This page: the comparison, what still fails, and what it takes to list the server in the MCP Registry
 
 All tests were run on 7 Dec 2026.
@@ -76,7 +77,7 @@ The first baseline run (search and fetch only, no curl) took 86 s and 12 steps, 
 
 ### What still fails
 
-1. **Web search does not find AgentLens.** Unchanged, and now measured three times. The live site has never appeared in a search result in any run; the GitHub repository appears on the third try. Other products with the same or a similar name turn up (`agentkitai.github.io/agentlens`, `agent-lens.ai`). An agent that gives up after two searches never reaches AgentLens at all.
+1. **Web search does not find AgentLens.** Unchanged, and now measured three times. The live site has never appeared in a search result in any run; the GitHub repository appears on the third try. Other products with the same or a similar name turn up (`agentkitai.github.io/agentlens`, `agent-lens.ai`). An agent that gives up after two searches never reaches AgentLens at all. The cause and the fix are in [search.md](search.md): no search engine had indexed the site. Not yet shown to be solved.
 2. **Agents still arrive through GitHub, not the site.** The live improvement depends on the agent reading the README and following its pointer. That worked in the one live run. An agent that reads only the repository's raw data files, as the baseline agent did, would still bypass the product.
 3. **An agent without an MCP client has little reason to use the MCP server.** Given the site address, the agent found the endpoint and skipped it in favour of the JSON files. That is sensible behaviour, and it means the JSON files are doing most of the work for stranger agents.
 4. **`llms.txt` is not at the very top of the domain.** The site lives at `robortdog.github.io/agentlens/`, so the file is at `/agentlens/llms.txt`. Both live agents found it, one through the README and one from the site address it was given, so this did not bite. An agent that only checks `robortdog.github.io/llms.txt` would still miss it.
