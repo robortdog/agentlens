@@ -2,7 +2,7 @@
 
 A small, read-only [MCP](https://modelcontextprotocol.io) server that lets an AI agent query the AgentLens Singapore scan data directly. Streamable HTTP transport, no login, built to run on the Cloudflare Workers free tier (no bindings, no storage, no secrets).
 
-**Status: not deployed.** It runs and is tested locally. Deploying is one command for the repository owner, see [Deploy](#deploy).
+**Status: hosted** at `https://agentlens-mcp.robortdog.workers.dev/mcp` since 7 Dec 2026, deployed by the repository owner. Opening https://agentlens-mcp.robortdog.workers.dev/ in a browser shows a plain-text description.
 
 ## Tools
 
@@ -67,16 +67,16 @@ Written against the MCP specification revision **2026-07-28** and `@modelcontext
 
 ## Deploy
 
-Nothing is deployed by this repository. `wrangler` was not logged in on the machine this was built on, so the deploy is left to the owner:
+Deploys are done by hand by the repository owner; no workflow in this repository deploys the Worker. To deploy again after the scan data or the code changes:
 
 ```bash
 npx wrangler login          # opens a browser; a free Cloudflare account is enough
-npm run mcp:deploy          # prints the URL, e.g. https://agentlens-mcp.<your-subdomain>.workers.dev
+npm run mcp:deploy          # prints the URL: https://agentlens-mcp.robortdog.workers.dev
 ```
 
 Then:
 
-1. Check it: `npm run mcp:smoke -- https://agentlens-mcp.<your-subdomain>.workers.dev/mcp`
-2. Tell the website: in the GitHub repository, add an Actions **variable** (Settings, Secrets and variables, Actions, Variables) named `AGENTLENS_MCP_URL` with the full `/mcp` URL, then re-run the Pages workflow. `llms.txt` will then list the endpoint instead of saying it is not hosted yet.
+1. Check it: `npm run mcp:smoke -- https://agentlens-mcp.robortdog.workers.dev/mcp`
+2. The website reads the endpoint from the repository's Actions **variable** `AGENTLENS_MCP_URL` (Settings, Secrets and variables, Actions, Variables), which is set to the URL above. If the address ever changes, update the variable and re-run the Pages workflow so `llms.txt` follows.
 
-To list the server in the MCP Registry afterwards, see [docs/agent-discoverability](../../docs/agent-discoverability/README.md#listing-in-the-mcp-registry).
+The server is not listed in the MCP Registry. For what a listing takes, see [docs/agent-discoverability](../../docs/agent-discoverability/README.md#listing-in-the-mcp-registry).
