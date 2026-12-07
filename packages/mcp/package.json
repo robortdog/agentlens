@@ -1,0 +1,30 @@
+{
+  "name": "@agentlens/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only remote MCP server (streamable HTTP, Cloudflare Workers) over the AgentLens Singapore scan data.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "dev": "npm run data && wrangler dev",
+    "deploy": "npm run data && wrangler deploy",
+    "test": "npm run data && tsx --test test/*.test.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "npm run data && tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}
