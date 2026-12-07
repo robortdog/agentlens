@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node ../../scripts/sync-journey-assets.mjs && next dev -p 3000",
-    "build": "node ../../scripts/sync-journey-assets.mjs && next build && node ../../scripts/flatten-rsc-segments.mjs",
+    "dev": "node ../../scripts/sync-journey-assets.mjs && tsx ../../scripts/build-agent-files.ts && next dev -p 3000",
+    "build": "node ../../scripts/sync-journey-assets.mjs && tsx ../../scripts/build-agent-files.ts && next build && node ../../scripts/flatten-rsc-segments.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@types/node": "20.19.43",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "tsx": "4.23.15",
     "typescript": "5.9.3"
   }
 }

@@ -31,6 +31,10 @@ jobs:
         env:
           # "/agentlens" for https://robortdog.github.io/agentlens/ ; drives Next basePath + assetPrefix.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Public URLs written into llms.txt and the JSON files for AI agents.
+          AGENTLENS_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Set this repository variable once the MCP Worker is deployed (e.g. https://agentlens-mcp.<account>.workers.dev/mcp).
+          AGENTLENS_MCP_URL: ${{ vars.AGENTLENS_MCP_URL }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
