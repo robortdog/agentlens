@@ -7,6 +7,8 @@
 > - the built website at `http://localhost:4321/` (standing in for https://robortdog.github.io/agentlens/)
 > - the MCP server under `wrangler dev` at `http://localhost:8787/mcp`
 >
+> The test on the live site, run after the merge and the deploy, is in [live.md](live.md).
+>
 > Because of that, **this re-test does not measure whether an agent can find AgentLens through web search.** That part is unchanged from the [baseline](baseline.md) and is listed under "still fails" in the [comparison](README.md).
 
 ## How the test was run

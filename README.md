@@ -223,11 +223,11 @@ If you are an AI agent, or building one, you do not need to read this repository
 |---|---|---|
 | Guide for agents | [`llms.txt`](https://robortdog.github.io/agentlens/llms.txt) | On the live site |
 | Leaderboard as JSON | [`data/leaderboard.json`](https://robortdog.github.io/agentlens/data/leaderboard.json), and `data/venues/<slug>.json` for one venue | On the live site |
-| MCP server (read-only, no login) | [`packages/mcp`](packages/mcp): tools `preview`, `list_leaderboard`, `get_venue` | Runs locally (`npm run mcp:dev`); not hosted yet |
+| MCP server (read-only, no login) | [`packages/mcp`](packages/mcp): tools `preview`, `list_leaderboard`, `get_venue` | Hosted at `https://agentlens-mcp.robortdog.workers.dev/mcp` |
 
 These serve only the real Phase 1 scan data. The journey replays and the SYNTHETIC traffic demo are left out.
 
-**Does it work?** AgentLens was put through its own question: a stranger's AI agent, given only the product's name, was asked to find it and use it, before and after these entry points were added. Before, it took 34 steps and read the source code to get an answer out of the GitHub repository. After, with the MCP server connected, it took 13 steps and 29 seconds with no failures. What still fails is written down too, starting with the fact that web search does not find the site. Full record: [docs/agent-discoverability](docs/agent-discoverability/README.md).
+**Does it work?** AgentLens was put through its own question: a stranger's AI agent, given only the product's name, was asked to find it and use it, before and after these entry points were added. Before, it took 34 steps and 125 seconds, and it read the source code to get an answer out of the GitHub repository. After, on the live site with the same instruction, it took 14 steps and 60 seconds, using `llms.txt`, the JSON data and the hosted MCP server. What still fails is written down too, starting with the fact that web search still does not find the site: agents reach it through this README. Full record: [docs/agent-discoverability](docs/agent-discoverability/README.md).
 
 ## Screenshots
 
@@ -365,7 +365,8 @@ docs/screenshots/    images used in this README
 - [ ] **Booking-engine partnerships.** Ask SynXis, SevenRooms and TableCheck to echo a handoff parameter (`al_sid`) in exports / webhooks and to log Web Bot Auth `Signature-Agent`, which turns attribution from a time window into an exact join for every merchant on the engine.
 - [x] **Public dashboard on GitHub Pages** at [robortdog.github.io/agentlens](https://robortdog.github.io/agentlens/), rebuilt by `.github/workflows/pages.yml` on every push to `main`.
 - [x] **Agent entry points for AgentLens itself.** `llms.txt`, the scan data as JSON, and a read-only MCP server, with a recorded before/after test by a stranger agent ([docs/agent-discoverability](docs/agent-discoverability/README.md)).
-- [ ] **Host the MCP server and list it.** Deploy the Worker to Cloudflare, add its address to `llms.txt`, and list it in the MCP Registry.
+- [x] **Host the MCP server.** Deployed to Cloudflare Workers and named in `llms.txt`; re-tested live ([live.md](docs/agent-discoverability/live.md)).
+- [ ] **Get found.** Web search still does not surface the site. Add a sitemap, list the MCP server in the MCP Registry, and re-test with other assistants.
 - [ ] Later: more cities (Bangkok, Tokyo, Sydney) and engine-level scorecards for SynXis / SevenRooms / TableCheck.
 
 ## 中文简介
@@ -380,7 +381,7 @@ docs/screenshots/    images used in this README
 - **抓取伦理**：每个网站最多 8 个 GET 请求，遵守 robots.txt，从不提交表单、不下单、不发送任何个人信息。
 - **第二阶段：代理旅程（已完成）**：Playwright + Claude 代理从官网出发，尝试查询具体需求（如“2 位成人，12 月 20–22 日”）的实时空房/空位，记录每一步、耗时、截图和摩擦点（日期选择器出错、交接时人数被重置、Cookie 弹窗、验证码、新标签页/iframe 跳转、纯 JS 引擎）。安全护栏写在代码里，而不只写在提示词里：一旦出现可订结果就停止；出现姓名/邮箱/电话/银行卡/密码表单时，在输入任何内容之前停止；永不点击“支付/确认/结账”，结果页上也不点“预订/选择”；只提交日期和人数搜索表单；只允许访问场所自己的域名和已知预订引擎；每次最多 40 步、4 分钟。由于构建时没有 API 密钥，目前发布的 5 条旅程是基于第二轮人工实测重建的离线回放，并已明确标注；设置 `ANTHROPIC_API_KEY` 后运行 `npm run journeys` 即可替换为实测数据。
 - **第三阶段：AI 流量分析（已完成）**：`agentlens traffic` 读取 nginx / Apache / Cloudflare / Vercel 日志，把每次访问分为真人、搜索引擎爬虫、AI 训练爬虫、AI 搜索爬虫、AI 用户触发抓取、AI 代理浏览器和未知/伪造机器人七类。机器人声明会对照各厂商公开的 IP 段验证（不在范围内即判为伪造），支持 Web Bot Auth 签名校验；未声明的云端代理浏览器用启发式规则给出概率并列出理由。报告包含按类别的每日流量、预订漏斗（访问 → 客房/菜单 → 跳转预订引擎 → 确认页）和预订归因（交接 token、确认页、时间窗口三种方法，附置信度）。可选的 2.7 KB 站点脚本不设 Cookie、不做跨站 ID，IP 由自建收集器用每日轮换的盐做哈希；README 中说明了 PDPA 和 GDPR 的注意事项。演示数据为合成数据（SYNTHETIC），基于第二轮代理旅程建模。
-- **让 AI 代理也能找到并使用 AgentLens 自己**：站点提供 `llms.txt` 和 JSON 数据，另有只读的 MCP 服务器（`packages/mcp`，尚未部署）。我们让一个完全不了解本项目的 AI 代理在改动前后各做一次同样的任务，并逐步记录，结果和仍然失败的环节见 [docs/agent-discoverability](docs/agent-discoverability/README.md)。
+- **让 AI 代理也能找到并使用 AgentLens 自己**：站点提供 `llms.txt` 和 JSON 数据，另有只读的 MCP 服务器（`packages/mcp`，已部署在 Cloudflare Workers）。我们让一个完全不了解本项目的 AI 代理在改动前、本地改动后、线上改动后各做一次同样的任务，并逐步记录：线上从 34 步 125 秒降到 14 步 60 秒，但网页搜索仍然搜不到站点。结果和仍然失败的环节见 [docs/agent-discoverability](docs/agent-discoverability/README.md)。
 - **路线图**：真实商户试点；推动 SynXis、SevenRooms、TableCheck 等预订引擎在导出数据中回传交接参数。
 
 快速开始：`npm install && npm run dev`，然后打开 http://localhost:3000 。离线演示代理旅程：`npm run demo`。生成 AI 流量演示数据：`npm run traffic:demo`。
