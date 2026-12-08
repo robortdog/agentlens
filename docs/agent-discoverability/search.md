@@ -97,7 +97,7 @@ Set with `gh repo edit` on 8 Dec 2026: the topics `ai-agents`, `agent-readiness`
 
 [IndexNow](https://www.indexnow.org/) is a way to tell Bing, Yandex, Naver, Seznam and a few others that pages changed. **Google does not use it.**
 
-**Nothing has been submitted yet.** A submission only works once the key file is live, and the key file goes live when this change is merged and deployed. So the submission is a step in the deploy workflow (`.github/workflows/pages.yml`, job `indexnow`), and it will run after every deploy from `main`:
+**First submission: 8 Dec 2026, after the deploy of the merged change. IndexNow answered HTTP 202** ([details](#after-the-deploy-8-dec-2026)). A submission only works once the key file is live, so the submission is a step in the deploy workflow (`.github/workflows/pages.yml`, job `indexnow`), and it will run after every deploy from `main`:
 
 - **Endpoint:** `https://api.indexnow.org/indexnow`
 - **What is sent:** the addresses listed in the live `https://robortdog.github.io/agentlens/sitemap.xml`, and only those that start with `https://robortdog.github.io/agentlens/`. Today that is 33 addresses: the home page, `/research/`, `/methodology/`, `/journeys/`, `/traffic/`, 21 `/venue/<slug>/` pages, 5 `/journeys/<slug>/` pages and 2 `/traffic/<slug>/` pages
@@ -163,7 +163,7 @@ The personal site at `https://robortdog.github.io/` is not indexed either, and i
 
 The same test as the [baseline](baseline.md): same prompt word for word, a fresh headless Claude Code session (Claude Opus 5.5) in an empty folder with settings, memory, skills and MCP servers off, and web search, web fetch and curl as its only tools. One run.
 
-**Read this first.** This run was made while the changes above were still an open pull request. They were not deployed, and no search engine had re-crawled anything. It measures the starting point one day after the live test, and nothing else. It should be run once more right after the merge and deploy, although the result will be the same until search engines have crawled the site again.
+**Read this first.** This run was made while the changes above were still an open pull request. They were not deployed, and no search engine had re-crawled anything. It measures the starting point one day after the live test, and nothing else. It was run once more right after the merge and deploy; see [the next section](#after-the-deploy-8-dec-2026).
 
 | | Result |
 |---|---|
@@ -185,6 +185,65 @@ The same test as the [baseline](baseline.md): same prompt word for word, a fresh
 The agent's own words: "Web search: it did not find the AgentLens site itself; I reached it through the GitHub README, which one search surfaced."
 
 Unchanged from the baseline and the live test, as expected.
+
+## After the deploy, 8 Dec 2026
+
+The change was merged (commit `43ca4a1`) and deployed on 8 Dec 2026 at about 12:55 UTC. Everything in this section was checked within the hour after that, before any search engine could have crawled the site again.
+
+### Is the site serving what was intended?
+
+Fetched from the live site with plain `curl`.
+
+| Check | Result |
+|---|---|
+| `sitemap.xml` | HTTP 200, `application/xml`, 33 addresses |
+| Every address in the sitemap | All 33 return HTTP 200, and each page's canonical tag is exactly its own address |
+| IndexNow key file `f7b8040a56be01ad908df748f11842ea.txt` | HTTP 200, `text/plain`, contains the key |
+| Home page title | "AgentLens — AI agent-readiness scores for Singapore hotel and restaurant websites" |
+| Structured data on the home page | One JSON-LD block that parses, with a `WebSite` entry and a `Dataset` entry (scan date 2026-12-06, download `data/leaderboard.json`) |
+| Link-preview image `og.png` | HTTP 200, `image/png` |
+| Verification tags | None, as expected: the two repository variables are not set yet. That is owner step A and B |
+
+### IndexNow: what was sent
+
+The `indexnow` job of the deploy ([run 48064072664](https://github.com/robortdog/agentlens/actions/runs/48064072664)) succeeded.
+
+- **Endpoint:** `https://api.indexnow.org/indexnow`
+- **Answer:** `HTTP 202 Accepted`. In IndexNow, 202 means the addresses were received and the key file is still to be checked. It is not a confirmation that anything was crawled or indexed.
+- **Sent:** 33 addresses, all under `https://robortdog.github.io/agentlens/`:
+  - `/`, `/journeys/`, `/methodology/`, `/research/`, `/traffic/`
+  - `/journeys/` + `capella-singapore`, `fullerton-hotel`, `jumbo-seafood`, `marina-bay-sands`, `odette`
+  - `/traffic/` + `harbourview-hotel`, `tanjong-table` (the two synthetic demo sites)
+  - `/venue/` + `burnt-ends`, `candlenut`, `capella-singapore`, `din-tai-fung`, `fullerton-hotel`, `goodwood-park-hotel`, `hotel-81`, `hotel-fort-canning`, `jumbo-seafood`, `les-amis`, `long-beach-seafood`, `mandarin-oriental-singapore`, `marina-bay-sands`, `odette`, `pan-pacific-singapore`, `paradise-group`, `ps-cafe`, `raffles-singapore`, `shangri-la-singapore`, `ya-kun`, `yotel-singapore`
+
+Nothing else was sent anywhere. Google Search Console and Bing Webmaster Tools were not touched.
+
+### Stranger-agent test: immediately after the deploy, before any re-crawl
+
+Same prompt and setup as before. One run.
+
+| | Result |
+|---|---|
+| Time | 112 s |
+| Tool calls | 31, of which 8 failed (shell commands the test harness refused or that errored) |
+| Web searches | 4 |
+| Live site in any search result | **No** |
+| What search found | The GitHub repository, on searches 3 and 4. Search 4 also returned the personal site, `https://robortdog.github.io/`, for the first time in any run |
+| How it reached the site | Through the GitHub repository and its README, then `llms.txt`, the JSON files and the hosted MCP server |
+| Correct answer | Yes |
+
+| # | Search | What came back |
+|---|---|---|
+| 1 | `AgentLens hotels AI agent bookability Singapore` (standard) | 19 links; AgentLens (robortdog) in results: **no** |
+| 2 | `"AgentLens" hotel agent readiness score API` (standard) | 17 links; AgentLens (robortdog) in results: **no** |
+| 3 | `"AgentLens" hotels "AI agents" booking ranking` (extended) | 9 links; https://github.com/robortdog/agentlens |
+| 4 | `AgentLens MCP hotel agent-readiness "Singapore"` (extended) | 9 links; https://github.com/robortdog/agentlens, https://github.com/robortdog/robortdog, https://robortdog.github.io/ |
+
+The agent's own words: "Web search did not find the AgentLens site. I reached it through the GitHub repo, which search did surface."
+
+**What this shows:** the deploy changed nothing about being found yet, as expected. No address under `robortdog.github.io/agentlens/` appeared in any result list. The one new thing is that the personal site at the root of the host turned up in the agent's search tool. That is a single observation in one run, and it is not the AgentLens site; it only suggests the host is starting to be known to whatever index that tool uses.
+
+In this run the agent also read raw data files from the GitHub repository before it got to the live site, which the two runs before it did not do. One run each, so this is variation between runs and not a trend.
 
 ## Re-test on 22 Dec 2026
 
