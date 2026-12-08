@@ -4,6 +4,7 @@ import { ACCESS_LABEL, GRADE_TONE, engineLabel, loadResults, scannedOn } from "@
 import { HEADLINE } from "@/lib/research";
 import { OUTCOME, journeyMap } from "@/lib/journeys";
 import Link from "next/link";
+import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLd, pageUrl } from "@/lib/site";
 
 const PROVEN = new Set(["synxis", "sevenrooms", "tablecheck"]);
 
@@ -32,8 +33,35 @@ export default function Home() {
   const withEngine = results.filter((r) => r.booking.primary).length;
   const walled = results.filter((r) => r.access.verdict === "all-blocked" || r.access.verdict === "unreachable").length;
 
+  // Structured data for search engines: the site, and the scan results as a dataset. Real scan data only;
+  // the synthetic traffic demo and the journey replays are not part of the dataset and are not described here.
+  const hotels = results.filter((r) => r.venue!.type === "hotel").length;
+  const latestScan = results.map((r) => r.scannedAt).sort().at(-1);
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${pageUrl("/")}#website`, name: SITE_NAME, url: pageUrl("/"), description: SITE_DESCRIPTION, inLanguage: "en" },
+      {
+        "@type": "Dataset",
+        "@id": `${pageUrl("/")}#dataset`,
+        name: "AgentLens agent-readiness scores for Singapore hotel and restaurant websites",
+        description: `Agent-readiness scores (0-100) for ${results.length} Singapore venue websites (${hotels} hotels, ${results.length - hotels} restaurants), from a read-only scan of each public site: whether AI agents are let in, which booking engine is reachable, whether basic facts are machine-readable, and which discovery files exist. The score is a website scan, not a booking attempt; the project's own field test found it does not reliably predict whether an agent can book.`,
+        url: pageUrl("/"),
+        isAccessibleForFree: true,
+        license: `${REPO_URL}/blob/main/LICENSE`,
+        creator: { "@type": "Organization", name: "AgentLens (open-source project)", url: REPO_URL },
+        ...(latestScan ? { dateModified: latestScan.slice(0, 10), temporalCoverage: latestScan.slice(0, 10) } : {}),
+        spatialCoverage: { "@type": "Place", name: "Singapore" },
+        keywords: ["AI agents", "agent readiness", "hotels", "restaurants", "Singapore", "booking engines"],
+        distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/data/leaderboard.json` }],
+        isBasedOn: REPO_URL,
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <div className="wrap hero">
         <div className="eyebrow">Singapore · hotels & restaurants · scanned {scannedOn(results)}</div>
         <h1>Can AI agents actually book with you — and would you even know if they did?</h1>

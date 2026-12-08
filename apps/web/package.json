@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node ../../scripts/sync-journey-assets.mjs && tsx ../../scripts/build-agent-files.ts && next dev -p 3000",
-    "build": "node ../../scripts/sync-journey-assets.mjs && tsx ../../scripts/build-agent-files.ts && next build && node ../../scripts/flatten-rsc-segments.mjs",
+    "build": "node ../../scripts/sync-journey-assets.mjs && tsx ../../scripts/build-agent-files.ts && next build && node ../../scripts/flatten-rsc-segments.mjs && node ../../scripts/build-search-files.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

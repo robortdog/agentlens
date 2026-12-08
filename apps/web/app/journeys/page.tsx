@@ -4,9 +4,15 @@ import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
 import { InfoIcon } from "@/components/ui";
 import { loadJourney, loadJourneyIndex, seconds, FRICTION } from "@/lib/journeys";
 import { loadResults } from "@/lib/data";
+import { pageMeta } from "@/lib/site";
 import type { FrictionKind } from "@scanner/journey/types";
 
-export const metadata: Metadata = { title: "Agent journeys" };
+export const metadata: Metadata = pageMeta({
+  title: "Agent journeys",
+  description:
+    "Step-by-step records of an AI agent going from a Singapore hotel or restaurant homepage toward live availability, with the friction it hit. The journeys shown are replays of a manual field test, not live runs.",
+  path: "/journeys/",
+});
 
 export default function Journeys() {
   const index = loadJourneyIndex();

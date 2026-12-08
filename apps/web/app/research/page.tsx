@@ -5,8 +5,14 @@ import { ACCESS_LABEL, engineLabel, loadResults } from "@/lib/data";
 import { loadJourney, loadJourneyIndex } from "@/lib/journeys";
 import { FrictionBadges, OutcomeChip, ReplayTag } from "@/components/Journey";
 import { StatusChip } from "@/components/ui";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Research" };
+export const metadata: Metadata = pageMeta({
+  title: "Research",
+  description:
+    "Field test, 5 Dec 2026: free chat-mode AI assistants reached availability on 0 of 6 Singapore hotel and restaurant tasks; agent modes reached it on 5 of 5. The readiness score did not predict the outcome.",
+  path: "/research/",
+});
 
 function Pips({ yes, total }: { yes: number; total: number }) {
   return (

@@ -34,6 +34,7 @@
     "check": "npm run lint && npm run typecheck && npm test",
     "serve": "node scripts/serve-static.mjs apps/web/out 4321",
     "screenshots": "npm run build -w @agentlens/web && node scripts/screenshots.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "mcp:dev": "npm run dev -w @agentlens/mcp",
     "mcp:smoke": "npm run smoke -w @agentlens/mcp --",
     "mcp:deploy": "npm run deploy -w @agentlens/mcp"
