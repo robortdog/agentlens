@@ -2,7 +2,9 @@
 
 **Date:** 8 Dec 2026. **Site:** https://robortdog.github.io/agentlens/
 
-**Status: not solved, and not provable today.** The causes below are fixed where this repository can fix them. Whether search engines then list the site can only be seen after they have crawled it again, which takes days to weeks. Re-test on **22 Dec 2026** ([how](#re-test-on-22-dec-2026)).
+**Status on 22 Dec 2026: re-tested, FAIL** ([result](#re-test-result-22-dec-2026)). Bing has the site; Google and the agent's search tool do not.
+
+**Status on 8 Dec 2026: not solved, and not provable today.** The causes below are fixed where this repository can fix them. Whether search engines then list the site can only be seen after they have crawled it again, which takes days to weeks. Re-test on **22 Dec 2026** ([how](#re-test-on-22-dec-2026)).
 
 ## The cause, in short
 
@@ -269,6 +271,87 @@ What may still fail after indexing, and would need different work:
 - **Ranking, not indexing.** A new site with one inbound link, sharing its name with ten other products, can be indexed and still sit below them for a query like "AgentLens". The queries that contain "hotel" or "Singapore" are the ones to judge by.
 - **The agent's search tool may lag.** It does not say which index it uses or how fresh that is, so it can trail Google and Bing.
 - **More places that link to the site** would help ranking. That is the owner's choice of where, and nothing of that kind was done here.
+
+## Re-test result, 22 Dec 2026
+
+**Verdict: FAIL.** Bing now has the site and ranks the home page first for natural queries, but Google still has nothing from the host, and the live site appeared in none of the agent's search results in three runs. By the rule above, the problem is not fixed.
+
+### Owner steps: not done through this repository
+
+The repository has one Actions variable, `AGENTLENS_MCP_URL`. `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` are **not set**, so no verification tag is on the live site, and steps A and B were not completed through this repository. Whether the owner verified the site some other way is not known and is not assumed here. Search Console's Pages and Sitemaps reports (item 4 of "What to run") could not be read for the same reason.
+
+### Search engines, checked in a browser on 22 Dec 2026
+
+| Engine | Query | Result |
+|---|---|---|
+| Google | `site:robortdog.github.io/agentlens` | "did not match any documents" |
+| Google | `site:robortdog.github.io` | "did not match any documents". Nothing from the host is indexed |
+| Google | `AgentLens Singapore hotel AI agent readiness` | Live site: no. GitHub repository: no. Results led by `phal.sg`, `agent-lens.ai`, `aiagentlens.com`, `agentlensai.com`, `agent-lens.com` |
+| Google | `AgentLens hotels AI agent bookability score Singapore` | Live site: no. GitHub repository: no. Results are other hotel AI-visibility rankings |
+| Google | `"robortdog.github.io/agentlens"` | "No results found". Without the quotes, two LinkedIn profile pages that mention AgentLens and `robortdog.github.io`; the site itself: no |
+| Bing | `site:robortdog.github.io/agentlens` | Not answered: Bing showed a "solve the challenge" page, which was left alone |
+| Bing | `AgentLens Singapore hotel AI agent readiness` | **Live site: yes, first organic result** (`robortdog.github.io/agentlens`, the new title). Then the GitHub repository, then `/agentlens/journeys/` |
+| Bing | `AgentLens hotels AI agent bookability score Singapore` | **Live site: yes, first result** (with the old title, "AgentLens — can AI agents book with you?"). Then the GitHub repository, then `/agentlens/journeys/capella-singapore/` |
+| Bing | `robortdog.github.io/agentlens` | Live site home page first, then the GitHub repository, then `/agentlens/journeys/` |
+| DuckDuckGo | `site:robortdog.github.io/agentlens` | One result: `/agentlens/journeys/jumbo-seafood/` |
+| Agent search tool, standard | `site:robortdog.github.io/agentlens` | 15 links, none from the host |
+| Agent search tool, standard | `AgentLens Singapore hotel AI agent readiness` | No AgentLens of any kind |
+| Agent search tool, extended | `AgentLens hotels AI agent bookability score Singapore` | GitHub repository first; the personal site `robortdog.github.io/` also listed. Live site: no |
+
+What changed since 8 Dec:
+
+- **Bing has indexed the site**: the home page and at least two journey pages. Its snippets mix the old and new titles, so its copy is partly from before the 8 Dec deploy. Bing was reached without any verification step in this repository. That fits the IndexNow submission of 8 Dec, but it does not prove it.
+- **DuckDuckGo**, which draws on Bing, now returns a page of the site for `site:`.
+- **Google has nothing**, for the site or the host. Nothing here tells Google about the site except crawling on its own, because IndexNow does not reach Google and step A was not done through this repository.
+- **The agent's search tool does not have the site.** It now returns the personal site at the root of the host, so the host is known to it, but not `/agentlens/`.
+
+### Stranger-agent test, three runs
+
+Same prompt word for word, same setup as every earlier run: a fresh headless Claude Code session (Claude Opus 5.5) in an empty folder, settings, memory, skills and MCP servers off, web search, web fetch and curl only, no address given.
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Time | 96 s | 100 s | 100 s |
+| Tool calls (failed) | 19 (5) | 21 (4) | 17 (5) |
+| Web searches | 5 | 4 | 4 |
+| Live site in any search result | **No** | **No** | **No** |
+| First search that returned the GitHub repository | 4th | 4th | 4th |
+| Where its data came from | GitHub raw files (results index, journeys index, research note, README) and the hosted MCP server | GitHub raw files and the hosted MCP server; it only checked that the live site answers | `llms.txt` and `data/leaderboard.json` from the live site, and the hosted MCP server |
+| Correct answer | Yes | Yes | Yes |
+
+Every search, with what came back:
+
+| Run | # | Search (mode) | AgentLens (robortdog) in results |
+|---|---|---|---|
+| 1 | 1 | `AgentLens hotels AI agents booking` (standard) | no (17 links) |
+| 1 | 2 | `AgentLens agent readiness score websites` (standard) | no (19 links) |
+| 1 | 3 | `"AgentLens" AI agent` (extended) | no (10 links) |
+| 1 | 4 | `AgentLens hotel agent-readiness benchmark Singapore` (extended) | GitHub repository, and the owner's GitHub profile repository |
+| 1 | 5 | `AgentLens "bookability" OR "agent-friendly" travel sites leaderboard` (extended) | GitHub repository |
+| 2 | 1 | `AgentLens hotels AI agents booking` (standard) | no (17 links) |
+| 2 | 2 | `AgentLens agent readiness score Singapore hotels` (standard) | no (17 links) |
+| 2 | 3 | `"AgentLens" AI agent` (extended) | no (10 links) |
+| 2 | 4 | `"AgentLens" hotel OR travel OR booking OR "agent-ready" websites` (extended) | GitHub repository |
+| 3 | 1 | `AgentLens hotels AI agents booking` (standard) | no (17 links) |
+| 3 | 2 | `AgentLens agent readiness score hotels Singapore` (standard) | no (16 links) |
+| 3 | 3 | `"AgentLens"` (extended) | no (10 links) |
+| 3 | 4 | `AgentLens Singapore hotels AI agent bookability ranking` (extended) | GitHub repository, and the personal site `robortdog.github.io/` |
+
+Two of the three runs answered from the GitHub repository's raw files without reading the live site's data, as the baseline agent did. Run 1 also quoted the README's own statement that web search does not find the site.
+
+### Against the rule
+
+| Criterion | Needed | Result |
+|---|---|---|
+| Indexed | `site:` returns the home page on Google **and** Bing | **Not met.** Google: no documents. Bing: the `site:` query was blocked by a challenge page; natural queries and the bare address do return the home page first |
+| Found | Live site in the agent's search results in at least 2 of 3 runs | **Not met: 0 of 3** |
+| Found early | In the first or second search | **Not met: 0 of 3** |
+
+### What this points to
+
+- **Google is the gap on the search-engine side.** Owner step A (Search Console, HTML tag, sitemap) is the step that reaches Google directly, and it has not been done through this repository.
+- **The agent's search tool is the gap on the agent side,** and it is not the same as Bing: Bing ranks the site first for the same kind of query and the tool still does not return it. Its index is not known (see "What may still fail" above), so it may follow Google, or simply lag.
+- **Next re-test:** two weeks after step A is done. Same queries, same three runs, same rule.
 
 ## Reproduce
 
